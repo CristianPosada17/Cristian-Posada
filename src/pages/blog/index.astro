@@ -1,0 +1,85 @@
+---
+import MainLayout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+
+import { blogPosts } from "../../data/blog";
+---
+
+<MainLayout
+  title="Blog | Cristian Posada"
+  description="Bitácora personal de Cristian Posada sobre tecnología, negocios, desarrollo web, marca personal y construcción de proyectos."
+>
+  <Header />
+
+  <section class="relative min-h-screen pt-32 section-padding">
+    <div class="section-container">
+      <div class="mb-12 max-w-4xl">
+        <span class="section-label">Blog / Bitácora</span>
+
+        <h1
+          class="mt-5 text-4xl font-black leading-tight tracking-[-0.05em] text-[var(--text-main)] sm:text-5xl lg:text-6xl"
+        >
+          Documentando el proceso real de construir proyectos.
+        </h1>
+
+        <p class="mt-6 text-base leading-8 text-[var(--text-muted)] sm:text-lg">
+          Ideas, aprendizajes y reflexiones sobre tecnología, negocios,
+          disciplina, marca personal y construcción de sistemas digitales.
+        </p>
+      </div>
+
+      <div class="grid gap-5 lg:grid-cols-3">
+        {
+          blogPosts.map((post) => (
+            <article class="group overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.025] transition duration-300 hover:-translate-y-1 hover:border-[var(--border-gold)] hover:bg-[rgba(214,168,79,0.045)]">
+              <div class="relative min-h-52 overflow-hidden border-b border-white/10 bg-black/40">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(214,168,79,0.22),transparent_36%),linear-gradient(135deg,rgba(255,255,255,0.06),transparent_35%)]" />
+
+                <div class="relative z-10 flex h-52 flex-col justify-between p-6">
+                  <span class="w-fit rounded-full border border-[var(--border-gold)] bg-black/40 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[var(--gold-light)]">
+                    {post.category}
+                  </span>
+
+                  <div>
+                    <p class="text-xs uppercase tracking-[0.2em] text-[var(--text-muted)]">
+                      {post.author}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-6 sm:p-7">
+                <h2 class="text-2xl font-black leading-tight tracking-[-0.03em] text-[var(--text-main)]">
+                  {post.title}
+                </h2>
+
+                <p class="mt-4 min-h-[5.25rem] text-sm leading-7 text-[var(--text-muted)]">
+                  {post.excerpt}
+                </p>
+
+                <div class="mt-7 flex flex-wrap items-center gap-4 text-xs font-medium text-[var(--text-muted)]">
+                  <span>{post.date}</span>
+                  <span>•</span>
+                  <span>{post.readTime}</span>
+                </div>
+
+                <a
+                  href={`/blog/${post.slug}`}
+                  class="mt-7 inline-flex text-sm font-bold text-[var(--gold-light)] transition hover:text-[var(--gold)]"
+                >
+                  Leer entrada
+                  <span aria-hidden="true" class="ml-2">
+                    →
+                  </span>
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</MainLayout>

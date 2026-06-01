@@ -1,0 +1,188 @@
+---
+const values = [
+  {
+    title: "Mentalidad de crecimiento",
+    description: "Aprendo, me adapto y ejecuto con intención.",
+    icon: "growth",
+  },
+  {
+    title: "Enfoque en resultados",
+    description: "Construyo con propósito, estrategia y métricas.",
+    icon: "target",
+  },
+  {
+    title: "Disciplina y constancia",
+    description: "Pequeñas acciones sostenidas, grandes sistemas.",
+    icon: "shield",
+  },
+  {
+    title: "Comunidad y networking",
+    description: "Creo conexiones reales que suman valor.",
+    icon: "network",
+  },
+];
+---
+
+<section id="sobre-mi" class="relative section-padding">
+  <div class="section-container">
+    <div
+      class="gold-card overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:rounded-[2.5rem] lg:p-10"
+    >
+      <div class="grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
+        <!-- Left visual -->
+        <div class="relative">
+          <div
+            class="absolute -left-10 -top-10 h-44 w-44 rounded-full bg-[rgba(214,168,79,0.13)] blur-[90px]"
+          >
+          </div>
+
+          <div
+            class="relative rounded-[1.7rem] border border-white/10 bg-black/35 p-6 sm:p-8"
+          >
+            <div
+              class="mb-8 flex h-20 w-20 items-center justify-center rounded-3xl border border-[var(--border-gold)] bg-[rgba(214,168,79,0.06)] text-[var(--gold-light)] shadow-[0_0_40px_rgba(214,168,79,0.12)]"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-10 w-10"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15.75 7.5a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0"
+                ></path>
+              </svg>
+            </div>
+
+            <span class="section-label">Sobre mí</span>
+
+            <h2
+              class="mt-5 max-w-2xl text-3xl font-black leading-tight tracking-[-0.04em] text-[var(--text-main)] sm:text-4xl lg:text-5xl"
+            >
+              Creador de sistemas digitales, emprendedor y builder.
+            </h2>
+
+            <p class="mt-6 text-base leading-8 text-[var(--text-muted)]">
+              Me apasiona convertir ideas en soluciones reales. Desde el
+              desarrollo web y los sistemas digitales hasta la infraestructura
+              tecnológica, el contenido y la estrategia, busco construir
+              proyectos que conecten tecnología, negocio y personas.
+            </p>
+
+            <p class="mt-5 text-base leading-8 text-[var(--text-muted)]">
+              Este sitio es mi hub personal: aquí reúno lo que estoy
+              construyendo, aprendiendo y compartiendo. No es solo una página
+              personal; es el punto central de mi ecosistema.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right values -->
+        <div class="grid gap-4 sm:grid-cols-2">
+          {
+            values.map((item) => (
+              <article class="group rounded-3xl border border-white/10 bg-white/[0.025] p-6 transition duration-300 hover:border-[var(--border-gold)] hover:bg-[rgba(214,168,79,0.05)]">
+                <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--border-gold)] bg-black/35 text-[var(--gold-light)] transition duration-300 group-hover:shadow-[0_0_35px_rgba(214,168,79,0.16)]">
+                  {item.icon === "growth" && (
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-6 w-6"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M3 17.25 9 11.25l4 4L21 7.25M15 7.25h6v6"
+                      />
+                    </svg>
+                  )}
+
+                  {item.icon === "target" && (
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-6 w-6"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"
+                      />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"
+                      />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
+                      />
+                    </svg>
+                  )}
+
+                  {item.icon === "shield" && (
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-6 w-6"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M12 3.75 5.25 6v5.25c0 4.7 2.85 7.95 6.75 9 3.9-1.05 6.75-4.3 6.75-9V6L12 3.75Z"
+                      />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="m9.75 12 1.5 1.5 3-3"
+                      />
+                    </svg>
+                  )}
+
+                  {item.icon === "network" && (
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-6 w-6"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M7 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM17 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM17 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM7 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM9.5 6.5h5M9.5 17.5h5M7 8v8M17 8v8"
+                      />
+                    </svg>
+                  )}
+                </div>
+
+                <h3 class="text-lg font-bold text-[var(--text-main)]">
+                  {item.title}
+                </h3>
+
+                <p class="mt-3 text-sm leading-7 text-[var(--text-muted)]">
+                  {item.description}
+                </p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
