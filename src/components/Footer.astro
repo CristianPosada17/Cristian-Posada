@@ -1,51 +1,15 @@
 ---
+import { socials, WHATSAPP_URL, EMAIL, LOCATION, LOCATION_URL } from "../data/site";
+
 const currentYear = new Date().getFullYear();
 
 const quickLinks = [
   { label: "Inicio", href: "#inicio" },
   { label: "Sobre mí", href: "#sobre-mi" },
-  { label: "Proyectos", href: "#proyectos" },
   { label: "Servicios", href: "#servicios" },
+  { label: "Proyectos", href: "#proyectos" },
   { label: "Contenido", href: "#contenido" },
   { label: "Contacto", href: "#contacto" },
-];
-
-const socials = [
-  {
-    name: "Instagram",
-    href: "https://www.instagram.com/procode.systems",
-    label: "IG",
-  },
-  {
-    name: "TikTok",
-    href: "https://www.tiktok.com/@procode_systems",
-    label: "TT",
-  },
-  {
-    name: "YouTube",
-    href: "https://www.youtube.com/@CristianPosada17",
-    label: "YT",
-  },
-  {
-    name: "LinkedIn",
-    href: "https://www.linkedin.com/in/cristian-posada-891401291/",
-    label: "IN",
-  },
-  {
-    name: "GitHub",
-    href: "https://github.com/CristianPosada17",
-    label: "GH",
-  },
-  {
-    name: "Kick",
-    href: "https://kick.com/cristianposada",
-    label: "K",
-  },
-  {
-    name: "Twitch",
-    href: "https://www.twitch.tv/cristianposada17",
-    label: "TW",
-  },
 ];
 ---
 
@@ -82,7 +46,7 @@ const socials = [
 
         <div class="mt-6 space-y-2 text-sm text-[var(--text-muted)]">
           <a
-            href="https://wa.me/526142414255"
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             class="block transition hover:text-[var(--gold-light)]"
@@ -91,19 +55,19 @@ const socials = [
           </a>
 
           <a
-            href="mailto:info@cristianposada.com"
+            href={`mailto:${EMAIL}`}
             class="block transition hover:text-[var(--gold-light)]"
           >
-            Correo: info@cristianposada.com
+            Correo: {EMAIL}
           </a>
 
           <a
-            href="https://maps.app.goo.gl/surGt64Xet6Hgfr6A"
+            href={LOCATION_URL}
             target="_blank"
             rel="noopener noreferrer"
             class="block transition hover:text-[var(--gold-light)]"
           >
-            Durango, México
+            {LOCATION}
           </a>
         </div>
       </div>
@@ -146,9 +110,10 @@ const socials = [
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.name}
+                title={social.name}
                 class="rounded-full border border-white/10 bg-white/[0.025] px-4 py-2 text-xs font-bold text-[var(--text-muted)] transition hover:border-[var(--border-gold)] hover:bg-[rgba(214,168,79,0.06)] hover:text-[var(--gold-light)]"
               >
-                {social.label}
+                {social.name.slice(0, 2).toUpperCase()}
               </a>
             ))
           }

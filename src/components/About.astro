@@ -1,184 +1,119 @@
 ---
-const values = [
-  {
-    title: "Mentalidad de crecimiento",
-    description: "Aprendo, me adapto y ejecuto con intención.",
-    icon: "growth",
-  },
-  {
-    title: "Enfoque en resultados",
-    description: "Construyo con propósito, estrategia y métricas.",
-    icon: "target",
-  },
-  {
-    title: "Disciplina y constancia",
-    description: "Pequeñas acciones sostenidas, grandes sistemas.",
-    icon: "shield",
-  },
-  {
-    title: "Comunidad y networking",
-    description: "Creo conexiones reales que suman valor.",
-    icon: "network",
-  },
-];
+import { pillars } from "../data/site";
 ---
 
 <section id="sobre-mi" class="relative section-padding">
   <div class="section-container">
-    <div
-      class="gold-card overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:rounded-[2.5rem] lg:p-10"
-    >
-      <div class="grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
-        <!-- Left visual -->
-        <div class="relative">
-          <div
-            class="absolute -left-10 -top-10 h-44 w-44 rounded-full bg-[rgba(214,168,79,0.13)] blur-[90px]"
-          >
-          </div>
-
-          <div
-            class="relative rounded-[1.7rem] border border-white/10 bg-black/35 p-6 sm:p-8"
-          >
-            <div
-              class="mb-8 flex h-20 w-20 items-center justify-center rounded-3xl border border-[var(--border-gold)] bg-[rgba(214,168,79,0.06)] text-[var(--gold-light)] shadow-[0_0_40px_rgba(214,168,79,0.12)]"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="h-10 w-10"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="1.5"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M15.75 7.5a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0"
-                ></path>
-              </svg>
-            </div>
-
-            <span class="section-label">Sobre mí</span>
-
-            <h2
-              class="mt-5 max-w-2xl text-3xl font-black leading-tight tracking-[-0.04em] text-[var(--text-main)] sm:text-4xl lg:text-5xl"
-            >
-              Creador de sistemas digitales, emprendedor y builder.
-            </h2>
-
-            <p class="mt-6 text-base leading-8 text-[var(--text-muted)]">
-              Me apasiona convertir ideas en soluciones reales. Desde el
-              desarrollo web y los sistemas digitales hasta la infraestructura
-              tecnológica, el contenido y la estrategia, busco construir
-              proyectos que conecten tecnología, negocio y personas.
-            </p>
-
-            <p class="mt-5 text-base leading-8 text-[var(--text-muted)]">
-              Este sitio es mi hub personal: aquí reúno lo que estoy
-              construyendo, aprendiendo y compartiendo. No es solo una página
-              personal; es el punto central de mi ecosistema.
-            </p>
-          </div>
+    <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <!-- Left: portrait / identity -->
+      <div class="reveal relative">
+        <div
+          class="absolute -left-8 -top-8 h-44 w-44 rounded-full bg-[rgba(214,168,79,0.13)] blur-[90px]"
+        >
         </div>
 
-        <!-- Right values -->
-        <div class="grid gap-4 sm:grid-cols-2">
+        <div class="gold-card relative overflow-hidden rounded-[2.2rem] p-6 sm:p-8">
+          <div class="flex items-center justify-between">
+            <span class="section-label">Sobre mí</span>
+            <span
+              class="rounded-full border border-[var(--border-gold)] bg-black/30 px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-[var(--gold-light)]"
+            >
+              Durango, MX
+            </span>
+          </div>
+
+          <div class="mt-8 flex flex-col items-center text-center">
+            <div class="relative">
+              <span
+                class="animate-spin-slow absolute inset-[-12px] rounded-full border border-dashed border-[rgba(214,168,79,0.3)]"
+                aria-hidden="true"
+              ></span>
+              <div
+                class="flex h-36 w-36 items-center justify-center rounded-full border border-[var(--border-gold)] bg-[rgba(255,255,255,0.03)] p-1.5 shadow-[0_0_60px_rgba(214,168,79,0.16)]"
+              >
+                <img
+                  src="/cristian-hero.jpg"
+                  alt="Cristian Posada"
+                  width="1500"
+                  height="825"
+                  loading="lazy"
+                  class="h-full w-full rounded-full object-cover object-[60%_30%]"
+                />
+              </div>
+            </div>
+
+            <p class="mt-6 text-2xl font-bold text-[var(--text-main)]">
+              Cristian Posada
+            </p>
+            <p
+              class="mt-2 text-xs font-semibold uppercase tracking-[0.24em] text-[var(--text-muted)]"
+            >
+              Desarrollador • Emprendedor • Creador
+            </p>
+
+            <blockquote
+              class="mt-6 border-t border-white/10 pt-6 text-sm italic leading-6 text-[var(--text-muted)]"
+            >
+              “La mejor forma de predecir el futuro es construirlo.”
+            </blockquote>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: story + pillars -->
+      <div class="reveal" style="--reveal-delay: 120ms">
+        <h2
+          class="text-3xl font-extrabold leading-[1.1] tracking-[-0.03em] text-[var(--text-main)] sm:text-4xl lg:text-5xl"
+        >
+          Convierto ideas en
+          <span class="gold-gradient-text">sistemas, negocios y contenido.</span>
+        </h2>
+
+        <p class="mt-5 max-w-2xl text-base leading-7 text-[var(--text-muted)]">
+          Me apasiona construir. Desde el desarrollo web y los sistemas
+          digitales hasta la infraestructura tecnológica, el contenido y la
+          estrategia, busco proyectos que conecten tecnología, negocio y
+          personas. Este sitio es mi hub: aquí reúno lo que estoy construyendo,
+          aprendiendo y compartiendo.
+        </p>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-2">
           {
-            values.map((item) => (
-              <article class="group rounded-3xl border border-white/10 bg-white/[0.025] p-6 transition duration-300 hover:border-[var(--border-gold)] hover:bg-[rgba(214,168,79,0.05)]">
-                <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--border-gold)] bg-black/35 text-[var(--gold-light)] transition duration-300 group-hover:shadow-[0_0_35px_rgba(214,168,79,0.16)]">
-                  {item.icon === "growth" && (
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      class="h-6 w-6"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      stroke-width="1.6"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M3 17.25 9 11.25l4 4L21 7.25M15 7.25h6v6"
-                      />
+            pillars.map((pillar, i) => (
+              <div
+                class="reveal shine group rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition duration-300 hover:border-[var(--border-gold)] hover:bg-[rgba(214,168,79,0.05)]"
+                style={`--reveal-delay: ${160 + i * 80}ms`}
+              >
+                <span class="flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--border-gold)] bg-black/30 text-[var(--gold-light)] transition duration-300 group-hover:scale-110">
+                  {pillar.icon === "code" && (
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
                     </svg>
                   )}
-
-                  {item.icon === "target" && (
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      class="h-6 w-6"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      stroke-width="1.6"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"
-                      />
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"
-                      />
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
-                      />
+                  {pillar.icon === "chart" && (
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 19V5m0 14h16M8 15v-3m4 3V9m4 6v-5" />
                     </svg>
                   )}
-
-                  {item.icon === "shield" && (
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      class="h-6 w-6"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      stroke-width="1.6"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M12 3.75 5.25 6v5.25c0 4.7 2.85 7.95 6.75 9 3.9-1.05 6.75-4.3 6.75-9V6L12 3.75Z"
-                      />
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="m9.75 12 1.5 1.5 3-3"
-                      />
+                  {pillar.icon === "dumbbell" && (
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5v11M4 9v6m14-8.5v11m2.5-8.5v6M6.5 12h11" />
                     </svg>
                   )}
-
-                  {item.icon === "network" && (
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      class="h-6 w-6"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      stroke-width="1.6"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M7 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM17 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM17 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM7 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM9.5 6.5h5M9.5 17.5h5M7 8v8M17 8v8"
-                      />
+                  {pillar.icon === "play" && (
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5.14v13.72c0 .78.86 1.25 1.52.83l10.78-6.86a.98.98 0 0 0 0-1.66L9.52 4.31A.99.99 0 0 0 8 5.14Z" />
                     </svg>
                   )}
-                </div>
+                </span>
 
-                <h3 class="text-lg font-bold text-[var(--text-main)]">
-                  {item.title}
+                <h3 class="mt-4 text-lg font-bold text-[var(--text-main)]">
+                  {pillar.title}
                 </h3>
-
-                <p class="mt-3 text-sm leading-7 text-[var(--text-muted)]">
-                  {item.description}
+                <p class="mt-2 text-sm leading-6 text-[var(--text-muted)]">
+                  {pillar.description}
                 </p>
-              </article>
+              </div>
             ))
           }
         </div>

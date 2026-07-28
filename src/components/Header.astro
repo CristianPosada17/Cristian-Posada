@@ -2,22 +2,23 @@
 const navLinks = [
   { label: "Inicio", href: "/#inicio" },
   { label: "Sobre mí", href: "/#sobre-mi" },
-  { label: "Proyectos", href: "/#proyectos" },
   { label: "Servicios", href: "/#servicios" },
+  { label: "Proyectos", href: "/#proyectos" },
   { label: "Contenido", href: "/#contenido" },
   { label: "Contacto", href: "/#contacto" },
 ];
 ---
 
 <header
-  class="fixed left-0 top-0 z-50 w-full border-b border-white/5 bg-black/55 backdrop-blur-2xl"
+  id="siteHeader"
+  class="fixed left-0 top-0 z-50 w-full border-b border-transparent transition-all duration-300"
 >
   <div class="section-container">
     <nav class="flex h-20 items-center justify-between">
       <!-- Logo -->
       <a href="/#inicio" class="group flex items-center gap-3">
         <span
-          class="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-gold)] bg-white/[0.03] text-sm font-bold text-[var(--gold-light)] shadow-[0_0_30px_rgba(214,168,79,0.12)] transition duration-300 group-hover:border-[rgba(214,168,79,0.55)]"
+          class="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-gold)] bg-white/[0.03] text-sm font-bold text-[var(--gold-light)] shadow-[0_0_30px_rgba(214,168,79,0.12)] transition duration-300 group-hover:border-[rgba(214,168,79,0.55)] group-hover:shadow-[0_0_40px_rgba(214,168,79,0.3)]"
         >
           CP
         </span>
@@ -44,7 +45,8 @@ const navLinks = [
           navLinks.map((link) => (
             <a
               href={link.href}
-              class="rounded-full px-4 py-2 text-sm font-medium text-[var(--text-muted)] transition duration-300 hover:bg-white/[0.04] hover:text-[var(--gold-light)]"
+              data-nav
+              class="nav-link rounded-full px-4 py-2 text-sm font-medium text-[var(--text-muted)] transition duration-300 hover:bg-white/[0.04] hover:text-[var(--gold-light)]"
             >
               {link.label}
             </a>
@@ -132,12 +134,25 @@ const navLinks = [
   </div>
 </header>
 
+<style>
+  .nav-link.nav-active {
+    color: var(--gold-light);
+    background: rgba(214, 168, 79, 0.1);
+  }
+  #siteHeader.is-scrolled {
+    border-bottom-color: rgba(255, 255, 255, 0.06);
+    background: rgba(5, 5, 5, 0.72);
+    backdrop-filter: blur(22px);
+  }
+</style>
+
 <script>
   const menuButton = document.querySelector("#menuButton");
   const mobileMenu = document.querySelector("#mobileMenu");
   const menuIconOpen = document.querySelector("#menuIconOpen");
   const menuIconClose = document.querySelector("#menuIconClose");
   const mobileMenuLinks = document.querySelectorAll(".mobile-menu-link");
+  const header = document.querySelector("#siteHeader");
 
   const closeMenu = () => {
     mobileMenu?.classList.add("hidden");
@@ -148,12 +163,10 @@ const navLinks = [
 
   const toggleMenu = () => {
     const isOpen = !mobileMenu?.classList.contains("hidden");
-
     if (isOpen) {
       closeMenu();
       return;
     }
-
     mobileMenu?.classList.remove("hidden");
     menuIconOpen?.classList.add("hidden");
     menuIconClose?.classList.remove("hidden");
@@ -161,8 +174,12 @@ const navLinks = [
   };
 
   menuButton?.addEventListener("click", toggleMenu);
+  mobileMenuLinks.forEach((link) => link.addEventListener("click", closeMenu));
 
-  mobileMenuLinks.forEach((link) => {
-    link.addEventListener("click", closeMenu);
-  });
+  const onScroll = () => {
+    if (window.scrollY > 24) header?.classList.add("is-scrolled");
+    else header?.classList.remove("is-scrolled");
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
 </script>

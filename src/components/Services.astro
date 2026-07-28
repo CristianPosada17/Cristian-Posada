@@ -1,185 +1,104 @@
 ---
-const services = [
-  {
-    title: "Desarrollo Web",
-    description:
-      "Sitios web, landing pages y experiencias digitales pensadas para verse bien, cargar rápido y convertir.",
-    icon: "code",
-  },
-  {
-    title: "Sistemas Digitales",
-    description:
-      "Plataformas, CRMs, formularios, cotizadores y herramientas que ayudan a ordenar procesos.",
-    icon: "monitor",
-  },
-  {
-    title: "Infraestructura Tecnológica",
-    description:
-      "Redes, cableado estructurado, soporte técnico, servidores y soluciones para entornos de trabajo.",
-    icon: "server",
-  },
-  {
-    title: "Marketing & Estrategia",
-    description:
-      "Estrategias digitales, embudos, presencia online y comunicación enfocada en resultados reales.",
-    icon: "chart",
-  },
-  {
-    title: "Automatización",
-    description:
-      "Integración de herramientas, flujos de trabajo y procesos para ahorrar tiempo y mejorar operación.",
-    icon: "automation",
-  },
-  {
-    title: "Contenido & Marca Personal",
-    description:
-      "Contenido sobre tecnología, negocios, desarrollo personal, estilo de vida y construcción de proyectos.",
-    icon: "user",
-  },
-];
+import { services, WHATSAPP_URL } from "../data/site";
 ---
 
 <section id="servicios" class="relative section-padding">
   <div class="section-container">
-    <div class="mb-10 max-w-3xl">
-      <span class="section-label">¿Qué hago?</span>
+    <div class="mb-12 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <div class="reveal max-w-3xl">
+        <span class="section-label">¿Qué hago?</span>
+        <h2
+          class="mt-5 text-3xl font-extrabold leading-[1.1] tracking-[-0.03em] text-[var(--text-main)] sm:text-4xl lg:text-5xl"
+        >
+          Conecto tecnología, negocio y contenido para
+          <span class="gold-gradient-text">construir sistemas útiles.</span>
+        </h2>
+      </div>
 
-      <h2
-        class="mt-5 text-3xl font-black leading-tight tracking-[-0.04em] text-[var(--text-main)] sm:text-4xl lg:text-5xl"
-      >
-        Conecto tecnología, negocio y contenido para construir sistemas útiles.
-      </h2>
-
-      <p class="mt-5 text-base leading-8 text-[var(--text-muted)]">
-        No se trata solo de hacer páginas o publicar contenido. La idea es
-        construir activos digitales que tengan una función clara: atraer,
-        ordenar, comunicar, vender o mejorar procesos.
+      <p class="reveal max-w-md text-sm leading-6 text-[var(--text-muted)]" style="--reveal-delay: 100ms">
+        No se trata solo de hacer páginas o publicar contenido. Construyo
+        activos digitales con una función clara: atraer, ordenar, comunicar,
+        vender o mejorar procesos.
       </p>
     </div>
 
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {
-        services.map((service) => (
-          <article class="group rounded-[1.7rem] border border-white/10 bg-white/[0.025] p-6 transition duration-300 hover:-translate-y-1 hover:border-[var(--border-gold)] hover:bg-[rgba(214,168,79,0.045)]">
-            <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--border-gold)] bg-black/35 text-[var(--gold-light)] shadow-[0_0_35px_rgba(214,168,79,0.1)] transition duration-300 group-hover:shadow-[0_0_45px_rgba(214,168,79,0.18)]">
-              {service.icon === "code" && (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-7 w-7"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M16 18l6-6-6-6M8 6l-6 6 6 6"
-                  />
-                </svg>
-              )}
+        services.map((service, i) => (
+          <article
+            class="reveal"
+            style={`--reveal-delay: ${i * 70}ms`}
+          >
+            <div
+              data-tilt
+              class="tilt group h-full rounded-[1.7rem] border border-white/10 bg-white/[0.03] p-6 transition duration-300 hover:border-[var(--border-gold)] hover:bg-[rgba(214,168,79,0.05)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)] sm:p-7"
+            >
+              <div class="tilt__inner flex h-full flex-col">
+                <div class="flex items-start justify-between">
+                  <span class="flex h-13 w-13 items-center justify-center rounded-2xl border border-[var(--border-gold)] bg-black/30 p-3 text-[var(--gold-light)] transition duration-300 group-hover:scale-110">
+                    {service.icon === "code" && (
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
+                      </svg>
+                    )}
+                    {service.icon === "layers" && (
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17l9 5 9-5" />
+                      </svg>
+                    )}
+                    {service.icon === "server" && (
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v5H4zM4 13h16v5H4zM7 8.5h.01M7 15.5h.01" />
+                      </svg>
+                    )}
+                    {service.icon === "target" && (
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                        <circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="4" /><circle cx="12" cy="12" r="0.6" fill="currentColor" />
+                      </svg>
+                    )}
+                    {service.icon === "bolt" && (
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L4.5 13.5H11l-1 8.5L18.5 10.5H12l1-8.5z" />
+                      </svg>
+                    )}
+                    {service.icon === "play" && (
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5.14v13.72c0 .78.86 1.25 1.52.83l10.78-6.86a.98.98 0 0 0 0-1.66L9.52 4.31A.99.99 0 0 0 8 5.14Z" />
+                      </svg>
+                    )}
+                  </span>
 
-              {service.icon === "monitor" && (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-7 w-7"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M4 5.5h16v10H4zM9 20h6M12 15.5V20"
-                  />
-                </svg>
-              )}
+                  <span class="text-3xl font-extrabold text-white/8 transition duration-300 group-hover:text-[rgba(214,168,79,0.25)]">
+                    {service.number}
+                  </span>
+                </div>
 
-              {service.icon === "server" && (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-7 w-7"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M4 6h16v5H4zM4 13h16v5H4zM7 8.5h.01M7 15.5h.01"
-                  />
-                </svg>
-              )}
+                <h3 class="mt-5 text-xl font-bold text-[var(--text-main)]">
+                  {service.title}
+                </h3>
+                <p class="mt-3 flex-1 text-sm leading-6 text-[var(--text-muted)]">
+                  {service.description}
+                </p>
 
-              {service.icon === "chart" && (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-7 w-7"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M5 19V10M12 19V5M19 19v-7"
-                  />
-                </svg>
-              )}
-
-              {service.icon === "automation" && (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-7 w-7"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M9 7h6M9 17h6M7 12h10M6 5h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"
-                  />
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M8 2v3M16 2v3M8 19v3M16 19v3"
-                  />
-                </svg>
-              )}
-
-              {service.icon === "user" && (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-7 w-7"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M15.75 7.5a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0"
-                  />
-                </svg>
-              )}
+                <div class="mt-5 flex flex-wrap gap-2">
+                  {service.tags.map((tag) => (
+                    <span class="rounded-full border border-white/10 bg-black/30 px-3 py-1 text-xs font-medium text-[var(--text-muted)]">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
-
-            <h3 class="text-xl font-black tracking-[-0.03em] text-[var(--text-main)]">
-              {service.title}
-            </h3>
-
-            <p class="mt-4 text-sm leading-7 text-[var(--text-muted)]">
-              {service.description}
-            </p>
           </article>
         ))
       }
+    </div>
+
+    <div class="reveal mt-10 flex justify-center">
+      <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="btn-gold px-7 py-4 text-sm sm:text-base">
+        Cuéntame tu proyecto
+        <span aria-hidden="true">→</span>
+      </a>
     </div>
   </div>
 </section>

@@ -7,9 +7,37 @@ interface Props {
 }
 
 const {
-  title = "Cristian Posada | Sistemas digitales, negocios y contenido",
-  description = "Hub personal de Cristian Posada: desarrollo web, ProCode Dev, ProCode Systems, contenido, tecnología, negocios y marca personal.",
+  title = "Cristian Posada | Programador, Emprendedor y Creador de contenido",
+  description = "Hub personal de Cristian Posada: desarrollo web y sistemas con ProCode, negocios digitales, fitness y contenido. Donde marca personal y agencia se cruzan.",
 } = Astro.props;
+
+const siteUrl = "https://cristianposada.com";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Cristian Posada",
+  url: siteUrl,
+  jobTitle: "Desarrollador, Emprendedor y Creador de contenido",
+  description,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Durango",
+    addressCountry: "MX",
+  },
+  sameAs: [
+    "https://www.youtube.com/@CristianPosadaDigital",
+    "https://www.instagram.com/cristian.pp/",
+    "https://www.tiktok.com/@procode_systems",
+    "https://www.linkedin.com/in/cristian-posada-891401291/",
+    "https://github.com/CristianPosada17",
+  ],
+  worksFor: {
+    "@type": "Organization",
+    name: "ProCode",
+    url: "https://procodedev.com",
+  },
+};
 ---
 
 <!doctype html>
@@ -23,18 +51,184 @@ const {
 
     <meta name="author" content="Cristian Posada" />
     <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#050505" />
+    <link rel="canonical" href={siteUrl} />
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Cristian Posada" />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:image" content={`${siteUrl}/og-image.jpg`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cristian Posada — Programador, Emprendedor y Creador de contenido" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${siteUrl}/og-image.jpg`} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(jsonLd)}
+    />
   </head>
 
   <body>
+    <div class="noise-overlay" aria-hidden="true"></div>
+    <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
+
     <main>
       <slot />
     </main>
+
+    <script>
+      // Scroll reveal
+      const revealEls = document.querySelectorAll<HTMLElement>(".reveal");
+      if ("IntersectionObserver" in window && revealEls.length) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+        );
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      // Cursor glow
+      const glow = document.getElementById("cursorGlow");
+      const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+      if (glow && fine.matches) {
+        let raf = 0;
+        let tx = 0;
+        let ty = 0;
+        window.addEventListener("mousemove", (e) => {
+          tx = e.clientX;
+          ty = e.clientY;
+          glow.classList.add("is-active");
+          if (!raf) {
+            raf = requestAnimationFrame(() => {
+              glow.style.transform = `translate(${tx}px, ${ty}px) translate(-50%, -50%)`;
+              raf = 0;
+            });
+          }
+        });
+        window.addEventListener("mouseleave", () =>
+          glow.classList.remove("is-active"),
+        );
+      }
+
+      // Animated counters
+      const counters =
+        document.querySelectorAll<HTMLElement>("[data-count]");
+      if (counters.length) {
+        const countObs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target as HTMLElement;
+              const target = parseFloat(el.dataset.count || "0");
+              const suffix = el.dataset.suffix || "";
+              const prefix = el.dataset.prefix || "";
+              const dur = 1400;
+              const start = performance.now();
+              const step = (now: number) => {
+                const p = Math.min((now - start) / dur, 1);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent =
+                  prefix + Math.round(target * eased).toString() + suffix;
+                if (p < 1) requestAnimationFrame(step);
+              };
+              requestAnimationFrame(step);
+              countObs.unobserve(el);
+            });
+          },
+          { threshold: 0.6 },
+        );
+        counters.forEach((el) => countObs.observe(el));
+      }
+
+      // Rotating words
+      const rotators =
+        document.querySelectorAll<HTMLElement>("[data-rotator]");
+      rotators.forEach((rotator) => {
+        const words = rotator.querySelectorAll<HTMLElement>("span");
+        if (words.length < 2) {
+          words.forEach((w) => w.classList.add("is-active"));
+          return;
+        }
+        let i = 0;
+        words[0].classList.add("is-active");
+        setInterval(() => {
+          words[i].classList.remove("is-active");
+          i = (i + 1) % words.length;
+          words[i].classList.add("is-active");
+        }, 2200);
+      });
+
+      // Tilt cards
+      const tilts = document.querySelectorAll<HTMLElement>("[data-tilt]");
+      if (fine.matches) {
+        tilts.forEach((card) => {
+          card.addEventListener("mousemove", (e) => {
+            const r = card.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - 0.5;
+            const py = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transform = `perspective(900px) rotateY(${px * 7}deg) rotateX(${py * -7}deg)`;
+          });
+          card.addEventListener("mouseleave", () => {
+            card.style.transform =
+              "perspective(900px) rotateY(0deg) rotateX(0deg)";
+          });
+        });
+      }
+
+      // Active nav on scroll
+      const navLinks =
+        document.querySelectorAll<HTMLAnchorElement>("[data-nav]");
+      const sections = Array.from(navLinks)
+        .map((l) => document.querySelector(l.getAttribute("href")!.replace("/", "")))
+        .filter(Boolean) as HTMLElement[];
+      if (sections.length) {
+        const navObs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const id = entry.target.getAttribute("id");
+              navLinks.forEach((l) => {
+                l.classList.toggle(
+                  "nav-active",
+                  l.getAttribute("href") === `/#${id}`,
+                );
+              });
+            });
+          },
+          { threshold: 0.4 },
+        );
+        sections.forEach((s) => navObs.observe(s));
+      }
+    </script>
   </body>
 </html>

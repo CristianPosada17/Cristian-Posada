@@ -1,55 +1,37 @@
 ---
+import { stack } from "../data/site";
+
+const roles = ["Programador", "Emprendedor", "Creador de contenido"];
+
 const highlights = [
-  {
-    value: "+5",
-    label: "Años construyendo",
-  },
-  {
-    value: "20+",
-    label: "Proyectos lanzados",
-  },
-  {
-    value: "100%",
-    label: "Comprometido",
-  },
+  { value: 5, prefix: "+", suffix: "", label: "Años construyendo" },
+  { value: 20, prefix: "", suffix: "+", label: "Proyectos lanzados" },
+  { value: 100, prefix: "", suffix: "%", label: "Comprometido" },
 ];
 
 const badges = [
-  {
-    title: "Desarrollo Web",
-    icon: "code",
-  },
-  {
-    title: "Sistemas",
-    icon: "server",
-  },
-  {
-    title: "Contenido",
-    icon: "play",
-  },
-  {
-    title: "Streaming",
-    icon: "signal",
-  },
+  { title: "Desarrollo Web", icon: "code" },
+  { title: "Sistemas", icon: "server" },
+  { title: "Contenido", icon: "play" },
+  { title: "Streaming", icon: "signal" },
 ];
 ---
 
-<section
-  id="inicio"
-  class="relative min-h-screen overflow-hidden pt-20 lg:pt-24"
->
-  <!-- Background decorative elements -->
+<section id="inicio" class="relative min-h-screen overflow-hidden pt-20 lg:pt-24">
+  <!-- Aurora background -->
   <div class="pointer-events-none absolute inset-0 -z-10">
     <div
-      class="absolute left-[-8rem] top-28 h-80 w-80 rounded-full bg-[rgba(214,168,79,0.13)] blur-[110px]"
+      class="animate-aurora absolute left-[-8rem] top-28 h-80 w-80 rounded-full bg-[rgba(214,168,79,0.14)] blur-[110px]"
     >
     </div>
     <div
-      class="absolute right-[-10rem] top-20 h-96 w-96 rounded-full bg-[rgba(242,200,121,0.09)] blur-[130px]"
+      class="animate-aurora absolute right-[-10rem] top-20 h-96 w-96 rounded-full bg-[rgba(242,200,121,0.10)] blur-[130px]"
+      style="animation-delay: -6s"
     >
     </div>
     <div
-      class="absolute bottom-0 left-1/2 h-80 w-[42rem] -translate-x-1/2 rounded-full bg-[rgba(214,168,79,0.08)] blur-[150px]"
+      class="animate-aurora absolute bottom-0 left-1/2 h-80 w-[42rem] -translate-x-1/2 rounded-full bg-[rgba(214,168,79,0.08)] blur-[150px]"
+      style="animation-delay: -10s"
     >
     </div>
   </div>
@@ -60,45 +42,64 @@ const badges = [
     >
       <!-- Left content -->
       <div class="relative z-10">
-        <div class="section-label">Tecnología • Negocios • Contenido</div>
+        <div class="reveal section-label">
+          <span class="animate-pulse-dot inline-block h-2 w-2 rounded-full bg-[var(--gold)]"></span>
+          Programación • Negocios • Contenido
+        </div>
 
         <h1
-          class="mt-6 max-w-4xl text-4xl font-black leading-[0.98] tracking-[-0.055em] text-[var(--text-main)] sm:text-5xl lg:text-6xl xl:text-7xl"
+          class="reveal mt-6 max-w-4xl text-4xl font-extrabold leading-[1.02] tracking-[-0.04em] text-[var(--text-main)] sm:text-5xl lg:text-6xl xl:text-[4.2rem]"
+          style="--reveal-delay: 80ms"
         >
-          Construyo sistemas digitales, negocios y contenido
-          <span class="gold-gradient-text block">con propósito.</span>
+          Hola, soy Cristian. Soy
+          <span class="rotator align-bottom" data-rotator>
+            {
+              roles.map((role) => (
+                <span class="gold-gradient-text whitespace-nowrap">{role}</span>
+              ))
+            }
+          </span>
         </h1>
 
         <p
-          class="mt-5 max-w-2xl text-base leading-7 text-[var(--text-muted)] sm:text-lg"
+          class="reveal mt-6 max-w-2xl text-base leading-7 text-[var(--text-muted)] sm:text-lg"
+          style="--reveal-delay: 160ms"
         >
-          Soy Cristian Posada. Integro tecnología, desarrollo web,
-          infraestructura, contenido y marca personal en un ecosistema diseñado
-          para crear valor real, generar oportunidades y construir proyectos con
-          visión.
+          Integro tecnología, desarrollo web, infraestructura, negocios y
+          contenido en un solo ecosistema. Construyo sistemas digitales con
+          <span class="text-[var(--gold-light)]">ProCode</span> y documento el
+          proceso real en mi canal de negocios digitales.
         </p>
 
-        <div class="mt-7 flex flex-col gap-4 sm:flex-row">
+        <div
+          class="reveal mt-7 flex flex-col gap-4 sm:flex-row"
+          style="--reveal-delay: 240ms"
+        >
           <a href="#proyectos" class="btn-gold px-7 py-4 text-sm sm:text-base">
             Conoce mis proyectos
             <span aria-hidden="true">→</span>
           </a>
 
-          <a
-            href="#contacto"
-            class="btn-outline px-7 py-4 text-sm sm:text-base"
-          >
-            Hablemos
+          <a href="#contacto" class="btn-outline px-7 py-4 text-sm sm:text-base">
+            Trabajemos juntos
             <span aria-hidden="true">↗</span>
           </a>
         </div>
 
-        <div class="mt-8 grid max-w-xl grid-cols-3 gap-3 sm:gap-4">
+        <div
+          class="reveal mt-8 grid max-w-xl grid-cols-3 gap-3 sm:gap-4"
+          style="--reveal-delay: 320ms"
+        >
           {
             highlights.map((item) => (
               <div class="soft-card rounded-2xl p-3 text-center">
-                <p class="gold-gradient-text text-2xl font-black sm:text-3xl">
-                  {item.value}
+                <p
+                  class="gold-gradient-text text-2xl font-extrabold sm:text-3xl"
+                  data-count={item.value}
+                  data-prefix={item.prefix}
+                  data-suffix={item.suffix}
+                >
+                  {item.prefix}0{item.suffix}
                 </p>
                 <p class="mt-2 text-xs font-medium leading-5 text-[var(--text-muted)] sm:text-sm">
                   {item.label}
@@ -110,10 +111,10 @@ const badges = [
       </div>
 
       <!-- Right visual -->
-      <div class="relative mx-auto w-full max-w-xl lg:max-w-none">
+      <div class="reveal relative mx-auto w-full max-w-xl lg:max-w-none" style="--reveal-delay: 200ms">
         <!-- Floating background frame -->
         <div
-          class="absolute inset-8 rounded-[2.5rem] border border-[var(--border-gold)] bg-[rgba(214,168,79,0.04)] blur-sm"
+          class="animate-float absolute inset-8 rounded-[2.5rem] border border-[var(--border-gold)] bg-[rgba(214,168,79,0.04)] blur-sm"
         >
         </div>
 
@@ -135,61 +136,50 @@ const badges = [
 
             <div class="flex gap-2">
               <span
-                class="h-2.5 w-2.5 rounded-full bg-[var(--gold)] shadow-[0_0_18px_rgba(214,168,79,0.9)]"
+                class="animate-pulse-dot h-2.5 w-2.5 rounded-full bg-[var(--gold)]"
               ></span>
               <span class="h-2.5 w-2.5 rounded-full bg-white/20"></span>
               <span class="h-2.5 w-2.5 rounded-full bg-white/20"></span>
             </div>
           </div>
 
-          <!-- Portrait placeholder -->
-          <div
-            class="relative overflow-hidden rounded-[1.7rem] border border-white/10 bg-gradient-to-br from-[#171717] via-[#0b0b0b] to-[#050505] p-6 sm:p-8"
-          >
-            <div class="absolute inset-0 opacity-40">
-              <div
-                class="absolute left-0 top-0 h-full w-full bg-[radial-gradient(circle_at_top_right,rgba(214,168,79,0.25),transparent_36%)]"
-              >
-              </div>
-              <div
-                class="absolute bottom-0 left-0 h-40 w-40 rounded-full bg-[rgba(214,168,79,0.13)] blur-[70px]"
-              >
-              </div>
-            </div>
+          <!-- Portrait -->
+          <div class="relative overflow-hidden rounded-[1.7rem] border border-white/10">
+            <img
+              src="/cristian-portrait.jpg"
+              alt="Cristian Posada, desarrollador y emprendedor"
+              width="1500"
+              height="1000"
+              loading="eager"
+              class="h-[19rem] w-full object-cover object-[center_20%] sm:h-[21rem] lg:h-[23rem]"
+            />
 
             <div
-              class="relative z-10 flex min-h-[20rem] flex-col justify-between"
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505] via-[rgba(5,5,5,0.35)] to-transparent"
             >
-              <div class="flex justify-end">
-                <span
-                  class="rounded-full border border-[var(--border-gold)] bg-black/30 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[var(--gold-light)]"
-                >
-                  Digital Builder
-                </span>
-              </div>
+            </div>
+            <div
+              class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(214,168,79,0.18),transparent_45%)]"
+            >
+            </div>
 
-              <div
-                class="mx-auto flex h-40 w-40 items-center justify-center rounded-full border border-[var(--border-gold)] bg-[rgba(255,255,255,0.035)] shadow-[0_0_70px_rgba(214,168,79,0.16)] sm:h-48 sm:w-48"
+            <div class="absolute right-4 top-4">
+              <span
+                class="rounded-full border border-[var(--border-gold)] bg-black/40 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[var(--gold-light)] backdrop-blur-md"
               >
-                <div
-                  class="flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-[var(--gold-light)] via-[var(--gold)] to-[var(--gold-dark)] text-4xl font-black text-black sm:h-36 sm:w-36 sm:text-5xl"
-                >
-                  CP
-                </div>
-              </div>
+                Digital Builder
+              </span>
+            </div>
 
-              <div class="text-center">
-                <p
-                  class="font-serif text-3xl italic text-[var(--gold-light)] sm:text-4xl"
-                >
-                  Cristian Posada
-                </p>
-                <p
-                  class="mt-3 text-xs font-semibold uppercase tracking-[0.26em] text-[var(--text-muted)]"
-                >
-                  Creador • Desarrollador • Emprendedor
-                </p>
-              </div>
+            <div class="absolute inset-x-0 bottom-0 p-6">
+              <p class="text-2xl font-bold text-[var(--text-main)] sm:text-3xl">
+                Cristian Posada
+              </p>
+              <p
+                class="mt-2 text-xs font-semibold uppercase tracking-[0.24em] text-[var(--gold-light)]"
+              >
+                Programador • Emprendedor • Creador
+              </p>
             </div>
           </div>
 
@@ -200,64 +190,23 @@ const badges = [
                 <div class="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.035] p-3 transition duration-300 hover:border-[var(--border-gold)] hover:bg-[rgba(214,168,79,0.06)]">
                   <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-gold)] bg-black/30 text-[var(--gold-light)]">
                     {badge.icon === "code" && (
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        class="h-5 w-5"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                      >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          d="M16 18l6-6-6-6M8 6l-6 6 6 6"
-                        />
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
                       </svg>
                     )}
-
                     {badge.icon === "server" && (
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        class="h-5 w-5"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                      >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          d="M4 6h16v5H4zM4 13h16v5H4zM7 8.5h.01M7 15.5h.01"
-                        />
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v5H4zM4 13h16v5H4zM7 8.5h.01M7 15.5h.01" />
                       </svg>
                     )}
-
                     {badge.icon === "play" && (
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        class="h-5 w-5"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                      >
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M8 5.14v13.72c0 .78.86 1.25 1.52.83l10.78-6.86a.98.98 0 0 0 0-1.66L9.52 4.31A.99.99 0 0 0 8 5.14Z" />
                       </svg>
                     )}
-
                     {badge.icon === "signal" && (
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        class="h-5 w-5"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                      >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          d="M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 14 0M2 9.5a15 15 0 0 1 20 0M12 20h.01"
-                        />
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 14 0M2 9.5a15 15 0 0 1 20 0M12 20h.01" />
                       </svg>
                     )}
                   </span>
@@ -275,21 +224,21 @@ const badges = [
             }
           </div>
         </div>
+      </div>
+    </div>
 
-        <!-- Decorative corner card -->
-        <div
-          class="absolute -bottom-6 -left-3 hidden rounded-3xl border border-[var(--border-gold)] bg-black/70 p-5 shadow-[0_20px_70px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:block"
-        >
-          <p
-            class="text-xs uppercase tracking-[0.18em] text-[var(--text-muted)]"
-          >
-            Frase guía
-          </p>
-          <p
-            class="mt-2 max-w-[13rem] text-sm font-semibold leading-6 text-[var(--text-main)]"
-          >
-            Convierto ideas en sistemas y los llevo a resultados medibles.
-          </p>
+    <!-- Tech stack marquee -->
+    <div class="reveal relative -mx-1 mt-4 border-y border-white/5 py-5">
+      <div class="marquee">
+        <div class="marquee__track">
+          {
+            [...stack, ...stack].map((tech) => (
+              <span class="flex items-center gap-3 text-sm font-medium uppercase tracking-[0.2em] text-[var(--text-muted)]">
+                <span class="h-1.5 w-1.5 rounded-full bg-[var(--gold)]"></span>
+                {tech}
+              </span>
+            ))
+          }
         </div>
       </div>
     </div>

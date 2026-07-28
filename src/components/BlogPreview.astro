@@ -7,7 +7,7 @@ const posts = blogPosts.slice(0, 3);
 <section id="blog" class="relative section-padding">
   <div class="section-container">
     <div
-      class="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
+      class="reveal mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
     >
       <div class="max-w-3xl">
         <span class="section-label">Blog / Bitácora</span>
@@ -35,8 +35,11 @@ const posts = blogPosts.slice(0, 3);
 
     <div class="grid gap-5 lg:grid-cols-3">
       {
-        posts.map((post) => (
-          <article class="group overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.025] transition duration-300 hover:-translate-y-1 hover:border-[var(--border-gold)] hover:bg-[rgba(214,168,79,0.045)]">
+        posts.map((post, i) => (
+          <article
+            class="reveal group overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.025] transition duration-300 hover:-translate-y-1 hover:border-[var(--border-gold)] hover:bg-[rgba(214,168,79,0.045)]"
+            style={`--reveal-delay: ${i * 90}ms`}
+          >
             <div class="relative min-h-44 overflow-hidden border-b border-white/10 bg-black/40">
               <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(214,168,79,0.22),transparent_36%),linear-gradient(135deg,rgba(255,255,255,0.06),transparent_35%)]" />
 
