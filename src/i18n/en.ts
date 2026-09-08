@@ -206,13 +206,13 @@ export const en: SiteContent = {
     kicker: "// the difference",
     title: "The expert you hire is the one doing the work",
     lede:
-      "At most agencies you talk to a salesperson, sign, and your project gets finished by someone you never met. Here it's direct: I diagnose, I code, I rank, and I'm the one who answers when something breaks.",
+      "You hire ProCode Systems, and the person who diagnoses, codes, ranks and answers is me. No middlemen, no internal handoffs, and no judgment diluted across people who never spoke to you.",
     points: [
       {
         icon: "user",
         title: "One person accountable",
         description:
-          "No chain of command, no crossed excuses. If something goes wrong, you know exactly who to call — and I pick up.",
+          "No chain of command, no crossed excuses. If something goes wrong, you know exactly who to call — and I'm the one who picks up.",
       },
       {
         icon: "layers",
@@ -242,7 +242,7 @@ export const en: SiteContent = {
         icon: "shield",
         title: "The site is yours",
         description:
-          "Code, domain, hosting and logins in your name. You never end up held hostage by the agency that built it.",
+          "Code, domain, hosting and logins in your name. You are never locked in to whoever built it.",
       },
     ],
   },
@@ -334,8 +334,8 @@ export const en: SiteContent = {
         a: "No. I'm based in Durango, Mexico, and I work remotely with businesses across the United States and Mexico, in English and Spanish. Most projects run over video calls and WhatsApp.",
       },
       {
-        q: "What's the difference between hiring you and hiring an agency?",
-        a: "You talk to the person doing the work. No salesperson, no account manager in between, no junior learning on your project. I take few projects a month precisely so I can keep it that way.",
+        q: "Am I hiring you or ProCode Systems?",
+        a: "Both: ProCode Systems is the company I execute through, and I'm the one doing the work. That means a real contract, invoicing and company backing — while you always talk to the person writing the code and reading your metrics. I take few projects a month precisely so I can keep it that way.",
       },
       {
         q: "Is SEO included in development?",

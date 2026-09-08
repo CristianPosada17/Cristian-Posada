@@ -206,13 +206,13 @@ export const es: SiteContent = {
     kicker: "// el valor diferencial",
     title: "El experto que contratas es el que hace el trabajo",
     lede:
-      "En la mayoría de agencias hablas con un vendedor, firmas, y tu proyecto lo termina alguien que nunca conociste. Aquí el trato es directo: yo diagnostico, yo programo, yo posiciono y yo respondo cuando algo falla.",
+      "Contratas a ProCode Systems y quien diagnostica, programa, posiciona y responde soy yo. Sin intermediarios, sin traspasos internos y sin que el criterio se diluya entre manos que nunca hablaron contigo.",
     points: [
       {
         icon: "user",
         title: "Un solo responsable",
         description:
-          "No hay cadena de mandos ni excusas cruzadas. Si algo sale mal, sabes exactamente a quién llamar, y contesto.",
+          "No hay cadena de mandos ni excusas cruzadas. Si algo sale mal, sabes exactamente a quién llamar, y contesto yo.",
       },
       {
         icon: "layers",
@@ -242,7 +242,7 @@ export const es: SiteContent = {
         icon: "shield",
         title: "El sitio es tuyo",
         description:
-          "Código, dominio, hosting y accesos a tu nombre. Nunca quedas secuestrado por la agencia que te lo hizo.",
+          "Código, dominio, hosting y accesos a tu nombre. Nunca quedas atado a quien te lo construyó.",
       },
     ],
   },
@@ -334,8 +334,8 @@ export const es: SiteContent = {
         a: "No. Vivo en Durango y atiendo a toda la República, pero trabajo en remoto con negocios de México y Estados Unidos, en español e inglés. La mayoría de los proyectos se resuelven por videollamada y WhatsApp.",
       },
       {
-        q: "¿Qué diferencia hay entre contratarte a ti y contratar una agencia?",
-        a: "Que hablas con quien hace el trabajo. No hay vendedor, ni cuenta intermedia, ni junior aprendiendo con tu proyecto. Tomo pocos proyectos al mes justo para poder sostener eso.",
+        q: "¿Trabajo contigo o con ProCode Systems?",
+        a: "Con los dos: ProCode Systems es la empresa desde la que ejecuto, y yo soy quien hace el trabajo. Eso significa contrato, factura y respaldo de empresa, pero hablando siempre con la persona que escribe el código y revisa tus métricas. Tomo pocos proyectos al mes justo para poder sostener eso.",
       },
       {
         q: "¿El SEO está incluido en el desarrollo?",
