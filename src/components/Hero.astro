@@ -1,246 +1,186 @@
 ---
-import { stack } from "../data/site";
+import Icon from "./Icon.astro";
+import { useContent } from "../i18n";
+import { path, type Locale } from "../i18n/config";
+import { CALENDLY_URL, stack, COMPANY_NAME, COMPANY_URL } from "../data/site";
 
-const roles = ["Programador", "Emprendedor", "Creador de contenido"];
-
-const highlights = [
-  { value: 5, prefix: "+", suffix: "", label: "Años construyendo" },
-  { value: 20, prefix: "", suffix: "+", label: "Proyectos lanzados" },
-  { value: 100, prefix: "", suffix: "%", label: "Comprometido" },
-];
-
-const badges = [
-  { title: "Desarrollo Web", icon: "code" },
-  { title: "Sistemas", icon: "server" },
-  { title: "Contenido", icon: "play" },
-  { title: "Streaming", icon: "signal" },
-];
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useContent(locale);
 ---
 
-<section id="inicio" class="relative min-h-screen overflow-hidden pt-20 lg:pt-24">
-  <!-- Aurora background -->
-  <div class="pointer-events-none absolute inset-0 -z-10">
-    <div
-      class="animate-aurora absolute left-[-8rem] top-28 h-80 w-80 rounded-full bg-[rgba(214,168,79,0.14)] blur-[110px]"
-    >
-    </div>
-    <div
-      class="animate-aurora absolute right-[-10rem] top-20 h-96 w-96 rounded-full bg-[rgba(242,200,121,0.10)] blur-[130px]"
-      style="animation-delay: -6s"
-    >
-    </div>
-    <div
-      class="animate-aurora absolute bottom-0 left-1/2 h-80 w-[42rem] -translate-x-1/2 rounded-full bg-[rgba(214,168,79,0.08)] blur-[150px]"
-      style="animation-delay: -10s"
-    >
-    </div>
+<section id="inicio" class="relative overflow-hidden pt-28 lg:pt-32">
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__blob" style="width:34rem;height:34rem;top:-6rem;left:-10rem;background:var(--aurora-1);"></div>
+    <div class="aurora__blob" style="width:30rem;height:30rem;top:2rem;right:-8rem;background:var(--aurora-2);animation-delay:-7s;"></div>
+    <div class="aurora__blob" style="width:38rem;height:22rem;bottom:-8rem;left:35%;background:var(--aurora-3);animation-delay:-13s;"></div>
   </div>
 
   <div class="section-container">
-    <div
-      class="grid min-h-[calc(100vh-6rem)] items-center gap-10 py-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16 lg:py-10"
-    >
-      <!-- Left content -->
+    <div class="grid items-center gap-12 pb-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-24">
+      <!-- Columna izquierda -->
       <div class="relative z-10">
-        <div class="reveal section-label">
-          <span class="animate-pulse-dot inline-block h-2 w-2 rounded-full bg-[var(--gold)]"></span>
-          Programación • Negocios • Contenido
-        </div>
+        <p class="reveal kicker">
+          <span class="animate-pulse-dot inline-block h-1.5 w-1.5 rounded-full" style="background: var(--accent); color: var(--accent);"></span>
+          {t.hero.kicker}
+        </p>
 
-        <h1
-          class="reveal mt-6 max-w-4xl text-4xl font-extrabold leading-[1.02] tracking-[-0.04em] text-[var(--text-main)] sm:text-5xl lg:text-6xl xl:text-[4.2rem]"
-          style="--reveal-delay: 80ms"
-        >
-          Hola, soy Cristian. Soy
-          <span class="rotator align-bottom" data-rotator>
-            {
-              roles.map((role) => (
-                <span class="gold-gradient-text whitespace-nowrap">{role}</span>
-              ))
-            }
+        <h1 class="reveal display-1 mt-6" style="--reveal-delay: 60ms">
+          <span class="block">{t.hero.titleLead}</span>
+          <span class="rotator mt-1 block" data-rotator>
+            {t.hero.titleRotator.map((line) => (
+              <span data-word class="grad-text">{line}</span>
+            ))}
           </span>
         </h1>
 
-        <p
-          class="reveal mt-6 max-w-2xl text-base leading-7 text-[var(--text-muted)] sm:text-lg"
-          style="--reveal-delay: 160ms"
-        >
-          Integro tecnología, desarrollo web, infraestructura, negocios y
-          contenido en un solo ecosistema. Construyo sistemas digitales con
-          <span class="text-[var(--gold-light)]">ProCode</span> y documento el
-          proceso real en mi canal de negocios digitales.
+        <p class="reveal mono mt-4 text-[0.82rem] tracking-[0.02em]" style="--reveal-delay: 100ms; color: var(--gold-light);">
+          {t.hero.titleTail}
         </p>
 
-        <div
-          class="reveal mt-7 flex flex-col gap-4 sm:flex-row"
-          style="--reveal-delay: 240ms"
-        >
-          <a href="#proyectos" class="btn-gold px-7 py-4 text-sm sm:text-base">
-            Conoce mis proyectos
-            <span aria-hidden="true">→</span>
-          </a>
+        <p class="reveal lede mt-6 max-w-xl" style="--reveal-delay: 150ms">
+          {t.hero.lede}
+        </p>
 
-          <a href="#contacto" class="btn-outline px-7 py-4 text-sm sm:text-base">
-            Trabajemos juntos
-            <span aria-hidden="true">↗</span>
+        <div class="reveal mt-8 flex flex-col gap-3 sm:flex-row" style="--reveal-delay: 220ms">
+          <a href={CALENDLY_URL} target="_blank" rel="noopener" class="btn btn--primary btn--lg">
+            {t.hero.ctaPrimary}
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+          <a href={path("services", locale)} class="btn btn--ghost btn--lg">
+            {t.hero.ctaSecondary}
           </a>
         </div>
 
-        <div
-          class="reveal mt-8 grid max-w-xl grid-cols-3 gap-3 sm:gap-4"
-          style="--reveal-delay: 320ms"
-        >
-          {
-            highlights.map((item) => (
-              <div class="soft-card rounded-2xl p-3 text-center">
-                <p
-                  class="gold-gradient-text text-2xl font-extrabold sm:text-3xl"
-                  data-count={item.value}
-                  data-prefix={item.prefix}
-                  data-suffix={item.suffix}
-                >
-                  {item.prefix}0{item.suffix}
-                </p>
-                <p class="mt-2 text-xs font-medium leading-5 text-[var(--text-muted)] sm:text-sm">
-                  {item.label}
-                </p>
-              </div>
-            ))
-          }
+        <p class="reveal mono mt-4 text-[0.7rem] uppercase tracking-[0.16em]" style="--reveal-delay: 260ms; color: var(--muted);">
+          {t.hero.ctaNote}
+        </p>
+
+        <ul class="reveal mt-7 space-y-2.5" style="--reveal-delay: 300ms">
+          {t.hero.proofPoints.map((point) => (
+            <li class="flex items-start gap-2.5 text-sm leading-6" style="color: var(--muted);">
+              <span class="mt-0.5 grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full" style="background: rgba(37,99,235,.16); color: var(--brand-soft);">
+                <Icon name="check" class="h-3 w-3" />
+              </span>
+              {point}
+            </li>
+          ))}
+        </ul>
+
+        <div class="reveal mt-9 grid max-w-lg grid-cols-3 gap-3" style="--reveal-delay: 360ms">
+          {t.hero.stats.map((s) => (
+            <div class="card p-3.5 text-center sm:p-4">
+              <p
+                class="grad-text text-2xl font-bold sm:text-[1.9rem]"
+                style="font-family: var(--font-display);"
+                data-count={s.value}
+                data-prefix={s.prefix}
+                data-suffix={s.suffix}
+              >
+                {s.prefix}0{s.suffix}
+              </p>
+              <p class="mt-1.5 text-[0.7rem] leading-4 sm:text-xs" style="color: var(--muted);">{s.label}</p>
+            </div>
+          ))}
         </div>
       </div>
 
-      <!-- Right visual -->
-      <div class="reveal relative mx-auto w-full max-w-xl lg:max-w-none" style="--reveal-delay: 200ms">
-        <!-- Floating background frame -->
+      <!-- Columna derecha: retrato -->
+      <div class="reveal relative mx-auto w-full max-w-md lg:max-w-none" style="--reveal-delay: 180ms">
         <div
-          class="animate-float absolute inset-8 rounded-[2.5rem] border border-[var(--border-gold)] bg-[rgba(214,168,79,0.04)] blur-sm"
-        >
-        </div>
+          class="animate-float pointer-events-none absolute inset-6 rounded-[2.4rem] border"
+          style="border-color: var(--border-strong); background: rgba(37,99,235,.05);"
+          aria-hidden="true"
+        ></div>
 
-        <div
-          class="relative gold-card overflow-hidden rounded-[2rem] p-4 sm:rounded-[2.2rem] sm:p-5"
-        >
-          <!-- Card top detail -->
-          <div class="mb-5 flex items-center justify-between">
-            <div>
-              <p class="text-sm font-semibold text-[var(--text-main)]">
-                Personal Brand Hub
-              </p>
-              <p
-                class="mt-1 text-xs uppercase tracking-[0.22em] text-[var(--text-muted)]"
-              >
-                CristianPosada.com
-              </p>
-            </div>
-
-            <div class="flex gap-2">
-              <span
-                class="animate-pulse-dot h-2.5 w-2.5 rounded-full bg-[var(--gold)]"
-              ></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-white/20"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-white/20"></span>
-            </div>
+        <div class="card shine relative overflow-hidden p-3.5 sm:p-4" data-tilt style="border-radius: var(--radius-lg);">
+          <div class="mb-3.5 flex items-center justify-between px-1">
+            <p class="mono text-[0.66rem] uppercase tracking-[0.2em]" style="color: var(--muted);">
+              cristianposada.com
+            </p>
+            <span class="flex gap-1.5" aria-hidden="true">
+              <span class="animate-pulse-dot h-2 w-2 rounded-full" style="background: var(--accent); color: var(--accent);"></span>
+              <span class="h-2 w-2 rounded-full" style="background: var(--tint-2);"></span>
+              <span class="h-2 w-2 rounded-full" style="background: var(--tint-2);"></span>
+            </span>
           </div>
 
-          <!-- Portrait -->
-          <div class="relative overflow-hidden rounded-[1.7rem] border border-white/10">
+          <div class="relative overflow-hidden" style="border-radius: calc(var(--radius) - 0.15rem); border: 1px solid var(--border);">
             <img
               src="/cristian-portrait.jpg"
-              alt="Cristian Posada, desarrollador y emprendedor"
+              alt={t.hero.portraitAlt}
               width="1500"
               height="1000"
               loading="eager"
-              class="h-[19rem] w-full object-cover object-[center_20%] sm:h-[21rem] lg:h-[23rem]"
+              fetchpriority="high"
+              decoding="async"
+              class="h-[20rem] w-full object-cover object-[center_18%] sm:h-[23rem] lg:h-[25rem]"
             />
 
-            <div
-              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505] via-[rgba(5,5,5,0.35)] to-transparent"
-            >
-            </div>
-            <div
-              class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(214,168,79,0.18),transparent_45%)]"
-            >
-            </div>
+            <div class="pointer-events-none absolute inset-0" style="background: linear-gradient(to top, rgba(3,7,18,.96) 4%, rgba(6,11,24,.55) 42%, transparent 74%);"></div>
+            <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 82% 12%, rgba(56,189,248,.22), transparent 46%);"></div>
 
-            <div class="absolute right-4 top-4">
-              <span
-                class="rounded-full border border-[var(--border-gold)] bg-black/40 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[var(--gold-light)] backdrop-blur-md"
-              >
-                Digital Builder
+            <span
+              class="absolute right-3.5 top-3.5 rounded-full border px-3 py-1.5 text-[0.66rem] font-semibold uppercase tracking-[0.14em] backdrop-blur-md"
+              style="border-color: var(--gold-border); background: rgba(6,11,24,.55); color: var(--gold-light);"
+            >
+              {t.hero.badge}
+            </span>
+
+            <div class="absolute inset-x-0 bottom-0 p-5">
+              <p class="text-2xl font-bold" style="color: #fff; font-family: var(--font-display);">{t.hero.cardTitle}</p>
+              <p class="mono mt-1.5 text-[0.68rem] uppercase tracking-[0.16em]" style="color: rgba(226,232,240,.85);">
+                {t.hero.cardRole}
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-3.5 flex flex-wrap gap-2 px-0.5">
+            {t.hero.cardTags.map((tag) => <span class="chip chip--brand">{tag}</span>)}
+          </div>
+
+          <a
+            href={COMPANY_URL}
+            target="_blank"
+            rel="noopener"
+            class="mt-3.5 flex items-center justify-between rounded-xl border px-4 py-3 transition"
+            style="border-color: var(--gold-border); background: rgba(214,168,79,.05);"
+          >
+            <span>
+              <span class="mono block text-[0.62rem] uppercase tracking-[0.2em]" style="color: var(--muted);">
+                {locale === "es" ? "Mi empresa" : "My company"}
               </span>
-            </div>
-
-            <div class="absolute inset-x-0 bottom-0 p-6">
-              <p class="text-2xl font-bold text-[var(--text-main)] sm:text-3xl">
-                Cristian Posada
-              </p>
-              <p
-                class="mt-2 text-xs font-semibold uppercase tracking-[0.24em] text-[var(--gold-light)]"
-              >
-                Programador • Emprendedor • Creador
-              </p>
-            </div>
-          </div>
-
-          <!-- Floating badges -->
-          <div class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            {
-              badges.map((badge) => (
-                <div class="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.035] p-3 transition duration-300 hover:border-[var(--border-gold)] hover:bg-[rgba(214,168,79,0.06)]">
-                  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-gold)] bg-black/30 text-[var(--gold-light)]">
-                    {badge.icon === "code" && (
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
-                      </svg>
-                    )}
-                    {badge.icon === "server" && (
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v5H4zM4 13h16v5H4zM7 8.5h.01M7 15.5h.01" />
-                      </svg>
-                    )}
-                    {badge.icon === "play" && (
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M8 5.14v13.72c0 .78.86 1.25 1.52.83l10.78-6.86a.98.98 0 0 0 0-1.66L9.52 4.31A.99.99 0 0 0 8 5.14Z" />
-                      </svg>
-                    )}
-                    {badge.icon === "signal" && (
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 14 0M2 9.5a15 15 0 0 1 20 0M12 20h.01" />
-                      </svg>
-                    )}
-                  </span>
-
-                  <div>
-                    <p class="text-sm font-bold text-[var(--text-main)]">
-                      {badge.title}
-                    </p>
-                    <p class="mt-1 text-xs text-[var(--text-muted)]">
-                      Parte del ecosistema
-                    </p>
-                  </div>
-                </div>
-              ))
-            }
-          </div>
+              <span class="block text-sm font-semibold" style="color: var(--gold-light);">{COMPANY_NAME}</span>
+            </span>
+            <Icon name="arrow-up-right" class="h-4 w-4" />
+          </a>
         </div>
       </div>
     </div>
 
-    <!-- Tech stack marquee -->
-    <div class="reveal relative -mx-1 mt-4 border-y border-white/5 py-5">
+    <!-- Marquee de stack -->
+    <div class="reveal relative -mx-1 border-y py-5" style="border-color: var(--border);">
       <div class="marquee">
         <div class="marquee__track">
-          {
-            [...stack, ...stack].map((tech) => (
-              <span class="flex items-center gap-3 text-sm font-medium uppercase tracking-[0.2em] text-[var(--text-muted)]">
-                <span class="h-1.5 w-1.5 rounded-full bg-[var(--gold)]"></span>
-                {tech}
-              </span>
-            ))
-          }
+          {[...stack, ...stack].map((tech) => (
+            <span class="mono flex items-center gap-2.5 text-[0.72rem] uppercase tracking-[0.18em]" style="color: var(--muted);">
+              <span class="h-1 w-1 rounded-full" style="background: var(--brand-soft);"></span>
+              {tech}
+            </span>
+          ))}
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  .rotator { position: relative; display: grid; }
+  .rotator > [data-word] {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translateY(0.35em);
+    transition: opacity 560ms ease, transform 560ms ease;
+  }
+  .rotator > [data-word].is-active { opacity: 1; transform: none; }
+</style>

@@ -1,28 +1,24 @@
 ---
-import MainLayout from "../layouts/Layout.astro";
+import Layout from "../layouts/Layout.astro";
+import HomePage from "../components/pages/HomePage.astro";
+import { useContent } from "../i18n";
+import { faqSchema, servicesSchema, portfolioSchema, reviewsSchema, organizationLink } from "../data/schema";
 
-import Header from "../components/Header.astro";
-import Hero from "../components/Hero.astro";
-import About from "../components/About.astro";
-import Projects from "../components/Projects.astro";
-import Services from "../components/Services.astro";
-import SocialLinks from "../components/SocialLinks.astro";
-import BlogPreview from "../components/BlogPreview.astro";
-import Contact from "../components/Contact.astro";
-import Footer from "../components/Footer.astro";
+const locale = "es" as const;
+const t = useContent(locale);
+const schema = [
+  organizationLink(),
+  faqSchema(locale),
+  portfolioSchema(locale),
+  ...servicesSchema(locale),
+  ...reviewsSchema(locale),
+];
 ---
-
-<MainLayout
-  title="Cristian Posada | Programador, Emprendedor y Creador de contenido"
-  description="Hub personal de Cristian Posada: desarrollo web y sistemas con ProCode, negocios digitales, fitness y contenido. Donde marca personal y agencia se cruzan."
+<Layout
+  title={t.meta.home.title}
+  description={t.meta.home.description}
+  keywords={t.meta.home.keywords}
+  schema={schema}
 >
-  <Header />
-  <Hero />
-  <About />
-  <Services />
-  <Projects />
-  <SocialLinks />
-  <BlogPreview />
-  <Contact />
-  <Footer />
-</MainLayout>
+  <HomePage locale={locale} />
+</Layout>

@@ -1,0 +1,41 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import BlogIndexPage from "../../../components/pages/BlogIndexPage.astro";
+import { useContent } from "../../../i18n";
+import { path } from "../../../i18n/config";
+import { breadcrumbSchema } from "../../../data/schema";
+import { postsFor } from "../../../data/blog";
+import { SITE_URL } from "../../../data/site";
+
+const locale = "en" as const;
+const t = useContent(locale);
+const url = path("blog", locale);
+const schema = [
+  breadcrumbSchema([
+    { name: t.nav.home, url: path("home", locale) },
+    { name: t.nav.blog, url },
+  ]),
+  {
+    "@type": "Blog",
+    "@id": `${SITE_URL}${url}#blog`,
+    name: t.meta.blog.title,
+    description: t.meta.blog.description,
+    inLanguage: "en-US",
+    author: { "@id": `${SITE_URL}/#cristian-posada` },
+    blogPost: postsFor(locale).map((p) => ({
+      "@type": "BlogPosting",
+      headline: p.title[locale],
+      datePublished: p.date,
+      url: `${SITE_URL}${url}/${p.slug[locale]}`,
+    })),
+  },
+];
+---
+<Layout
+  title={t.meta.blog.title}
+  description={t.meta.blog.description}
+  keywords={t.meta.blog.keywords}
+  schema={schema}
+>
+  <BlogIndexPage locale={locale} />
+</Layout>

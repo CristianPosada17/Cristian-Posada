@@ -1,0 +1,25 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+import { path } from "../i18n/config";
+---
+<Layout
+  title="Página no encontrada | Cristian Posada"
+  description="La página que buscas no existe o cambió de dirección."
+  noindex
+>
+  <section class="section-container flex min-h-[70vh] flex-col items-center justify-center py-32 text-center">
+    <p class="mono text-[5rem] font-medium leading-none" style="color: var(--brand-soft); opacity: .3;">404</p>
+    <h1 class="display-2 mt-6">Esta página no existe</h1>
+    <p class="lede mt-4 max-w-md">
+      El enlace cambió o nunca existió. Te dejo de vuelta en el inicio.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href={path("home", "es")} class="btn btn--primary">
+        Ir al inicio
+        <Icon name="arrow-right" class="h-4 w-4" />
+      </a>
+      <a href={path("contact", "es")} class="btn btn--ghost">Contacto</a>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,27 @@
+---
+import Layout from "../layouts/Layout.astro";
+import AboutPage from "../components/pages/AboutPage.astro";
+import { useContent } from "../i18n";
+import { path } from "../i18n/config";
+import { breadcrumbSchema, profilePageSchema, organizationLink } from "../data/schema";
+
+const locale = "es" as const;
+const t = useContent(locale);
+const url = path("about", locale);
+const schema = [
+  breadcrumbSchema([
+    { name: t.nav.home, url: path("home", locale) },
+    { name: t.nav.about, url },
+  ]),
+  profilePageSchema(locale, url),
+  organizationLink(),
+];
+---
+<Layout
+  title={t.meta.about.title}
+  description={t.meta.about.description}
+  keywords={t.meta.about.keywords}
+  schema={schema}
+>
+  <AboutPage locale={locale} />
+</Layout>

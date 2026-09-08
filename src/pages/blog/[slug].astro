@@ -1,72 +1,39 @@
 ---
-import MainLayout from "../../layouts/Layout.astro";
-import Header from "../../components/Header.astro";
-import Footer from "../../components/Footer.astro";
-
-import { blogPosts } from "../../data/blog";
+import Layout from "../../layouts/Layout.astro";
+import BlogPostPage from "../../components/pages/BlogPostPage.astro";
+import { useContent } from "../../i18n";
+import { path } from "../../i18n/config";
+import { blogPosts, type BlogPost } from "../../data/blog";
+import { articleSchema, breadcrumbSchema } from "../../data/schema";
 
 export function getStaticPaths() {
   return blogPosts.map((post) => ({
-    params: { slug: post.slug },
+    params: { slug: post.slug.es },
     props: { post },
   }));
 }
 
-const { post } = Astro.props;
+const locale = "es" as const;
+const { post } = Astro.props as { post: BlogPost };
+const t = useContent(locale);
+const url = `${path("blog", locale)}/${post.slug.es}`;
+const schema = [
+  breadcrumbSchema([
+    { name: t.nav.home, url: path("home", locale) },
+    { name: t.nav.blog, url: path("blog", locale) },
+    { name: post.title.es, url },
+  ]),
+  articleSchema(post, locale, url),
+];
 ---
-
-<MainLayout
-  title={`${post.title} | Cristian Posada`}
-  description={post.excerpt}
+<Layout
+  title={`${post.title.es} | Cristian Posada`}
+  description={post.metaDescription.es}
+  keywords={post.keywords.es}
+  pageType="article"
+  publishedTime={post.date}
+  schema={schema}
+  alternateOverride={{ es: url, en: `/en/blog/${post.slug.en}` }}
 >
-  <Header />
-
-  <article class="relative min-h-screen pt-32 section-padding">
-    <div class="section-container">
-      <div class="mx-auto max-w-4xl">
-        <a
-          href="/#blog"
-          class="mb-8 inline-flex text-sm font-bold text-[var(--gold-light)] transition hover:text-[var(--gold)]"
-        >
-          ← Volver a la página principal
-        </a>
-
-        <div
-          class="gold-card rounded-[2rem] p-6 sm:p-8 lg:rounded-[2.5rem] lg:p-10"
-        >
-          <span class="section-label">{post.category}</span>
-
-          <h1
-            class="mt-6 text-4xl font-black leading-tight tracking-[-0.05em] text-[var(--text-main)] sm:text-5xl lg:text-6xl"
-          >
-            {post.title}
-          </h1>
-
-          <div
-            class="mt-6 flex flex-wrap items-center gap-4 text-sm text-[var(--text-muted)]"
-          >
-            <span>{post.author}</span>
-            <span>•</span>
-            <span>{post.date}</span>
-            <span>•</span>
-            <span>{post.readTime}</span>
-          </div>
-
-          <div class="mt-10 border-t border-white/10 pt-10">
-            <div class="space-y-7">
-              {
-                post.content.map((paragraph) => (
-                  <p class="text-lg leading-9 text-[var(--text-muted)]">
-                    {paragraph}
-                  </p>
-                ))
-              }
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <Footer />
-</MainLayout>
+  <BlogPostPage locale={locale} post={post} />
+</Layout>

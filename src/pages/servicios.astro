@@ -1,0 +1,26 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ServicesPage from "../components/pages/ServicesPage.astro";
+import { useContent } from "../i18n";
+import { path } from "../i18n/config";
+import { servicesSchema, faqSchema, breadcrumbSchema } from "../data/schema";
+
+const locale = "es" as const;
+const t = useContent(locale);
+const schema = [
+  breadcrumbSchema([
+    { name: t.nav.home, url: path("home", locale) },
+    { name: t.nav.services, url: path("services", locale) },
+  ]),
+  faqSchema(locale),
+  ...servicesSchema(locale),
+];
+---
+<Layout
+  title={t.meta.services.title}
+  description={t.meta.services.description}
+  keywords={t.meta.services.keywords}
+  schema={schema}
+>
+  <ServicesPage locale={locale} />
+</Layout>

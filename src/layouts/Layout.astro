@@ -1,104 +1,305 @@
 ---
 import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import {
+  getLocaleFromPath,
+  hreflangs,
+  absolute,
+  LOCALE_META,
+  type Locale,
+} from "../i18n/config";
+import { useContent } from "../i18n";
+import {
+  SITE_URL,
+  GA_MEASUREMENT_ID,
+  PERSON_NAME,
+  COMPANY_NAME,
+  COMPANY_URL,
+  EMAIL,
+  PHONE_E164,
+  CITY,
+  REGION,
+  COUNTRY,
+  GEO,
+  SAME_AS,
+  SCHEMA_AREA_SERVED,
+} from "../data/site";
 
 interface Props {
-  title?: string;
-  description?: string;
+  title: string;
+  description: string;
+  keywords?: string;
+  image?: string;
+  noindex?: boolean;
+  schema?: Record<string, unknown>[];
+  pageType?: "website" | "article";
+  publishedTime?: string;
+  /** Sobrescribe las rutas alternas (blog con slugs traducidos). */
+  alternateOverride?: { es: string; en: string };
 }
 
 const {
-  title = "Cristian Posada | Programador, Emprendedor y Creador de contenido",
-  description = "Hub personal de Cristian Posada: desarrollo web y sistemas con ProCode, negocios digitales, fitness y contenido. Donde marca personal y agencia se cruzan.",
+  title,
+  description,
+  keywords,
+  image = "/og-image.jpg",
+  noindex = false,
+  schema = [],
+  pageType = "website",
+  publishedTime,
+  alternateOverride,
 } = Astro.props;
 
-const siteUrl = "https://cristianposada.com";
+const pathname =
+  Astro.url.pathname !== "/" && Astro.url.pathname.endsWith("/")
+    ? Astro.url.pathname.slice(0, -1)
+    : Astro.url.pathname;
+
+const locale: Locale = getLocaleFromPath(pathname);
+const meta = LOCALE_META[locale];
+const t = useContent(locale);
+const canonical = absolute(pathname);
+const alternates = alternateOverride
+  ? [
+      { hreflang: "es", href: absolute(alternateOverride.es) },
+      { hreflang: "en", href: absolute(alternateOverride.en) },
+      { hreflang: "x-default", href: absolute(alternateOverride.es) },
+    ]
+  : hreflangs(pathname);
+const ogImage = image.startsWith("http") ? image : `${SITE_URL}${image}`;
+const isEs = locale === "es";
+
+/* ---------- JSON-LD base ---------- */
+const personSchema = {
+  "@type": "Person",
+  "@id": `${SITE_URL}/#cristian-posada`,
+  name: PERSON_NAME,
+  givenName: "Cristian",
+  familyName: "Posada",
+  url: SITE_URL,
+  image: `${SITE_URL}/cristian-portrait.jpg`,
+  jobTitle: isEs
+    ? "Desarrollador web y consultor SEO"
+    : "Web developer and SEO consultant",
+  description: isEs
+    ? "Desarrollador web y consultor SEO en Durango, México. Fundador de ProCode Systems. Desarrollo, posicionamiento y marketing digital para negocios en México y Estados Unidos."
+    : "Bilingual web developer and SEO consultant based in Durango, Mexico. Founder of ProCode Systems. Web development, search ranking and digital marketing for businesses in the U.S. and Mexico.",
+  email: `mailto:${EMAIL}`,
+  telephone: PHONE_E164,
+  knowsLanguage: ["es-MX", "en-US"],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: CITY,
+    addressRegion: REGION,
+    addressCountry: COUNTRY,
+  },
+  worksFor: { "@id": `${COMPANY_URL}/#organization` },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Instituto Tecnológico de Durango",
+  },
+  knowsAbout: isEs
+    ? [
+        "Desarrollo web",
+        "SEO técnico",
+        "SEO local",
+        "Marketing digital",
+        "Astro",
+        "TypeScript",
+        "Google Analytics 4",
+        "Automatización de procesos",
+      ]
+    : [
+        "Web development",
+        "Technical SEO",
+        "Local SEO",
+        "Digital marketing",
+        "Astro",
+        "TypeScript",
+        "Google Analytics 4",
+        "Business automation",
+      ],
+  sameAs: SAME_AS,
+};
+
+const businessSchema = {
+  "@type": "ProfessionalService",
+  "@id": `${SITE_URL}/#service`,
+  name: `${PERSON_NAME} — ${COMPANY_NAME}`,
+  alternateName: COMPANY_NAME,
+  url: SITE_URL,
+  image: `${SITE_URL}/og-image.jpg`,
+  logo: `${SITE_URL}/icon-512.png`,
+  founder: { "@id": `${SITE_URL}/#cristian-posada` },
+  description: isEs
+    ? "Desarrollo web a medida, SEO técnico, SEO local y marketing digital para negocios en México y Estados Unidos."
+    : "Custom web development, technical SEO, local SEO and digital marketing for businesses in the U.S. and Mexico.",
+  email: `mailto:${EMAIL}`,
+  telephone: PHONE_E164,
+  priceRange: "$$",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: CITY,
+    addressRegion: REGION,
+    addressCountry: COUNTRY,
+  },
+  geo: { "@type": "GeoCoordinates", latitude: GEO.lat, longitude: GEO.lng },
+  areaServed: SCHEMA_AREA_SERVED,
+  availableLanguage: ["es", "en"],
+  sameAs: SAME_AS,
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ],
+      opens: "09:00",
+      closes: "19:00",
+    },
+  ],
+};
+
+const websiteSchema = {
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  url: SITE_URL,
+  name: PERSON_NAME,
+  inLanguage: [meta.htmlLang],
+  publisher: { "@id": `${SITE_URL}/#cristian-posada` },
+};
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Cristian Posada",
-  url: siteUrl,
-  jobTitle: "Desarrollador, Emprendedor y Creador de contenido",
-  description,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Durango",
-    addressCountry: "MX",
-  },
-  sameAs: [
-    "https://www.youtube.com/@CristianPosadaDigital",
-    "https://www.instagram.com/cristian.pp/",
-    "https://www.tiktok.com/@procode_systems",
-    "https://www.linkedin.com/in/cristian-posada-891401291/",
-    "https://github.com/CristianPosada17",
-  ],
-  worksFor: {
-    "@type": "Organization",
-    name: "ProCode",
-    url: "https://procodedev.com",
-  },
+  "@graph": [personSchema, businessSchema, websiteSchema, ...schema],
 };
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={meta.htmlLang} data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>{title}</title>
+    <meta name="description" content={description} />
+    {keywords && <meta name="keywords" content={keywords} />}
+    <meta name="author" content={PERSON_NAME} />
+    <meta
+      name="robots"
+      content={noindex
+        ? "noindex, nofollow"
+        : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}
+    />
+    <meta name="googlebot" content={noindex ? "noindex" : "index, follow"} />
+    <meta name="theme-color" content="#060b18" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="geo.region" content="MX-DUR" />
+    <meta name="geo.placename" content="Durango" />
+    <meta name="geo.position" content={`${GEO.lat};${GEO.lng}`} />
+    <meta name="ICBM" content={`${GEO.lat}, ${GEO.lng}`} />
 
-    <meta name="author" content="Cristian Posada" />
-    <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#050505" />
-    <link rel="canonical" href={siteUrl} />
+    <link rel="canonical" href={canonical} />
+    {
+      alternates.map((alt) => (
+        <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+      ))
+    }
 
+    <meta property="og:type" content={pageType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Cristian Posada" />
-    <meta property="og:url" content={siteUrl} />
-    <meta property="og:locale" content="es_MX" />
-    <meta property="og:image" content={`${siteUrl}/og-image.jpg`} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={PERSON_NAME} />
+    <meta property="og:locale" content={meta.ogLocale} />
+    <meta
+      property="og:locale:alternate"
+      content={isEs ? "en_US" : "es_MX"}
+    />
+    <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Cristian Posada — Programador, Emprendedor y Creador de contenido" />
+    <meta property="og:image:alt" content={title} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {pageType === "article" && <meta property="article:author" content={PERSON_NAME} />}
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`${siteUrl}/og-image.jpg`} />
+    <meta name="twitter:image" content={ogImage} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+
+    <script is:inline>
+      // Tema sin parpadeo
+      // Oscuro por defecto (identidad de marca). El claro solo si el usuario lo eligió.
+      (function () {
+        try {
+          var stored = localStorage.getItem("cp-theme");
+          document.documentElement.setAttribute(
+            "data-theme",
+            stored === "light" ? "light" : "dark",
+          );
+        } catch (e) {}
+      })();
+    </script>
 
     <script
       type="application/ld+json"
       set:html={JSON.stringify(jsonLd)}
     />
+
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+    ></script>
+    <script is:inline define:vars={{ GA_MEASUREMENT_ID }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", GA_MEASUREMENT_ID);
+    </script>
   </head>
 
   <body>
-    <div class="noise-overlay" aria-hidden="true"></div>
+    <a href="#main" class="skip-link">{t.nav.skipToContent}</a>
+
+    <div class="bg-grid" aria-hidden="true"></div>
     <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
 
-    <main>
+    <Header locale={locale} pathname={pathname} />
+
+    <main id="main">
       <slot />
     </main>
 
+    <Footer locale={locale} />
+
     <script>
-      // Scroll reveal
+      // ---------- Scroll reveal ----------
       const revealEls = document.querySelectorAll<HTMLElement>(".reveal");
       if ("IntersectionObserver" in window && revealEls.length) {
         const io = new IntersectionObserver(
@@ -110,17 +311,19 @@ const jsonLd = {
               }
             });
           },
-          { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+          { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
         );
         revealEls.forEach((el) => io.observe(el));
       } else {
         revealEls.forEach((el) => el.classList.add("is-visible"));
       }
 
-      // Cursor glow
-      const glow = document.getElementById("cursorGlow");
       const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-      if (glow && fine.matches) {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      // ---------- Cursor glow ----------
+      const glow = document.getElementById("cursorGlow");
+      if (glow && fine.matches && !reduced.matches) {
         let raf = 0;
         let tx = 0;
         let ty = 0;
@@ -140,9 +343,8 @@ const jsonLd = {
         );
       }
 
-      // Animated counters
-      const counters =
-        document.querySelectorAll<HTMLElement>("[data-count]");
+      // ---------- Contadores ----------
+      const counters = document.querySelectorAll<HTMLElement>("[data-count]");
       if (counters.length) {
         const countObs = new IntersectionObserver(
           (entries) => {
@@ -152,7 +354,12 @@ const jsonLd = {
               const target = parseFloat(el.dataset.count || "0");
               const suffix = el.dataset.suffix || "";
               const prefix = el.dataset.prefix || "";
-              const dur = 1400;
+              if (reduced.matches) {
+                el.textContent = prefix + target + suffix;
+                countObs.unobserve(el);
+                return;
+              }
+              const dur = 1500;
               const start = performance.now();
               const step = (now: number) => {
                 const p = Math.min((now - start) / dur, 1);
@@ -165,70 +372,103 @@ const jsonLd = {
               countObs.unobserve(el);
             });
           },
-          { threshold: 0.6 },
+          { threshold: 0.5 },
         );
         counters.forEach((el) => countObs.observe(el));
       }
 
-      // Rotating words
-      const rotators =
-        document.querySelectorAll<HTMLElement>("[data-rotator]");
-      rotators.forEach((rotator) => {
-        const words = rotator.querySelectorAll<HTMLElement>("span");
-        if (words.length < 2) {
-          words.forEach((w) => w.classList.add("is-active"));
-          return;
-        }
-        let i = 0;
-        words[0].classList.add("is-active");
-        setInterval(() => {
-          words[i].classList.remove("is-active");
-          i = (i + 1) % words.length;
-          words[i].classList.add("is-active");
-        }, 2200);
-      });
+      // ---------- Rotador de frases ----------
+      document
+        .querySelectorAll<HTMLElement>("[data-rotator]")
+        .forEach((rotator) => {
+          const words = rotator.querySelectorAll<HTMLElement>("[data-word]");
+          if (words.length < 2 || reduced.matches) {
+            words.forEach((w, i) =>
+              w.classList.toggle("is-active", i === 0),
+            );
+            return;
+          }
+          let i = 0;
+          words[0].classList.add("is-active");
+          setInterval(() => {
+            words[i].classList.remove("is-active");
+            i = (i + 1) % words.length;
+            words[i].classList.add("is-active");
+          }, 2600);
+        });
 
-      // Tilt cards
-      const tilts = document.querySelectorAll<HTMLElement>("[data-tilt]");
-      if (fine.matches) {
-        tilts.forEach((card) => {
+      // ---------- Tilt ----------
+      if (fine.matches && !reduced.matches) {
+        document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((card) => {
           card.addEventListener("mousemove", (e) => {
             const r = card.getBoundingClientRect();
             const px = (e.clientX - r.left) / r.width - 0.5;
             const py = (e.clientY - r.top) / r.height - 0.5;
-            card.style.transform = `perspective(900px) rotateY(${px * 7}deg) rotateX(${py * -7}deg)`;
+            card.style.transform = `perspective(1000px) rotateY(${px * 5}deg) rotateX(${py * -5}deg)`;
           });
           card.addEventListener("mouseleave", () => {
-            card.style.transform =
-              "perspective(900px) rotateY(0deg) rotateX(0deg)";
+            card.style.transform = "perspective(1000px) rotateY(0) rotateX(0)";
           });
         });
       }
 
-      // Active nav on scroll
-      const navLinks =
-        document.querySelectorAll<HTMLAnchorElement>("[data-nav]");
-      const sections = Array.from(navLinks)
-        .map((l) => document.querySelector(l.getAttribute("href")!.replace("/", "")))
-        .filter(Boolean) as HTMLElement[];
-      if (sections.length) {
-        const navObs = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              const id = entry.target.getAttribute("id");
-              navLinks.forEach((l) => {
-                l.classList.toggle(
-                  "nav-active",
-                  l.getAttribute("href") === `/#${id}`,
-                );
-              });
-            });
-          },
-          { threshold: 0.4 },
+      // ---------- Tema ----------
+      const themeBtns = document.querySelectorAll<HTMLElement>("[data-theme-toggle]");
+      themeBtns.forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const current =
+            document.documentElement.getAttribute("data-theme") === "light"
+              ? "light"
+              : "dark";
+          const next = current === "light" ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", next);
+          try {
+            localStorage.setItem("cp-theme", next);
+          } catch (e) {}
+          document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute("content", next === "light" ? "#f6f8fc" : "#060b18");
+        }),
+      );
+
+      // ---------- Acordeón FAQ ----------
+      document.querySelectorAll<HTMLElement>("[data-faq]").forEach((item) => {
+        const btn = item.querySelector<HTMLButtonElement>("[data-faq-btn]");
+        const panel = item.querySelector<HTMLElement>("[data-faq-panel]");
+        btn?.addEventListener("click", () => {
+          const open = item.getAttribute("data-open") === "true";
+          item.setAttribute("data-open", open ? "false" : "true");
+          btn.setAttribute("aria-expanded", open ? "false" : "true");
+          if (panel) panel.style.maxHeight = open ? "0px" : `${panel.scrollHeight}px`;
+        });
+      });
+
+      // ---------- Eventos GA4 ----------
+      const track = (name: string, params: Record<string, unknown> = {}) => {
+        const w = window as unknown as { gtag?: (...a: unknown[]) => void };
+        if (typeof w.gtag === "function") w.gtag("event", name, params);
+      };
+
+      document.querySelectorAll<HTMLAnchorElement>('a[href*="wa.me"]').forEach((a) =>
+        a.addEventListener("click", () =>
+          track("contact_whatsapp", { link_url: a.href }),
+        ),
+      );
+      document
+        .querySelectorAll<HTMLAnchorElement>('a[href*="calendly.com"]')
+        .forEach((a) =>
+          a.addEventListener("click", () =>
+            track("schedule_click", { link_url: a.href }),
+          ),
         );
-        sections.forEach((s) => navObs.observe(s));
-      }
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="mailto:"]').forEach((a) =>
+        a.addEventListener("click", () => track("contact_email")),
+      );
+      document
+        .querySelectorAll<HTMLAnchorElement>('a[href*="procodedev.com"]')
+        .forEach((a) =>
+          a.addEventListener("click", () => track("outbound_procode")),
+        );
     </script>
   </body>
 </html>

@@ -1,0 +1,219 @@
+---
+import PageHero from "../PageHero.astro";
+import Icon from "../Icon.astro";
+import SectionHead from "../SectionHead.astro";
+import Faq from "../Faq.astro";
+import { useContent } from "../../i18n";
+import type { Locale } from "../../i18n/config";
+import {
+  CALENDLY_URL,
+  EMAIL,
+  PHONE_DISPLAY,
+  whatsappUrl,
+  LOCATION_URL,
+  SERVICE_AREAS_ES,
+  SERVICE_AREAS_EN,
+  WHATSAPP_NUMBER,
+} from "../../data/site";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useContent(locale);
+const areas = locale === "es" ? SERVICE_AREAS_ES : SERVICE_AREAS_EN;
+---
+<PageHero
+  locale={locale}
+  kicker={t.contact.kicker}
+  title={t.contact.title}
+  lede={t.contact.lede}
+  crumb={t.nav.contact}
+/>
+
+<section class="section-padding pt-4">
+  <div class="section-container">
+    <div class="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
+      <!-- Calendly -->
+      <div class="reveal card card--gold p-7 lg:p-9">
+        <p class="kicker kicker--gold">{t.finalCta.kicker}</p>
+        <h2 class="display-3 mt-4 text-2xl">{t.contact.calendlyTitle}</h2>
+        <p class="mt-4 text-sm leading-relaxed" style="color: var(--muted);">{t.contact.calendlyLede}</p>
+
+        <ul class="mt-6 space-y-2.5">
+          {t.contact.calendlyBullets.map((b) => (
+            <li class="flex items-start gap-2.5 text-sm leading-6" style="color: var(--muted);">
+              <span class="mt-0.5 grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full" style="background: rgba(214,168,79,.14); color: var(--gold-light);">
+                <Icon name="check" class="h-3 w-3" />
+              </span>
+              {b}
+            </li>
+          ))}
+        </ul>
+
+        <a href={CALENDLY_URL} target="_blank" rel="noopener" class="btn btn--gold mt-7">
+          <Icon name="calendar" class="h-4 w-4" />
+          {t.contact.calendlyCta}
+        </a>
+      </div>
+
+      <!-- Contacto directo -->
+      <div class="reveal card p-7 lg:p-9" style="--reveal-delay: 80ms">
+        <h2 class="display-3 text-2xl">{t.contact.directTitle}</h2>
+
+        <div class="mt-6 space-y-3">
+          <a href={whatsappUrl(t.contact.whatsappMessage)} target="_blank" rel="noopener" class="contact-row group flex items-start gap-4 rounded-xl border p-4 transition" style="border-color: var(--border);">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style="background: rgba(37,211,102,.14); color: #25d366;">
+              <Icon name="whatsapp" class="h-5 w-5" />
+            </span>
+            <span>
+              <span class="block text-sm font-semibold" style="color: var(--text-strong);">{t.contact.whatsappLabel}</span>
+              <span class="mono block text-[0.78rem]" style="color: var(--brand-soft);">{PHONE_DISPLAY}</span>
+              <span class="mt-1 block text-xs leading-5" style="color: var(--muted);">{t.contact.whatsappNote}</span>
+            </span>
+          </a>
+
+          <a href={`mailto:${EMAIL}`} class="contact-row group flex items-start gap-4 rounded-xl border p-4 transition" style="border-color: var(--border);">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style="background: rgba(37,99,235,.14); color: var(--brand-soft);">
+              <Icon name="mail" class="h-5 w-5" />
+            </span>
+            <span>
+              <span class="block text-sm font-semibold" style="color: var(--text-strong);">{t.contact.emailLabel}</span>
+              <span class="mono block break-all text-[0.78rem]" style="color: var(--brand-soft);">{EMAIL}</span>
+              <span class="mt-1 block text-xs leading-5" style="color: var(--muted);">{t.contact.emailNote}</span>
+            </span>
+          </a>
+
+          <a href={LOCATION_URL} target="_blank" rel="noopener" class="contact-row group flex items-start gap-4 rounded-xl border p-4 transition" style="border-color: var(--border);">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style="background: rgba(214,168,79,.14); color: var(--gold-light);">
+              <Icon name="pin" class="h-5 w-5" />
+            </span>
+            <span>
+              <span class="block text-sm font-semibold" style="color: var(--text-strong);">{t.contact.locationLabel}</span>
+              <span class="mt-1 block text-xs leading-5" style="color: var(--muted);">{t.contact.locationNote}</span>
+            </span>
+          </a>
+
+          <div class="flex items-start gap-4 rounded-xl border p-4" style="border-color: var(--border);">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style="background: var(--tint); color: var(--muted);">
+              <Icon name="clock" class="h-5 w-5" />
+            </span>
+            <span>
+              <span class="block text-sm font-semibold" style="color: var(--text-strong);">{t.contact.hoursLabel}</span>
+              <span class="mt-1 block text-xs leading-5" style="color: var(--muted);">{t.contact.hoursNote}</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formulario -->
+    <div class="reveal card mt-5 p-7 lg:p-9">
+      <h2 class="display-3 text-2xl">{t.contact.formTitle}</h2>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed" style="color: var(--muted);">{t.contact.formLede}</p>
+
+      <form id="waForm" class="mt-7 grid gap-4 sm:grid-cols-2" data-wa={WHATSAPP_NUMBER}>
+        <label class="field">
+          <span>{t.contact.formName}</span>
+          <input type="text" name="name" required autocomplete="name" />
+        </label>
+        <label class="field">
+          <span>{t.contact.formBusiness}</span>
+          <input type="text" name="business" autocomplete="organization" />
+        </label>
+        <label class="field">
+          <span>{t.contact.formEmail}</span>
+          <input type="email" name="email" autocomplete="email" />
+        </label>
+        <label class="field">
+          <span>{t.contact.formCity}</span>
+          <input type="text" name="city" autocomplete="address-level2" />
+        </label>
+        <label class="field sm:col-span-2">
+          <span>{t.contact.formMessage}</span>
+          <textarea name="message" rows="4" required></textarea>
+        </label>
+        <div class="sm:col-span-2">
+          <button type="submit" class="btn btn--wa">
+            <Icon name="whatsapp" class="h-4 w-4" />
+            {t.contact.formSubmit}
+          </button>
+          <p class="mono mt-3 text-[0.68rem]" style="color: var(--muted);">{t.contact.formNote}</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section-padding pt-0">
+  <div class="section-container">
+    <SectionHead
+      kicker={locale === "es" ? "// cobertura" : "// coverage"}
+      title={t.contact.areasTitle}
+      lede={t.contact.areasLede}
+      align="center"
+    />
+    <div class="reveal mx-auto mt-9 flex max-w-3xl flex-wrap justify-center gap-2">
+      {areas.map((a) => (
+        <span class="chip"><Icon name="pin" class="h-3.5 w-3.5" />{a}</span>
+      ))}
+    </div>
+  </div>
+</section>
+
+<Faq locale={locale} />
+
+<style>
+  .contact-row:hover { border-color: var(--border-strong); background: var(--tint); }
+  .field { display: grid; gap: 0.5rem; }
+  .field > span {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+  }
+  .field input,
+  .field textarea {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--ghost);
+    padding: 0.8rem 1rem;
+    font-size: 0.92rem;
+    color: var(--text);
+    transition: border-color 220ms ease, background 220ms ease;
+  }
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--border-strong);
+    background: var(--tint);
+  }
+  .field textarea { resize: vertical; }
+</style>
+
+<script>
+  const form = document.getElementById("waForm") as HTMLFormElement | null;
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const get = (k: string) => String(data.get(k) || "").trim();
+    const lines = [
+      `Hola Cristian, soy ${get("name")}.`,
+      get("business") && `Negocio: ${get("business")}`,
+      get("city") && `Ciudad: ${get("city")}`,
+      get("email") && `Correo: ${get("email")}`,
+      "",
+      get("message"),
+      "",
+      "(Enviado desde cristianposada.com)",
+    ].filter(Boolean);
+    const number = form.dataset.wa;
+    const w = window as unknown as { gtag?: (...a: unknown[]) => void };
+    if (typeof w.gtag === "function") w.gtag("event", "contact_form_submit");
+    window.open(
+      `https://wa.me/${number}?text=${encodeURIComponent(lines.join("\n"))}`,
+      "_blank",
+      "noopener",
+    );
+  });
+</script>

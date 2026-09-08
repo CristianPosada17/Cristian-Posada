@@ -1,132 +1,47 @@
 ---
-import { blogPosts } from "../data/blog";
+import Icon from "./Icon.astro";
+import SectionHead from "./SectionHead.astro";
+import { useContent } from "../i18n";
+import { path, type Locale } from "../i18n/config";
+import { postsFor } from "../data/blog";
 
-const posts = blogPosts.slice(0, 3);
+interface Props { locale: Locale; limit?: number }
+const { locale, limit = 3 } = Astro.props;
+const t = useContent(locale);
+const posts = postsFor(locale).slice(0, limit);
+const blogBase = path("blog", locale);
 ---
-
-<section id="blog" class="relative section-padding">
+<section id="blog" class="section-padding relative">
   <div class="section-container">
-    <div
-      class="reveal mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
-    >
-      <div class="max-w-3xl">
-        <span class="section-label">Blog / Bitácora</span>
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <SectionHead kicker={t.blog.kicker} title={t.blog.title} lede={t.blog.lede} />
+      <a href={blogBase} class="reveal link-arrow shrink-0">
+        {locale === "es" ? "Ver todos" : "See all"}
+        <Icon name="arrow-right" class="h-4 w-4" />
+      </a>
+    </div>
 
-        <h2
-          class="mt-5 text-3xl font-black leading-tight tracking-[-0.04em] text-[var(--text-main)] sm:text-4xl lg:text-5xl"
+    <div class="mt-11 grid gap-4 md:grid-cols-3">
+      {posts.map((post, i) => (
+        <a
+          href={`${blogBase}/${post.slug[locale]}`}
+          class="reveal card card--hover group flex flex-col p-6"
+          style={`--reveal-delay: ${i * 80}ms`}
         >
-          Documentando el proceso real, no solo el resultado final.
-        </h2>
+          <div class="flex items-center gap-2.5">
+            <span class="chip chip--brand">{post.category[locale]}</span>
+            <span class="mono text-[0.66rem]" style="color: var(--muted);">{post.readTime[locale]}</span>
+          </div>
 
-        <p class="mt-5 text-base leading-8 text-[var(--text-muted)]">
-          Ideas, aprendizajes y reflexiones sobre tecnología, negocios,
-          disciplina, desarrollo personal y la construcción de proyectos desde
-          cero.
-        </p>
-      </div>
+          <h3 class="display-3 mt-4 text-lg leading-snug">{post.title[locale]}</h3>
+          <p class="mt-3 flex-1 text-sm leading-6" style="color: var(--muted);">{post.excerpt[locale]}</p>
 
-      <a
-        href="/blog"
-        class="hidden text-sm font-bold text-[var(--gold-light)] transition hover:text-[var(--gold)] sm:inline-flex"
-      >
-        Ver todas las entradas →
-      </a>
-    </div>
-
-    <div class="grid gap-5 lg:grid-cols-3">
-      {
-        posts.map((post, i) => (
-          <article
-            class="reveal group overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.025] transition duration-300 hover:-translate-y-1 hover:border-[var(--border-gold)] hover:bg-[rgba(214,168,79,0.045)]"
-            style={`--reveal-delay: ${i * 90}ms`}
-          >
-            <div class="relative min-h-44 overflow-hidden border-b border-white/10 bg-black/40">
-              <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(214,168,79,0.22),transparent_36%),linear-gradient(135deg,rgba(255,255,255,0.06),transparent_35%)]" />
-
-              <div class="absolute inset-0 opacity-40">
-                <div class="h-full w-full bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:42px_42px]" />
-              </div>
-
-              <div class="relative z-10 flex h-44 flex-col justify-between p-6">
-                <span class="w-fit rounded-full border border-[var(--border-gold)] bg-black/40 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[var(--gold-light)]">
-                  {post.category}
-                </span>
-
-                <div>
-                  <p class="text-xs uppercase tracking-[0.2em] text-[var(--text-muted)]">
-                    {post.author}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div class="p-6 sm:p-7">
-              <h3 class="text-2xl font-black leading-tight tracking-[-0.03em] text-[var(--text-main)]">
-                {post.title}
-              </h3>
-
-              <p class="mt-4 min-h-[5.25rem] text-sm leading-7 text-[var(--text-muted)]">
-                {post.excerpt}
-              </p>
-
-              <div class="mt-7 flex flex-wrap items-center gap-4 text-xs font-medium text-[var(--text-muted)]">
-                <span class="inline-flex items-center gap-2">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="h-4 w-4 text-[var(--gold-light)]"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"
-                    />
-                  </svg>
-                  {post.date}
-                </span>
-
-                <span class="inline-flex items-center gap-2">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="h-4 w-4 text-[var(--gold-light)]"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M12 6v6l4 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"
-                    />
-                  </svg>
-                  {post.readTime}
-                </span>
-              </div>
-
-              <a
-                href={`/blog/${post.slug}`}
-                class="mt-7 inline-flex text-sm font-bold text-[var(--gold-light)] transition hover:text-[var(--gold)]"
-              >
-                Leer entrada
-                <span aria-hidden="true" class="ml-2">
-                  →
-                </span>
-              </a>
-            </div>
-          </article>
-        ))
-      }
-    </div>
-
-    <div class="mt-6 sm:hidden">
-      <a href="/blog" class="btn-outline w-full px-5 py-3 text-sm">
-        Ver todas las entradas
-        <span aria-hidden="true">→</span>
-      </a>
+          <span class="link-arrow mt-5 text-sm">
+            {t.blog.readMore}
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </span>
+        </a>
+      ))}
     </div>
   </div>
 </section>

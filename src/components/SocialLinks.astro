@@ -1,151 +1,51 @@
 ---
-import {
-  socials,
-  YOUTUBE_URL,
-  YOUTUBE_NAME,
-  YOUTUBE_HANDLE,
-} from "../data/site";
+import SocialIcon from "./SocialIcon.astro";
+import Icon from "./Icon.astro";
+import SectionHead from "./SectionHead.astro";
+import { useContent } from "../i18n";
+import type { Locale } from "../i18n/config";
+import { socials, YOUTUBE_URL } from "../data/site";
 
-const subscribeUrl = `${YOUTUBE_URL}?sub_confirmation=1`;
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useContent(locale);
 ---
-
-<section id="contenido" class="relative section-padding">
+<section id="contenido" class="section-padding relative">
   <div class="section-container">
-    <div class="reveal gold-card overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:rounded-[2.5rem] lg:p-10">
-      <div class="mb-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-        <div class="max-w-3xl">
-          <span class="section-label">Contenido y redes</span>
-          <h2
-            class="mt-5 text-3xl font-extrabold leading-[1.1] tracking-[-0.03em] text-[var(--text-main)] sm:text-4xl lg:text-5xl"
-          >
-            Todo mi contenido, centralizado
-            <span class="gold-gradient-text">en un solo lugar.</span>
-          </h2>
-        </div>
-        <p class="max-w-md text-sm leading-6 text-[var(--text-muted)]">
-          Documento el proceso real: tecnología, negocios, disciplina, fitness y
-          estilo de vida. El centro de todo es mi canal de YouTube.
-        </p>
-      </div>
+    <SectionHead
+      kicker={locale === "es" ? "// contenido" : "// content"}
+      title={t.about.contentTitle}
+      lede={t.about.contentLede}
+      align="center"
+    />
 
-      <!-- YouTube feature -->
-      <div class="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-        <div
-          class="shine group relative overflow-hidden rounded-[1.7rem] border border-[var(--border-gold)] bg-gradient-to-br from-[#1a1310] via-[#0c0c0c] to-[#050505] p-8 sm:p-10"
+    <div class="mx-auto mt-10 flex max-w-4xl flex-wrap items-center justify-center gap-3">
+      {socials.map((s) => (
+        <a
+          href={s.href}
+          target="_blank"
+          rel="noopener"
+          class="social-card group flex items-center gap-3 rounded-full border px-4 py-2.5 transition"
+          style="border-color: var(--border); background: var(--ghost);"
         >
-          <div class="absolute inset-0 opacity-50">
-            <div class="absolute -right-10 top-0 h-56 w-56 rounded-full bg-[rgba(214,168,79,0.16)] blur-[90px]"></div>
-          </div>
+          <span style="color: var(--muted);"><SocialIcon name={s.icon} class="h-4.5 w-4.5" /></span>
+          <span class="text-sm">
+            <span class="block font-semibold" style="color: var(--text-strong);">{s.name}</span>
+            <span class="mono block text-[0.65rem]" style="color: var(--muted);">{s.handle}</span>
+          </span>
+        </a>
+      ))}
+    </div>
 
-          <div class="relative z-10 flex h-full flex-col">
-            <div class="flex items-center gap-3">
-              <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#ff0033] text-white shadow-[0_0_30px_rgba(255,0,51,0.4)]">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
-                </svg>
-              </span>
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--text-muted)]">
-                  Canal de YouTube
-                </p>
-                <p class="text-lg font-bold text-[var(--text-main)]">
-                  {YOUTUBE_HANDLE}
-                </p>
-              </div>
-            </div>
-
-            <h3 class="mt-8 text-2xl font-extrabold leading-tight text-[var(--text-main)] sm:text-3xl">
-              {YOUTUBE_NAME}
-            </h3>
-            <p class="mt-3 max-w-md text-sm leading-6 text-[var(--text-muted)]">
-              Negocios digitales, desarrollo, emprendimiento y el detrás de
-              cámara de construir ProCode y una marca personal desde cero.
-            </p>
-
-            <div class="mt-auto flex flex-col gap-3 pt-8 sm:flex-row">
-              <a
-                href={subscribeUrl}
-                target="_blank"
-                rel="noopener"
-                class="inline-flex items-center justify-center gap-2 rounded-full bg-[#ff0033] px-6 py-3.5 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_40px_rgba(255,0,51,0.3)]"
-              >
-                Suscribirme
-                <span aria-hidden="true">→</span>
-              </a>
-              <a
-                href={YOUTUBE_URL}
-                target="_blank"
-                rel="noopener"
-                class="btn-outline px-6 py-3.5 text-sm"
-              >
-                Ver el canal
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Socials grid -->
-        <div class="grid grid-cols-2 gap-3 sm:gap-4">
-          {
-            socials.map((social) => (
-              <a
-                href={social.href}
-                target="_blank"
-                rel="noopener"
-                class="group flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition duration-300 hover:border-[var(--border-gold)] hover:bg-[rgba(214,168,79,0.05)]"
-              >
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-gold)] bg-black/30 text-[var(--gold-light)] transition duration-300 group-hover:scale-110">
-                  {social.icon === "youtube" && (
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
-                    </svg>
-                  )}
-                  {social.icon === "instagram" && (
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
-                      <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
-                    </svg>
-                  )}
-                  {social.icon === "tiktok" && (
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M16.5 3c.3 2 1.7 3.6 3.5 3.9v2.5c-1.3 0-2.6-.4-3.6-1.1v5.8a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v2.6a3 3 0 1 0 2.1 2.9V3h2.7Z" />
-                    </svg>
-                  )}
-                  {social.icon === "linkedin" && (
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.8-2 3.7-2 4 0 4.7 2.5 4.7 5.8V21h-4v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21H9z" />
-                    </svg>
-                  )}
-                  {social.icon === "github" && (
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
-                    </svg>
-                  )}
-                  {social.icon === "kick" && (
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M4 3h5v5h2V6h2V3h5v6h-2v2h-2v2h2v2h2v6h-5v-3h-2v-2H9v5H4z" />
-                    </svg>
-                  )}
-                  {social.icon === "twitch" && (
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M4 3h17v11l-4 4h-4l-3 3H5v-3H2V6l2-3Zm2 2v10h3v2l2-2h4l3-3V5H6Zm6 2h2v4h-2V7Zm5 0h2v4h-2V7Z" />
-                    </svg>
-                  )}
-                </span>
-
-                <div class="mt-4">
-                  <p class="text-sm font-bold text-[var(--text-main)]">
-                    {social.name}
-                  </p>
-                  <p class="mt-0.5 truncate text-xs text-[var(--text-muted)]">
-                    {social.handle}
-                  </p>
-                </div>
-              </a>
-            ))
-          }
-        </div>
-      </div>
+    <div class="reveal mt-9 text-center">
+      <a href={YOUTUBE_URL} target="_blank" rel="noopener" class="btn btn--ghost">
+        {locale === "es" ? "Ver el canal en YouTube" : "Watch the YouTube channel"}
+        <Icon name="arrow-up-right" class="h-4 w-4" />
+      </a>
     </div>
   </div>
 </section>
+
+<style>
+  .social-card:hover { border-color: var(--border-strong); background: var(--tint); transform: translateY(-2px); }
+</style>

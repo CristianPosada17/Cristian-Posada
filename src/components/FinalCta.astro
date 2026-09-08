@@ -1,0 +1,39 @@
+---
+import Icon from "./Icon.astro";
+import { useContent } from "../i18n";
+import type { Locale } from "../i18n/config";
+import { CALENDLY_URL, whatsappUrl } from "../data/site";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useContent(locale);
+---
+<section id="agendar" class="section-padding relative">
+  <div class="section-container">
+    <div class="reveal card relative overflow-hidden p-9 text-center lg:p-14" style="border-color: var(--border-strong);">
+      <div class="aurora" aria-hidden="true">
+        <div class="aurora__blob" style="width:34rem;height:26rem;top:-6rem;left:50%;transform:translateX(-50%);background:var(--aurora-1);"></div>
+        <div class="aurora__blob" style="width:24rem;height:20rem;bottom:-6rem;right:-4rem;background:var(--aurora-3);animation-delay:-8s;"></div>
+      </div>
+
+      <div class="relative mx-auto max-w-2xl">
+        <p class="kicker justify-center">{t.finalCta.kicker}</p>
+        <h2 class="display-2 mt-4">{t.finalCta.title}</h2>
+        <p class="lede mt-5">{t.finalCta.lede}</p>
+
+        <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a href={CALENDLY_URL} target="_blank" rel="noopener" class="btn btn--primary btn--lg">
+            <Icon name="calendar" class="h-4 w-4" />
+            {t.finalCta.primary}
+          </a>
+          <a href={whatsappUrl(t.finalCta.whatsappMessage)} target="_blank" rel="noopener" class="btn btn--ghost btn--lg">
+            <Icon name="whatsapp" class="h-4 w-4" />
+            {t.finalCta.secondary}
+          </a>
+        </div>
+
+        <p class="mono mt-5 text-[0.7rem] uppercase tracking-[0.16em]" style="color: var(--muted);">{t.finalCta.note}</p>
+      </div>
+    </div>
+  </div>
+</section>

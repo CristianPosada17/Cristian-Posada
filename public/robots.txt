@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# Bloquea parámetros de rastreo sin valor SEO
+Disallow: /*?utm_
+Disallow: /*?fbclid
+
 Sitemap: https://cristianposada.com/sitemap.xml

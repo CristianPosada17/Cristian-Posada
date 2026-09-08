@@ -1,0 +1,24 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import HomePage from "../../components/pages/HomePage.astro";
+import { useContent } from "../../i18n";
+import { faqSchema, servicesSchema, portfolioSchema, reviewsSchema, organizationLink } from "../../data/schema";
+
+const locale = "en" as const;
+const t = useContent(locale);
+const schema = [
+  organizationLink(),
+  faqSchema(locale),
+  portfolioSchema(locale),
+  ...servicesSchema(locale),
+  ...reviewsSchema(locale),
+];
+---
+<Layout
+  title={t.meta.home.title}
+  description={t.meta.home.description}
+  keywords={t.meta.home.keywords}
+  schema={schema}
+>
+  <HomePage locale={locale} />
+</Layout>

@@ -1,12 +1,29 @@
 ---
-const navLinks = [
-  { label: "Inicio", href: "/#inicio" },
-  { label: "Sobre mí", href: "/#sobre-mi" },
-  { label: "Servicios", href: "/#servicios" },
-  { label: "Proyectos", href: "/#proyectos" },
-  { label: "Contenido", href: "/#contenido" },
-  { label: "Contacto", href: "/#contacto" },
+import Icon from "./Icon.astro";
+import { useContent } from "../i18n";
+import { path, alternatePath, type Locale } from "../i18n/config";
+import { CALENDLY_URL } from "../data/site";
+
+interface Props {
+  locale: Locale;
+  pathname: string;
+}
+const { locale, pathname } = Astro.props;
+const t = useContent(locale);
+
+const links = [
+  { label: t.nav.home, href: path("home", locale) },
+  { label: t.nav.services, href: path("services", locale) },
+  { label: t.nav.about, href: path("about", locale) },
+  { label: t.nav.blog, href: path("blog", locale) },
+  { label: t.nav.contact, href: path("contact", locale) },
 ];
+
+const other: Locale = locale === "es" ? "en" : "es";
+const otherHref = alternatePath(pathname, other);
+
+const isActive = (href: string) =>
+  href === pathname || (href !== "/" && href !== "/en" && pathname.startsWith(href));
 ---
 
 <header
@@ -14,39 +31,33 @@ const navLinks = [
   class="fixed left-0 top-0 z-50 w-full border-b border-transparent transition-all duration-300"
 >
   <div class="section-container">
-    <nav class="flex h-20 items-center justify-between">
-      <!-- Logo -->
-      <a href="/#inicio" class="group flex items-center gap-3">
+    <nav class="flex h-[4.5rem] items-center justify-between gap-4" aria-label="Principal">
+      <a href={path("home", locale)} class="group flex shrink-0 items-center gap-3">
         <span
-          class="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-gold)] bg-white/[0.03] text-sm font-bold text-[var(--gold-light)] shadow-[0_0_30px_rgba(214,168,79,0.12)] transition duration-300 group-hover:border-[rgba(214,168,79,0.55)] group-hover:shadow-[0_0_40px_rgba(214,168,79,0.3)]"
+          class="grid h-10 w-10 place-items-center rounded-xl border text-[0.9rem] font-bold transition duration-300"
+          style="border-color: var(--border-strong); background: linear-gradient(135deg, rgba(37,99,235,.22), rgba(214,168,79,.12)); color: var(--text-strong);"
         >
           CP
         </span>
-
-        <div class="leading-none">
-          <p
-            class="text-base font-semibold tracking-wide text-[var(--text-main)]"
-          >
+        <span class="leading-none">
+          <span class="block text-[0.95rem] font-semibold" style="color: var(--text-strong); font-family: var(--font-display);">
             Cristian Posada
-          </p>
-          <p
-            class="mt-1 hidden text-xs uppercase tracking-[0.24em] text-[var(--text-muted)] sm:block"
-          >
-            Digital Builder
-          </p>
-        </div>
+          </span>
+          <span class="mono mt-1 hidden text-[0.62rem] uppercase tracking-[0.2em] sm:block" style="color: var(--muted);">
+            {t.nav.tagline}
+          </span>
+        </span>
       </a>
 
-      <!-- Desktop navigation -->
       <div
-        class="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1 lg:flex"
+        class="hidden items-center gap-0.5 rounded-full border p-1 lg:flex"
+        style="border-color: var(--border); background: var(--ghost);"
       >
         {
-          navLinks.map((link) => (
+          links.map((link) => (
             <a
               href={link.href}
-              data-nav
-              class="nav-link rounded-full px-4 py-2 text-sm font-medium text-[var(--text-muted)] transition duration-300 hover:bg-white/[0.04] hover:text-[var(--gold-light)]"
+              class:list={["nav-link rounded-full px-3.5 py-2 text-[0.86rem] font-medium transition duration-300", { "is-active": isActive(link.href) }]}
             >
               {link.label}
             </a>
@@ -54,80 +65,71 @@ const navLinks = [
         }
       </div>
 
-      <!-- Desktop CTA -->
-      <div class="hidden items-center gap-3 lg:flex">
-        <a href="/#contacto" class="btn-gold px-5 py-2.5 text-sm">
-          Trabajemos juntos
-          <span aria-hidden="true">→</span>
+      <div class="flex items-center gap-2">
+        <a
+          href={otherHref}
+          hreflang={other}
+          aria-label={t.nav.switchLang}
+          class="hidden h-9 items-center gap-1.5 rounded-full border px-3 text-[0.75rem] font-semibold transition sm:flex"
+          style="border-color: var(--border); color: var(--muted);"
+        >
+          <Icon name="globe" class="h-3.5 w-3.5" />
+          {other.toUpperCase()}
         </a>
+
+        <button
+          type="button"
+          data-theme-toggle
+          aria-label={t.nav.toggleTheme}
+          class="grid h-9 w-9 place-items-center rounded-full border transition"
+          style="border-color: var(--border); color: var(--muted);"
+        >
+          <Icon name="sun" class="theme-icon-light h-4 w-4" />
+          <Icon name="moon" class="theme-icon-dark h-4 w-4" />
+        </button>
+
+        <a href={CALENDLY_URL} target="_blank" rel="noopener" class="btn btn--primary btn--sm hidden sm:inline-flex">
+          {t.nav.cta}
+        </a>
+
+        <button
+          id="menuButton"
+          type="button"
+          class="grid h-9 w-9 place-items-center rounded-full border transition lg:hidden"
+          style="border-color: var(--border); color: var(--text);"
+          aria-label={t.nav.openMenu}
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <Icon name="menu" class="h-4.5 w-4.5" />
+          <Icon name="close" class="hidden h-4.5 w-4.5" />
+        </button>
       </div>
-
-      <!-- Mobile button -->
-      <button
-        id="menuButton"
-        class="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-[var(--text-main)] transition hover:border-[var(--border-gold)] hover:text-[var(--gold-light)] lg:hidden"
-        type="button"
-        aria-label="Abrir menú"
-        aria-expanded="false"
-      >
-        <span class="sr-only">Abrir menú</span>
-
-        <svg
-          id="menuIconOpen"
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-5 w-5"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="1.8"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M4 7h16M4 12h16M4 17h16"></path>
-        </svg>
-
-        <svg
-          id="menuIconClose"
-          xmlns="http://www.w3.org/2000/svg"
-          class="hidden h-5 w-5"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="1.8"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
-      </button>
     </nav>
 
-    <!-- Mobile menu -->
-    <div id="mobileMenu" class="hidden pb-5 lg:hidden">
-      <div
-        class="rounded-3xl border border-[var(--border-gold)] bg-[rgba(10,10,10,0.92)] p-3 shadow-[0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
-      >
+    <div id="mobileMenu" class="hidden pb-4 lg:hidden">
+      <div class="card p-3" style="background: var(--surface); box-shadow: var(--shadow-pop);">
         <div class="flex flex-col gap-1">
           {
-            navLinks.map((link) => (
+            links.map((link) => (
               <a
                 href={link.href}
-                class="mobile-menu-link rounded-2xl px-4 py-3 text-sm font-medium text-[var(--text-muted)] transition duration-300 hover:bg-white/[0.04] hover:text-[var(--gold-light)]"
+                class="mobile-link rounded-xl px-4 py-3 text-sm font-medium transition"
+                style="color: var(--muted);"
               >
                 {link.label}
               </a>
             ))
           }
-
-          <a
-            href="/#contacto"
-            class="mobile-menu-link btn-gold mt-2 px-5 py-3 text-sm"
-          >
-            Trabajemos juntos
-            <span aria-hidden="true">→</span>
-          </a>
+          <div class="mt-2 flex items-center gap-2">
+            <a href={otherHref} hreflang={other} class="btn btn--ghost btn--sm flex-1">
+              <Icon name="globe" class="h-4 w-4" />
+              {other.toUpperCase()}
+            </a>
+            <a href={CALENDLY_URL} target="_blank" rel="noopener" class="btn btn--primary btn--sm flex-[2]">
+              {t.nav.cta}
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -135,51 +137,42 @@ const navLinks = [
 </header>
 
 <style>
-  .nav-link.nav-active {
-    color: var(--gold-light);
-    background: rgba(214, 168, 79, 0.1);
-  }
+  .nav-link { color: var(--muted); }
+  .nav-link:hover { color: var(--text-strong); background: var(--tint); }
+  .nav-link.is-active { color: var(--brand-soft); background: rgba(37, 99, 235, 0.12); }
+  .mobile-link:hover { color: var(--text-strong); background: var(--tint); }
+
   #siteHeader.is-scrolled {
-    border-bottom-color: rgba(255, 255, 255, 0.06);
-    background: rgba(5, 5, 5, 0.72);
+    border-bottom-color: var(--border);
+    background: var(--veil);
     backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
   }
+
 </style>
 
 <script>
-  const menuButton = document.querySelector("#menuButton");
-  const mobileMenu = document.querySelector("#mobileMenu");
-  const menuIconOpen = document.querySelector("#menuIconOpen");
-  const menuIconClose = document.querySelector("#menuIconClose");
-  const mobileMenuLinks = document.querySelectorAll(".mobile-menu-link");
+  const menuButton = document.querySelector<HTMLButtonElement>("#menuButton");
+  const mobileMenu = document.querySelector<HTMLElement>("#mobileMenu");
+  const icons = menuButton?.querySelectorAll("svg");
   const header = document.querySelector("#siteHeader");
 
-  const closeMenu = () => {
-    mobileMenu?.classList.add("hidden");
-    menuIconOpen?.classList.remove("hidden");
-    menuIconClose?.classList.add("hidden");
-    menuButton?.setAttribute("aria-expanded", "false");
+  const setMenu = (open: boolean) => {
+    mobileMenu?.classList.toggle("hidden", !open);
+    menuButton?.setAttribute("aria-expanded", String(open));
+    icons?.[0]?.classList.toggle("hidden", open);
+    icons?.[1]?.classList.toggle("hidden", !open);
   };
 
-  const toggleMenu = () => {
-    const isOpen = !mobileMenu?.classList.contains("hidden");
-    if (isOpen) {
-      closeMenu();
-      return;
-    }
-    mobileMenu?.classList.remove("hidden");
-    menuIconOpen?.classList.add("hidden");
-    menuIconClose?.classList.remove("hidden");
-    menuButton?.setAttribute("aria-expanded", "true");
-  };
+  menuButton?.addEventListener("click", () =>
+    setMenu(mobileMenu?.classList.contains("hidden") ?? true),
+  );
+  document
+    .querySelectorAll(".mobile-link")
+    .forEach((l) => l.addEventListener("click", () => setMenu(false)));
 
-  menuButton?.addEventListener("click", toggleMenu);
-  mobileMenuLinks.forEach((link) => link.addEventListener("click", closeMenu));
-
-  const onScroll = () => {
-    if (window.scrollY > 24) header?.classList.add("is-scrolled");
-    else header?.classList.remove("is-scrolled");
-  };
+  const onScroll = () =>
+    header?.classList.toggle("is-scrolled", window.scrollY > 16);
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 </script>

@@ -1,0 +1,58 @@
+---
+import Icon from "./Icon.astro";
+import { useContent } from "../i18n";
+import { path, type Locale } from "../i18n/config";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useContent(locale);
+---
+<section id="quien-soy" class="section-padding relative">
+  <div class="section-container">
+    <div class="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+      <div class="reveal relative mx-auto w-full max-w-sm lg:max-w-none">
+        <div class="card shine overflow-hidden p-3" style="border-radius: var(--radius-lg);">
+          <img
+            src="/cristian.jpg"
+            alt={t.about.portraitAlt}
+            width="1200"
+            height="1500"
+            loading="lazy"
+            decoding="async"
+            class="h-[24rem] w-full object-cover object-top lg:h-[30rem]"
+            style="border-radius: var(--radius);"
+          />
+        </div>
+        <div
+          class="animate-float absolute -bottom-5 -right-3 max-w-[13rem] rounded-xl border p-4 backdrop-blur-md lg:-right-6"
+          style="border-color: var(--gold-border); background: var(--veil);"
+        >
+          <p class="mono text-[0.6rem] uppercase tracking-[0.18em]" style="color: var(--muted);">Durango, MX</p>
+          <p class="mt-1.5 text-sm font-semibold" style="color: var(--gold-light); font-family: var(--font-display);">
+            {t.hero.badge}
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <p class="reveal kicker kicker--gold">{t.about.kicker}</p>
+        <h2 class="reveal display-2 mt-4" style="--reveal-delay: 60ms">{t.about.title}</h2>
+        <p class="reveal lede mt-5" style="--reveal-delay: 110ms">{t.about.lede}</p>
+
+        <div class="reveal mt-7 grid gap-3 sm:grid-cols-2" style="--reveal-delay: 160ms">
+          {t.about.skills.slice(0, 4).map((s) => (
+            <div class="rounded-xl border p-4" style="border-color: var(--border); background: var(--ghost);">
+              <p class="text-sm font-semibold" style="color: var(--text-strong); font-family: var(--font-display);">{s.title}</p>
+              <p class="mono mt-1.5 text-[0.68rem] leading-4" style="color: var(--muted);">{s.detail}</p>
+            </div>
+          ))}
+        </div>
+
+        <a href={path("about", locale)} class="reveal link-arrow mt-7 inline-flex" style="--reveal-delay: 210ms">
+          {locale === "es" ? "Conoce mi historia completa" : "Read my full story"}
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

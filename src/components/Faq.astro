@@ -1,0 +1,40 @@
+---
+import Icon from "./Icon.astro";
+import SectionHead from "./SectionHead.astro";
+import { useContent } from "../i18n";
+import type { Locale } from "../i18n/config";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useContent(locale);
+---
+<section id="faq" class="section-padding relative">
+  <div class="section-container">
+    <SectionHead kicker={t.faq.kicker} title={t.faq.title} align="center" />
+
+    <div class="mx-auto mt-12 max-w-3xl space-y-3">
+      {t.faq.items.map((item, i) => (
+        <div class="reveal card overflow-hidden" data-faq data-open="false" style={`--reveal-delay: ${i * 50}ms`}>
+          <button
+            type="button"
+            data-faq-btn
+            aria-expanded="false"
+            class="flex w-full items-center justify-between gap-4 p-5 text-left"
+          >
+            <span class="text-[0.98rem] font-semibold" style="color: var(--text-strong); font-family: var(--font-display);">{item.q}</span>
+            <span class="faq-icon grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-transform duration-300" style="border-color: var(--border); color: var(--brand-soft);">
+              <Icon name="plus" class="h-4 w-4" />
+            </span>
+          </button>
+          <div data-faq-panel class="overflow-hidden transition-all duration-400 ease-out" style="max-height: 0;">
+            <p class="px-5 pb-5 text-sm leading-relaxed" style="color: var(--muted);">{item.a}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  [data-faq][data-open="true"] .faq-icon { transform: rotate(45deg); border-color: var(--border-strong); }
+</style>

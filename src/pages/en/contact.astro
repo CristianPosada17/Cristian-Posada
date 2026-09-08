@@ -1,0 +1,32 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ContactPage from "../../components/pages/ContactPage.astro";
+import { useContent } from "../../i18n";
+import { path } from "../../i18n/config";
+import { breadcrumbSchema, faqSchema } from "../../data/schema";
+import { SITE_URL } from "../../data/site";
+
+const locale = "en" as const;
+const t = useContent(locale);
+const url = path("contact", locale);
+const schema = [
+  breadcrumbSchema([
+    { name: t.nav.home, url: path("home", locale) },
+    { name: t.nav.contact, url },
+  ]),
+  {
+    "@type": "ContactPage",
+    "@id": `${SITE_URL}${url}#contact`,
+    mainEntity: { "@id": `${SITE_URL}/#service` },
+  },
+  faqSchema(locale),
+];
+---
+<Layout
+  title={t.meta.contact.title}
+  description={t.meta.contact.description}
+  keywords={t.meta.contact.keywords}
+  schema={schema}
+>
+  <ContactPage locale={locale} />
+</Layout>

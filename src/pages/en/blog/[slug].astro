@@ -1,0 +1,39 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import BlogPostPage from "../../../components/pages/BlogPostPage.astro";
+import { useContent } from "../../../i18n";
+import { path } from "../../../i18n/config";
+import { blogPosts, type BlogPost } from "../../../data/blog";
+import { articleSchema, breadcrumbSchema } from "../../../data/schema";
+
+export function getStaticPaths() {
+  return blogPosts.map((post) => ({
+    params: { slug: post.slug.en },
+    props: { post },
+  }));
+}
+
+const locale = "en" as const;
+const { post } = Astro.props as { post: BlogPost };
+const t = useContent(locale);
+const url = `${path("blog", locale)}/${post.slug.en}`;
+const schema = [
+  breadcrumbSchema([
+    { name: t.nav.home, url: path("home", locale) },
+    { name: t.nav.blog, url: path("blog", locale) },
+    { name: post.title.en, url },
+  ]),
+  articleSchema(post, locale, url),
+];
+---
+<Layout
+  title={`${post.title.en} | Cristian Posada`}
+  description={post.metaDescription.en}
+  keywords={post.keywords.en}
+  pageType="article"
+  publishedTime={post.date}
+  schema={schema}
+  alternateOverride={{ es: `/blog/${post.slug.es}`, en: url }}
+>
+  <BlogPostPage locale={locale} post={post} />
+</Layout>
