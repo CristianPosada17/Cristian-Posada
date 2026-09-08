@@ -12,7 +12,7 @@ const t = useContent(locale);
   <div class="section-container">
     <SectionHead kicker={t.why.kicker} title={t.why.title} lede={t.why.lede} gold />
 
-    <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:gap-5">
       {t.why.points.map((p, i) => (
         <article class="reveal card card--gold group p-6" style={`--reveal-delay: ${i * 70}ms`}>
           <span

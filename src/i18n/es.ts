@@ -60,7 +60,7 @@ export const es: SiteContent = {
   hero: {
     kicker: "// desarrollo web · seo · marketing digital",
     titleLead: "Soy Cristian Posada.",
-    titleRotator: ["Desarrollo tu sitio.", "Lo posiciono en Google.", "Y hago que traiga clientes."],
+    titleRotator: ["Desarrollo tu sitio.", "Te posiciono en Google.", "Y te traigo clientes."],
     titleTail: "Yo. No un equipo que nunca conoces.",
     lede:
       "Desarrollador web y consultor SEO en Durango, México. Diseño, programo y posiciono sitios para negocios en México y Estados Unidos. El experto que contratas es el mismo que escribe cada línea de código y revisa cada métrica.",

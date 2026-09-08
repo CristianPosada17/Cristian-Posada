@@ -21,7 +21,7 @@ const t = useContent(locale);
 
 <section class="section-padding pt-4">
   <div class="section-container">
-    <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+    <div class="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16 xl:gap-24">
       <div class="reveal">
         <div class="card shine sticky top-28 overflow-hidden p-3" style="border-radius: var(--radius-lg);">
           <img
@@ -69,7 +69,7 @@ const t = useContent(locale);
 <section class="section-padding pt-0">
   <div class="section-container">
     <SectionHead kicker={locale === "es" ? "// capacidades" : "// capabilities"} title={t.about.skillsTitle} />
-    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:gap-5">
       {t.about.skills.map((s, i) => (
         <div class="reveal card p-6" style={`--reveal-delay: ${i * 60}ms`}>
           <p class="display-3 text-base">{s.title}</p>

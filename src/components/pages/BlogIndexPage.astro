@@ -25,7 +25,7 @@ const base = path("blog", locale);
     {posts.length === 0 ? (
       <p class="lede">{t.blog.empty}</p>
     ) : (
-      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-5">
         {posts.map((post, i) => (
           <a
             href={`${base}/${post.slug[locale]}`}

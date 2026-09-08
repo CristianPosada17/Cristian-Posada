@@ -5,11 +5,24 @@ interface Props {
   lede?: string;
   align?: "left" | "center";
   gold?: boolean;
+  /** Reparte título y bajada en dos columnas en pantallas grandes. */
+  split?: boolean;
 }
-const { kicker, title, lede, align = "left", gold = false } = Astro.props;
+const { kicker, title, lede, align = "left", gold = false, split = true } = Astro.props;
+const twoCol = split && align === "left" && !!lede;
 ---
-<div class:list={["reveal max-w-3xl", { "mx-auto text-center": align === "center" }]}>
-  <p class:list={["kicker", { "kicker--gold": gold }]}>{kicker}</p>
-  <h2 class="display-2 mt-4">{title}</h2>
-  {lede && <p class="lede mt-5">{lede}</p>}
-</div>
+{twoCol ? (
+  <div class="reveal grid gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16">
+    <div>
+      <p class:list={["kicker", { "kicker--gold": gold }]}>{kicker}</p>
+      <h2 class="display-2 mt-4">{title}</h2>
+    </div>
+    <p class="lede lg:pb-1.5">{lede}</p>
+  </div>
+) : (
+  <div class:list={["reveal", align === "center" ? "mx-auto max-w-4xl text-center" : "max-w-4xl"]}>
+    <p class:list={["kicker", { "kicker--gold": gold }]}>{kicker}</p>
+    <h2 class="display-2 mt-4">{title}</h2>
+    {lede && <p class="lede mt-5">{lede}</p>}
+  </div>
+)}

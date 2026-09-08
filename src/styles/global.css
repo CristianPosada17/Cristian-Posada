@@ -239,13 +239,15 @@
 
     .section-container {
         width: 100%;
-        max-width: 1400px;
+        max-width: 1560px;
         margin-inline: auto;
         padding-inline: 1.15rem;
     }
 
-    @media (min-width: 640px) { .section-container { padding-inline: 1.75rem; } }
-    @media (min-width: 1024px) { .section-container { padding-inline: 2.5rem; } }
+    @media (min-width: 640px) { .section-container { padding-inline: 2rem; } }
+    @media (min-width: 1024px) { .section-container { padding-inline: 3rem; } }
+    @media (min-width: 1440px) { .section-container { padding-inline: 4rem; } }
+    @media (min-width: 1800px) { .section-container { max-width: 1720px; } }
 
     .section-padding { padding-block: 4.5rem; }
     @media (min-width: 1024px) { .section-padding { padding-block: 7rem; } }
@@ -274,14 +276,14 @@
     .kicker--gold { color: var(--gold-light); }
 
     .display-1 {
-        font-size: clamp(2.35rem, 6vw, 4.4rem);
+        font-size: clamp(2.35rem, 5.6vw, 4.9rem);
         font-weight: 700;
         line-height: 1.03;
         letter-spacing: -0.04em;
     }
 
     .display-2 {
-        font-size: clamp(1.85rem, 4vw, 3rem);
+        font-size: clamp(1.85rem, 3.8vw, 3.3rem);
         font-weight: 700;
         line-height: 1.1;
         letter-spacing: -0.036em;

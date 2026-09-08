@@ -17,7 +17,7 @@ const t = useContent(locale);
   </div>
 
   <div class="section-container">
-    <div class="grid items-center gap-12 pb-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-24">
+    <div class="grid items-center gap-12 pb-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20 xl:gap-24 lg:pb-24">
       <!-- Columna izquierda -->
       <div class="relative z-10">
         <p class="reveal kicker">
@@ -27,7 +27,7 @@ const t = useContent(locale);
 
         <h1 class="reveal display-1 mt-6" style="--reveal-delay: 60ms">
           <span class="block">{t.hero.titleLead}</span>
-          <span class="rotator mt-1 block" data-rotator>
+          <span class="rotator mt-3 block" data-rotator>
             {t.hero.titleRotator.map((line) => (
               <span data-word class="grad-text">{line}</span>
             ))}
@@ -38,7 +38,7 @@ const t = useContent(locale);
           {t.hero.titleTail}
         </p>
 
-        <p class="reveal lede mt-6 max-w-xl" style="--reveal-delay: 150ms">
+        <p class="reveal lede mt-6 max-w-2xl" style="--reveal-delay: 150ms">
           {t.hero.lede}
         </p>
 
@@ -67,7 +67,7 @@ const t = useContent(locale);
           ))}
         </ul>
 
-        <div class="reveal mt-9 grid max-w-lg grid-cols-3 gap-3" style="--reveal-delay: 360ms">
+        <div class="reveal mt-9 grid max-w-xl grid-cols-3 gap-3" style="--reveal-delay: 360ms">
           {t.hero.stats.map((s) => (
             <div class="card p-3.5 text-center sm:p-4">
               <p
@@ -86,7 +86,7 @@ const t = useContent(locale);
       </div>
 
       <!-- Columna derecha: retrato -->
-      <div class="reveal relative mx-auto w-full max-w-md lg:max-w-none" style="--reveal-delay: 180ms">
+      <div class="reveal relative mx-auto w-full max-w-lg lg:max-w-none" style="--reveal-delay: 180ms">
         <div
           class="animate-float pointer-events-none absolute inset-6 rounded-[2.4rem] border"
           style="border-color: var(--border-strong); background: rgba(37,99,235,.05);"
@@ -114,7 +114,7 @@ const t = useContent(locale);
               loading="eager"
               fetchpriority="high"
               decoding="async"
-              class="h-[20rem] w-full object-cover object-[center_18%] sm:h-[23rem] lg:h-[25rem]"
+              class="h-[20rem] w-full object-cover object-[center_18%] sm:h-[23rem] lg:h-[27rem] xl:h-[29rem]"
             />
 
             <div class="pointer-events-none absolute inset-0" style="background: linear-gradient(to top, rgba(3,7,18,.96) 4%, rgba(6,11,24,.55) 42%, transparent 74%);"></div>
@@ -175,7 +175,12 @@ const t = useContent(locale);
 </section>
 
 <style>
-  .rotator { position: relative; display: grid; }
+  .rotator {
+    position: relative;
+    display: grid;
+    font-size: clamp(1.75rem, 3.15vw, 3.25rem);
+    line-height: 1.12;
+  }
   .rotator > [data-word] {
     grid-area: 1 / 1;
     opacity: 0;
@@ -183,4 +188,8 @@ const t = useContent(locale);
     transition: opacity 560ms ease, transform 560ms ease;
   }
   .rotator > [data-word].is-active { opacity: 1; transform: none; }
+
+  @media (min-width: 1024px) {
+    .rotator > [data-word] { white-space: nowrap; }
+  }
 </style>
