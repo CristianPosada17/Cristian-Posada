@@ -2,64 +2,75 @@
 
 /* =====================================================================
    CRISTIAN POSADA — Design System
-   Hermano visual de ProCode Systems (procodedev.com).
-   Base: navy + azul marca + cian.  Firma personal: dorado.
+   Alineado al Manual de Identidad v1.0 (noviembre 2026).
+
+   Paleta principal:  Negro Tinta #111111 · Blanco #FFFFFF
+                      Azul Profundo #123B6D (protagonista) · Dorado Suave #C8A96B (firma)
+   Apoyo:             Navy Noche #0B1F3A · Azul Medio #2A5A94 · Gris Pizarra #6B6F76
+                      Gris Niebla #DEDBD3 · Hueso #F7F6F2
+   Proporción:        blanco/hueso 55 % · negro 20 % · azul 17 % · dorado 8 %.
+   El dorado es una firma: filetes, puntos y detalles. Nunca bloques grandes
+   ni texto largo; sobre claro no alcanza contraste, por eso el texto dorado
+   usa --gold-light (tono derivado que cumple WCAG AA).
+   Tipografía:        Montserrat (titulares, etiquetas) + Inter (texto).
    ===================================================================== */
 
 :root {
-    color-scheme: dark;
+    color-scheme: light;
 
-    /* Superficies */
-    --bg: #060b18;
-    --bg-2: #0a1224;
-    --surface: #0d1730;
-    --surface-2: #111c3a;
+    /* Superficies — Hueso + Blanco */
+    --bg: #f7f6f2;
+    --bg-2: #efede7;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
 
-    /* Texto */
-    --text: #f1f5f9;
-    --text-strong: #ffffff;
-    --muted: #94a3b8;
+    /* Texto — Negro Tinta + Gris Pizarra */
+    --text: #111111;
+    --text-strong: #111111;
+    --muted: #6b6f76;
 
-    /* Bordes */
-    --border: rgba(148, 163, 184, 0.14);
-    --border-strong: rgba(96, 165, 250, 0.28);
+    /* Bordes — Gris Niebla */
+    --border: #dedbd3;
+    --border-strong: rgba(18, 59, 109, 0.26);
 
-    /* Marca ProCode */
-    --brand: #2563eb;
-    --brand-strong: #1d4ed8;
-    --brand-soft: #60a5fa;
-    --accent: #38bdf8;
+    /* Marca — Azul Profundo / Azul Medio */
+    --brand: #123b6d;
+    --brand-strong: #0b1f3a;
+    --brand-soft: #2a5a94;
+    --accent: #2a5a94;
+    --brand-rgb: 18 59 109;
 
-    --grad-from: #60a5fa;
-    --grad-via: #3b82f6;
-    --grad-to: #22d3ee;
+    --grad-from: #123b6d;
+    --grad-via: #1b4a82;
+    --grad-to: #2a5a94;
 
-    /* Firma personal — Cristian */
-    --gold: #d6a84f;
-    --gold-light: #f2c879;
-    --gold-dark: #8a6424;
-    --gold-border: rgba(214, 168, 79, 0.28);
+    /* Firma — Dorado Suave */
+    --gold: #c8a96b;
+    --gold-light: #86672c; /* texto dorado sobre claro (AA) */
+    --gold-dark: #6e5422;
+    --gold-border: rgba(200, 169, 107, 0.55);
+    --gold-rgb: 200 169 107;
 
     /* Tintes y velos */
-    --tint: rgba(255, 255, 255, 0.05);
-    --tint-2: rgba(255, 255, 255, 0.07);
-    --ghost: rgba(255, 255, 255, 0.035);
-    --veil: rgba(6, 11, 24, 0.72);
+    --tint: rgba(18, 59, 109, 0.04);
+    --tint-2: rgba(17, 17, 17, 0.08);
+    --ghost: rgba(17, 17, 17, 0.025);
+    --veil: rgba(247, 246, 242, 0.86);
 
     /* Sombras y halos */
-    --shadow-pop: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
-    --shadow-media: 0 24px 60px -30px rgba(0, 0, 0, 0.75);
-    --halo-brand: rgba(37, 99, 235, 0.4);
-    --halo-card: rgba(37, 99, 235, 0.28);
-    --halo-gold: rgba(214, 168, 79, 0.22);
+    --shadow-pop: 0 26px 60px -28px rgba(11, 31, 58, 0.28);
+    --shadow-media: 0 20px 50px -30px rgba(11, 31, 58, 0.22);
+    --halo-brand: rgba(18, 59, 109, 0.32);
+    --halo-card: rgba(18, 59, 109, 0.16);
+    --halo-gold: rgba(200, 169, 107, 0.28);
 
-    --grid-line: rgba(96, 165, 250, 0.06);
-    --aurora-1: rgba(37, 99, 235, 0.16);
-    --aurora-2: rgba(56, 189, 248, 0.12);
-    --aurora-3: rgba(214, 168, 79, 0.07);
+    --grid-line: rgba(18, 59, 109, 0.045);
+    --aurora-1: rgba(18, 59, 109, 0.07);
+    --aurora-2: rgba(42, 90, 148, 0.06);
+    --aurora-3: rgba(200, 169, 107, 0.09);
 
-    --ok: #4ade80;
-    --err: #f87171;
+    --ok: #15803d;
+    --err: #b91c1c;
 
     /* Forma */
     --radius: 1.25rem;
@@ -67,58 +78,59 @@
     --radius-lg: 1.75rem;
 
     /* Tipografía */
-    --font-display: "Space Grotesk", "Sora", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
     --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
 }
 
-[data-theme="light"] {
-    color-scheme: light;
+/* Modo oscuro — Navy Noche, firma premium (logotipo blanco + dorado) */
+[data-theme="dark"] {
+    color-scheme: dark;
 
-    --bg: #f6f8fc;
-    --bg-2: #eef2f9;
-    --surface: #ffffff;
-    --surface-2: #ffffff;
+    --bg: #0b1f3a;
+    --bg-2: #0e2445;
+    --surface: #102a4d;
+    --surface-2: #133158;
 
-    --text: #0f172a;
-    --text-strong: #0f172a;
-    --muted: #55637b;
+    --text: #f7f6f2;
+    --text-strong: #ffffff;
+    --muted: #aeb7c4;
 
-    --border: rgba(15, 23, 42, 0.1);
-    --border-strong: rgba(29, 78, 216, 0.24);
+    --border: rgba(222, 219, 211, 0.13);
+    --border-strong: rgba(200, 169, 107, 0.38);
 
-    --brand: #1d4ed8;
-    --brand-strong: #1e40af;
-    --brand-soft: #2563eb;
-    --accent: #0369a1;
+    --brand: #2a5a94;
+    --brand-strong: #123b6d;
+    --brand-soft: #9dbbe0;
+    --accent: #c8a96b;
+    --brand-rgb: 42 90 148;
 
-    --grad-from: #1d4ed8;
-    --grad-via: #2563eb;
-    --grad-to: #0891b2;
+    --grad-from: #ffffff;
+    --grad-via: #dbe6f4;
+    --grad-to: #9dbbe0;
 
-    --gold: #a97c25;
-    --gold-light: #c9962f;
-    --gold-dark: #7a5715;
-    --gold-border: rgba(169, 124, 37, 0.3);
+    --gold: #c8a96b;
+    --gold-light: #c8a96b; /* 7.3:1 sobre navy noche */
+    --gold-dark: #a88a4e;
+    --gold-border: rgba(200, 169, 107, 0.34);
 
-    --tint: rgba(15, 23, 42, 0.035);
-    --tint-2: rgba(15, 23, 42, 0.06);
-    --ghost: rgba(15, 23, 42, 0.04);
-    --veil: rgba(246, 248, 252, 0.82);
+    --tint: rgba(255, 255, 255, 0.05);
+    --tint-2: rgba(255, 255, 255, 0.08);
+    --ghost: rgba(255, 255, 255, 0.035);
+    --veil: rgba(11, 31, 58, 0.82);
 
-    --shadow-pop: 0 26px 60px -28px rgba(15, 23, 42, 0.3);
-    --shadow-media: 0 20px 50px -28px rgba(15, 23, 42, 0.26);
-    --halo-brand: rgba(37, 99, 235, 0.22);
-    --halo-card: rgba(29, 78, 216, 0.16);
-    --halo-gold: rgba(169, 124, 37, 0.16);
+    --shadow-pop: 0 30px 80px -30px rgba(3, 10, 22, 0.75);
+    --shadow-media: 0 24px 60px -30px rgba(3, 10, 22, 0.7);
+    --halo-brand: rgba(42, 90, 148, 0.45);
+    --halo-card: rgba(3, 10, 22, 0.6);
+    --halo-gold: rgba(200, 169, 107, 0.22);
 
-    --grid-line: rgba(29, 78, 216, 0.05);
-    --aurora-1: rgba(37, 99, 235, 0.07);
-    --aurora-2: rgba(56, 189, 248, 0.08);
-    --aurora-3: rgba(169, 124, 37, 0.05);
+    --grid-line: rgba(222, 219, 211, 0.04);
+    --aurora-1: rgba(42, 90, 148, 0.28);
+    --aurora-2: rgba(18, 59, 109, 0.4);
+    --aurora-3: rgba(200, 169, 107, 0.08);
 
-    --ok: #15803d;
-    --err: #b91c1c;
+    --ok: #4ade80;
+    --err: #f87171;
 }
 
 @layer base {
@@ -155,7 +167,8 @@
 
     h1, h2, h3, h4 {
         font-family: var(--font-display);
-        letter-spacing: -0.032em;
+        font-weight: 600;
+        letter-spacing: 0; /* manual: titulares en minúsculas, tracking 0 */
         color: var(--text-strong);
         text-wrap: balance;
     }
@@ -163,7 +176,7 @@
     p { text-wrap: pretty; }
 
     ::selection {
-        background: rgba(37, 99, 235, 0.35);
+        background: #123b6d;
         color: #ffffff;
     }
 
@@ -259,46 +272,57 @@
 
     /* =========================
        Tipografía de marca
+       Etiqueta  Montserrat SemiBold 11–12 · mayúsculas +300
+       H1        Montserrat SemiBold 44–64 · interlineado 1.1
+       H2        Montserrat SemiBold 28–36 (amplificado en web) · 1.2
+       H3        Montserrat Medium 20–24
+       Cuerpo    Inter Regular 15–18 · interlineado 1.6
     ========================= */
 
     .kicker {
         display: inline-flex;
         align-items: center;
-        gap: 0.55rem;
-        font-family: var(--font-mono);
+        gap: 0.65rem;
+        font-family: var(--font-display);
         font-size: 0.72rem;
-        font-weight: 500;
-        letter-spacing: 0.18em;
+        font-weight: 600;
+        letter-spacing: 0.3em;
         text-transform: uppercase;
         color: var(--brand-soft);
+    }
+
+    /* Filete dorado: firma de la marca antes de cada etiqueta */
+    .kicker::before {
+        content: "";
+        width: 1.75rem;
+        height: 1px;
+        background: var(--gold);
+        flex-shrink: 0;
     }
 
     .kicker--gold { color: var(--gold-light); }
 
     .display-1 {
-        font-size: clamp(2.35rem, 5.6vw, 4.9rem);
-        font-weight: 700;
-        line-height: 1.03;
-        letter-spacing: -0.04em;
+        font-size: clamp(2.2rem, 4.6vw, 4rem);
+        font-weight: 600;
+        line-height: 1.1;
     }
 
     .display-2 {
-        font-size: clamp(1.85rem, 3.8vw, 3.3rem);
-        font-weight: 700;
-        line-height: 1.1;
-        letter-spacing: -0.036em;
+        font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+        font-weight: 600;
+        line-height: 1.18;
     }
 
     .display-3 {
-        font-size: clamp(1.35rem, 2.4vw, 1.85rem);
-        font-weight: 600;
-        line-height: 1.22;
-        letter-spacing: -0.028em;
+        font-size: clamp(1.25rem, 2vw, 1.5rem);
+        font-weight: 500;
+        line-height: 1.3;
     }
 
     .lede {
-        font-size: clamp(1rem, 1.35vw, 1.15rem);
-        line-height: 1.72;
+        font-size: clamp(1rem, 1.3vw, 1.125rem);
+        line-height: 1.65;
         color: var(--muted);
     }
 
@@ -310,13 +334,17 @@
     }
 
     .gold-text {
-        background: linear-gradient(120deg, var(--gold-light), var(--gold) 55%, var(--gold-dark));
+        background: linear-gradient(120deg, var(--gold-light), var(--gold-dark));
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
     }
 
-    .mono { font-family: var(--font-mono); }
+    /* Etiquetas y metadatos: Montserrat (el tracking lo define cada uso, +150 a +300) */
+    .label {
+        font-family: var(--font-display);
+        font-weight: 600;
+    }
 
     /* =========================
        Superficies
@@ -337,14 +365,15 @@
         box-shadow: 0 32px 70px -34px var(--halo-card);
     }
 
+    /* Tarjeta destacada: filete dorado superior, sin relleno dorado */
     .card--gold {
         border-color: var(--gold-border);
-        background: linear-gradient(180deg, rgba(214, 168, 79, 0.07), transparent 60%), var(--surface);
+        box-shadow: inset 0 2px 0 var(--gold), var(--shadow-media);
     }
 
     .card--gold:hover {
-        border-color: rgba(214, 168, 79, 0.5);
-        box-shadow: 0 32px 70px -34px var(--halo-gold);
+        border-color: var(--gold);
+        box-shadow: inset 0 2px 0 var(--gold), 0 32px 70px -34px var(--halo-gold);
     }
 
     .glass {
@@ -370,13 +399,13 @@
     .chip--brand {
         border-color: var(--border-strong);
         color: var(--brand-soft);
-        background: rgba(37, 99, 235, 0.08);
+        background: rgb(var(--brand-rgb) / 0.07);
     }
 
     .chip--gold {
         border-color: var(--gold-border);
         color: var(--gold-light);
-        background: rgba(214, 168, 79, 0.07);
+        background: rgb(var(--gold-rgb) / 0.08);
     }
 
     /* =========================
@@ -402,22 +431,28 @@
     .btn:hover { transform: translateY(-2px); }
     .btn:active { transform: translateY(0); }
 
+    /* Manual: botones en Azul Profundo, hover en Azul Medio */
     .btn--primary {
-        background: linear-gradient(120deg, var(--brand), var(--brand-strong));
+        background: #123b6d;
         color: #ffffff;
         box-shadow: 0 18px 40px -18px var(--halo-brand);
     }
     .btn--primary:hover {
+        background: #2a5a94;
         box-shadow: 0 22px 50px -18px var(--halo-brand);
-        background: linear-gradient(120deg, var(--brand-soft), var(--brand));
     }
 
+    /* Firma premium: navy noche con filete dorado (el dorado nunca como relleno) */
     .btn--gold {
-        background: linear-gradient(120deg, var(--gold-light), var(--gold) 60%, var(--gold-dark));
-        color: #0a0a0a;
+        background: #0b1f3a;
+        color: #ffffff;
+        border-color: #c8a96b;
         box-shadow: 0 18px 40px -18px var(--halo-gold);
     }
-    .btn--gold:hover { box-shadow: 0 22px 50px -18px rgba(214, 168, 79, 0.4); }
+    .btn--gold:hover {
+        background: #123b6d;
+        box-shadow: 0 22px 50px -18px var(--halo-gold);
+    }
 
     .btn--ghost {
         border-color: var(--border);
@@ -489,7 +524,7 @@
         pointer-events: none;
         z-index: 0;
         transform: translate(-50%, -50%);
-        background: radial-gradient(circle, rgba(37, 99, 235, 0.11), transparent 62%);
+        background: radial-gradient(circle, rgb(var(--brand-rgb) / 0.08), transparent 62%);
         opacity: 0;
         transition: opacity 400ms ease;
         will-change: transform;

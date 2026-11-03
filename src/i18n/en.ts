@@ -58,7 +58,7 @@ export const en: SiteContent = {
 
   /* ================= HERO ================= */
   hero: {
-    kicker: "// web development · seo · digital marketing",
+    kicker: "web development · seo · digital marketing",
     titleLead: "I'm Cristian Posada.",
     titleRotator: ["I build your site.", "I rank it on Google.", "I bring you customers."],
     titleTail: "Me. Not a team you never meet.",
@@ -86,7 +86,7 @@ export const en: SiteContent = {
 
   /* ================= SYSTEM ================= */
   system: {
-    kicker: "// how i think about it",
+    kicker: "how i think about it",
     title: "A pretty website isn't a result. A customer messaging you is.",
     lede:
       "Most sites fail not because they look bad, but because nobody finds them and nobody knows what to do once they arrive. I build all four pieces.",
@@ -120,7 +120,7 @@ export const en: SiteContent = {
 
   /* ================= SERVICES ================= */
   services: {
-    kicker: "// what i do",
+    kicker: "what i do",
     title: "Web development, SEO and digital marketing for businesses ready to grow",
     lede:
       "Four services that build on each other. Start with one and add the rest when the business asks for it.",
@@ -203,7 +203,7 @@ export const en: SiteContent = {
 
   /* ================= WHY ================= */
   why: {
-    kicker: "// the difference",
+    kicker: "the difference",
     title: "The expert you hire is the one doing the work",
     lede:
       "You hire ProCode Systems, and the person who diagnoses, codes, ranks and answers is me. No middlemen, no internal handoffs, and no judgment diluted across people who never spoke to you.",
@@ -249,27 +249,31 @@ export const en: SiteContent = {
 
   /* ================= CASES ================= */
   cases: {
-    kicker: "// real work",
+    kicker: "real work",
     title: "Businesses that now show up, explain themselves and sell on their own",
     lede:
-      "Three real cases, with their sites live so you can open them and check for yourself. No dressed-up screenshots, no decorative metrics.",
-    beforeLabel: "Before",
+      "Four real businesses in the U.S. and Mexico. Every screenshot is their live site: open it and check for yourself. No decorative metrics.",
+    beforeLabel: "The challenge",
     workLabel: "What I built",
     resultLabel: "Result",
     visitLabel: "Visit the live site",
     servicesLabel: "Services applied",
-    testimonialsKicker: "// what they say",
+    testimonialsKicker: "what they say",
     testimonialsTitle: "In their own words",
-    ownCaseKicker: "// my own case",
+    ownCaseKicker: "my own case",
     ownCaseTitle: "And before selling the method, I ran it on my own company",
     ownCaseLede:
       "procodedev.com is the ProCode Systems site: bilingual, with published pricing, structured data and full measurement. It's my case study, and you can audit it right now.",
     ownCaseCta: "Audit procodedev.com",
+    newLabel: "Latest project",
+    liveLabel: "Live",
+    detailsLabel: "See how I built it",
+    detailsCloseLabel: "Hide details",
   },
 
   /* ================= COMPANY ================= */
   company: {
-    kicker: "// the company",
+    kicker: "the company",
     title: "ProCode Systems",
     tagline: "Digital growth systems",
     lede:
@@ -286,7 +290,7 @@ export const en: SiteContent = {
 
   /* ================= PROCESS ================= */
   process: {
-    kicker: "// how we work",
+    kicker: "how we work",
     title: "Four steps, no surprises",
     steps: [
       {
@@ -318,7 +322,7 @@ export const en: SiteContent = {
 
   /* ================= FAQ ================= */
   faq: {
-    kicker: "// before you book",
+    kicker: "before you book",
     title: "The questions I get almost every time",
     items: [
       {
@@ -354,7 +358,7 @@ export const en: SiteContent = {
 
   /* ================= FINAL CTA ================= */
   finalCta: {
-    kicker: "// express review",
+    kicker: "express review",
     title: "Is your site working for you, or just existing?",
     lede:
       "In 20 minutes I'll tell you what's holding your business back online and what to fix first. Free, no obligation, and you leave with concrete actions even if we never work together.",
@@ -367,7 +371,7 @@ export const en: SiteContent = {
 
   /* ================= ABOUT ================= */
   about: {
-    kicker: "// about me",
+    kicker: "about me",
     title: "I'm Cristian Posada, and I build your business's digital system",
     lede:
       "Bilingual web developer and SEO consultant based in Durango, Mexico. Founder of ProCode Systems. I've spent years turning businesses that didn't show up on Google into businesses that get messages every week.",
@@ -425,7 +429,7 @@ export const en: SiteContent = {
 
   /* ================= CONTACT ================= */
   contact: {
-    kicker: "// let's talk",
+    kicker: "let's talk",
     title: "Tell me what your business needs",
     lede:
       "The fastest way to start is the Express Review: 20 minutes, free, and you walk away with two or three concrete improvements even if we never work together.",
@@ -465,7 +469,7 @@ export const en: SiteContent = {
 
   /* ================= BLOG ================= */
   blog: {
-    kicker: "// field notes",
+    kicker: "field notes",
     title: "Web development, SEO and digital business",
     lede:
       "What I learn while building. Practical articles on ranking, development and making a website generate customers.",

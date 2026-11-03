@@ -20,7 +20,7 @@ const t = useContent(locale);
           <p class="kicker">{t.company.kicker}</p>
           <h2 class="display-2 mt-4">
             {t.company.title}
-            <span class="mono mt-2 block text-sm font-normal tracking-[0.16em]" style="color: var(--accent);">
+            <span class="label mt-2 block text-sm font-normal tracking-[0.16em]" style="color: var(--accent);">
               {t.company.tagline}
             </span>
           </h2>
@@ -31,14 +31,14 @@ const t = useContent(locale);
               {t.company.cta}
               <Icon name="arrow-up-right" class="h-4 w-4" />
             </a>
-            <p class="mono text-[0.7rem] uppercase tracking-[0.14em]" style="color: var(--muted);">{t.company.note}</p>
+            <p class="label text-[0.7rem] uppercase tracking-[0.14em]" style="color: var(--muted);">{t.company.note}</p>
           </div>
         </div>
 
         <ul class="grid gap-2.5">
           {t.company.points.map((p) => (
             <li class="flex items-start gap-3 rounded-xl border p-4 text-sm leading-6" style="border-color: var(--border); background: var(--ghost); color: var(--muted);">
-              <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full" style="background: rgba(37,99,235,.16); color: var(--brand-soft);">
+              <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full" style="background: rgb(var(--brand-rgb) / .16); color: var(--brand-soft);">
                 <Icon name="check" class="h-3 w-3" />
               </span>
               {p}

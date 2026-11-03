@@ -35,7 +35,7 @@ const t = useContent(locale);
             style="border-radius: var(--radius);"
           />
           <div class="p-4">
-            <p class="mono text-[0.62rem] uppercase tracking-[0.2em]" style="color: var(--muted);">Durango, México</p>
+            <p class="label text-[0.62rem] uppercase tracking-[0.2em]" style="color: var(--muted);">Durango, México</p>
             <p class="mt-1.5 text-base font-semibold" style="color: var(--gold-light); font-family: var(--font-display);">
               {t.hero.badge}
             </p>
@@ -73,7 +73,7 @@ const t = useContent(locale);
       {t.about.skills.map((s, i) => (
         <div class="reveal card p-6" style={`--reveal-delay: ${i * 60}ms`}>
           <p class="display-3 text-base">{s.title}</p>
-          <p class="mono mt-2.5 text-[0.72rem] leading-5" style="color: var(--muted);">{s.detail}</p>
+          <p class="label mt-2.5 text-[0.72rem] leading-5" style="color: var(--muted);">{s.detail}</p>
         </div>
       ))}
     </div>
@@ -86,7 +86,7 @@ const t = useContent(locale);
     <ol class="mt-10 grid gap-4 lg:grid-cols-4">
       {t.about.background.map((b, i) => (
         <li class="reveal card p-6" style={`--reveal-delay: ${i * 80}ms`}>
-          <p class="mono text-[0.66rem] uppercase tracking-[0.16em]" style="color: var(--brand-soft);">{b.period}</p>
+          <p class="label text-[0.66rem] uppercase tracking-[0.16em]" style="color: var(--brand-soft);">{b.period}</p>
           <h3 class="display-3 mt-3 text-base">{b.title}</h3>
           <p class="mt-2 text-sm leading-6" style="color: var(--muted);">{b.detail}</p>
         </li>

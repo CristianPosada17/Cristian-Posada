@@ -130,7 +130,7 @@ const businessSchema = {
   alternateName: COMPANY_NAME,
   url: SITE_URL,
   image: `${SITE_URL}/og-image.jpg`,
-  logo: `${SITE_URL}/icon-512.png`,
+  logo: `${SITE_URL}/brand/logo-principal-azul.png`,
   founder: { "@id": `${SITE_URL}/#cristian-posada` },
   description: isEs
     ? "Desarrollo web a medida, SEO técnico, SEO local y marketing digital para negocios en México y Estados Unidos."
@@ -181,7 +181,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang={meta.htmlLang} data-theme="dark">
+<html lang={meta.htmlLang} data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -197,8 +197,8 @@ const jsonLd = {
         : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}
     />
     <meta name="googlebot" content={noindex ? "noindex" : "index, follow"} />
-    <meta name="theme-color" content="#060b18" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#F7F6F2" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="geo.region" content="MX-DUR" />
     <meta name="geo.placename" content="Durango" />
     <meta name="geo.position" content={`${GEO.lat};${GEO.lng}`} />
@@ -233,33 +233,39 @@ const jsonLd = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
+    <!-- Tipografías del manual de marca: Montserrat (titulares) + Inter (texto) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
     />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
     />
 
     <script is:inline>
       // Tema sin parpadeo
-      // Oscuro por defecto (identidad de marca). El claro solo si el usuario lo eligió.
+      // Claro por defecto (manual de marca: blanco/hueso 55 %). El oscuro (navy noche) solo si el usuario lo eligió.
       (function () {
         try {
           var stored = localStorage.getItem("cp-theme");
-          document.documentElement.setAttribute(
-            "data-theme",
-            stored === "light" ? "light" : "dark",
-          );
+          var theme = stored === "dark" ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+          if (theme === "dark") {
+            document
+              .querySelector('meta[name="theme-color"]')
+              ?.setAttribute("content", "#0B1F3A");
+          }
         } catch (e) {}
       })();
     </script>
@@ -427,7 +433,7 @@ const jsonLd = {
           } catch (e) {}
           document
             .querySelector('meta[name="theme-color"]')
-            ?.setAttribute("content", next === "light" ? "#f6f8fc" : "#060b18");
+            ?.setAttribute("content", next === "light" ? "#F7F6F2" : "#0B1F3A");
         }),
       );
 

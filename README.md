@@ -27,22 +27,27 @@ npx astro check   # comprobación de tipos
 
 ## Identidad visual
 
-El sistema de diseño replica el de ProCode Systems y añade el dorado como firma personal.
+Alineada al **Manual de Identidad v1.0 (noviembre 2026)**. El kit completo (`CristianPosada_Brand_Kit/`, ~10 MB) no se versiona; el sitio usa copias de sus SVG en `public/brand/` (lienzo ajustado al arte, sin tocar el dibujo) y sus favicons en la raíz de `public/`. `public/og-image.jpg` se generó con el logotipo blanco + dorado y las tipografías del kit.
 
-| Token | Oscuro (por defecto) | Claro |
+| Token | Claro (por defecto) | Oscuro (navy noche) |
 | --- | --- | --- |
-| `--bg` | `#060b18` | `#f6f8fc` |
-| `--surface` | `#0d1730` | `#ffffff` |
-| `--brand` | `#2563eb` | `#1d4ed8` |
-| `--accent` | `#38bdf8` | `#0369a1` |
-| `--gold` | `#d6a84f` | `#a97c25` |
+| `--bg` | `#f7f6f2` Hueso | `#0b1f3a` Navy Noche |
+| `--surface` | `#ffffff` Blanco | `#102a4d` |
+| `--text` | `#111111` Negro Tinta | `#f7f6f2` |
+| `--muted` | `#6b6f76` Gris Pizarra | `#aeb7c4` |
+| `--border` | `#dedbd3` Gris Niebla | niebla al 13 % |
+| `--brand` | `#123b6d` Azul Profundo | `#2a5a94` Azul Medio |
+| `--gold` | `#c8a96b` Dorado Suave | `#c8a96b` |
 
-- **Títulos:** Space Grotesk
-- **Texto:** Inter
-- **Kickers y datos:** JetBrains Mono
-- **Radio base:** `1.25rem`
+- **Proporción:** blanco/hueso 55 % · negro 20 % · azul 17 % · dorado 8 %.
+- **Dorado:** es una firma (filetes, puntos, bordes). Nunca rellenos ni texto largo. Sobre fondo claro, el texto dorado usa `--gold-light` (`#86672c`) para cumplir AA.
+- **Botones:** Azul Profundo, con hover en Azul Medio.
+- **Titulares y etiquetas:** Montserrat (SemiBold; etiquetas en mayúsculas con tracking amplio).
+- **Texto:** Inter.
+- **Logotipo:** `src/components/Logo.astro` muestra la versión azul en el tema claro y la blanco + dorado en el oscuro. Tamaños mínimos: horizontal 160 px, principal 180 px.
+- **Radio base:** `1.25rem`.
 
-El tema oscuro es el predeterminado. El claro solo se aplica si el visitante lo elige (se guarda en `localStorage` bajo `cp-theme`).
+El tema claro es el predeterminado. El oscuro solo se aplica si el visitante lo elige (se guarda en `localStorage` bajo `cp-theme`).
 
 Todo el CSS propio vive en `src/styles/global.css` dentro de `@layer base` y `@layer components`, para que las utilidades de Tailwind siempre puedan sobrescribirlo.
 

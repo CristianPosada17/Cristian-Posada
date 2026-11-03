@@ -41,7 +41,7 @@ const areas = locale === "es" ? SERVICE_AREAS_ES : SERVICE_AREAS_EN;
         <ul class="mt-6 space-y-2.5">
           {t.contact.calendlyBullets.map((b) => (
             <li class="flex items-start gap-2.5 text-sm leading-6" style="color: var(--muted);">
-              <span class="mt-0.5 grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full" style="background: rgba(214,168,79,.14); color: var(--gold-light);">
+              <span class="mt-0.5 grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full" style="background: rgb(var(--gold-rgb) / .14); color: var(--gold-light);">
                 <Icon name="check" class="h-3 w-3" />
               </span>
               {b}
@@ -66,24 +66,24 @@ const areas = locale === "es" ? SERVICE_AREAS_ES : SERVICE_AREAS_EN;
             </span>
             <span>
               <span class="block text-sm font-semibold" style="color: var(--text-strong);">{t.contact.whatsappLabel}</span>
-              <span class="mono block text-[0.78rem]" style="color: var(--brand-soft);">{PHONE_DISPLAY}</span>
+              <span class="label block text-[0.78rem]" style="color: var(--brand-soft);">{PHONE_DISPLAY}</span>
               <span class="mt-1 block text-xs leading-5" style="color: var(--muted);">{t.contact.whatsappNote}</span>
             </span>
           </a>
 
           <a href={`mailto:${EMAIL}`} class="contact-row group flex items-start gap-4 rounded-xl border p-4 transition" style="border-color: var(--border);">
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style="background: rgba(37,99,235,.14); color: var(--brand-soft);">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style="background: rgb(var(--brand-rgb) / .14); color: var(--brand-soft);">
               <Icon name="mail" class="h-5 w-5" />
             </span>
             <span>
               <span class="block text-sm font-semibold" style="color: var(--text-strong);">{t.contact.emailLabel}</span>
-              <span class="mono block break-all text-[0.78rem]" style="color: var(--brand-soft);">{EMAIL}</span>
+              <span class="label block break-all text-[0.78rem]" style="color: var(--brand-soft);">{EMAIL}</span>
               <span class="mt-1 block text-xs leading-5" style="color: var(--muted);">{t.contact.emailNote}</span>
             </span>
           </a>
 
           <a href={LOCATION_URL} target="_blank" rel="noopener" class="contact-row group flex items-start gap-4 rounded-xl border p-4 transition" style="border-color: var(--border);">
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style="background: rgba(214,168,79,.14); color: var(--gold-light);">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style="background: rgb(var(--gold-rgb) / .14); color: var(--gold-light);">
               <Icon name="pin" class="h-5 w-5" />
             </span>
             <span>
@@ -136,7 +136,7 @@ const areas = locale === "es" ? SERVICE_AREAS_ES : SERVICE_AREAS_EN;
             <Icon name="whatsapp" class="h-4 w-4" />
             {t.contact.formSubmit}
           </button>
-          <p class="mono mt-3 text-[0.68rem]" style="color: var(--muted);">{t.contact.formNote}</p>
+          <p class="label mt-3 text-[0.68rem]" style="color: var(--muted);">{t.contact.formNote}</p>
         </div>
       </form>
     </div>
@@ -165,7 +165,7 @@ const areas = locale === "es" ? SERVICE_AREAS_ES : SERVICE_AREAS_EN;
   .contact-row:hover { border-color: var(--border-strong); background: var(--tint); }
   .field { display: grid; gap: 0.5rem; }
   .field > span {
-    font-family: var(--font-mono);
+    font-family: var(--font-display);
     font-size: 0.68rem;
     text-transform: uppercase;
     letter-spacing: 0.14em;

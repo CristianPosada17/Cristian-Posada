@@ -1,5 +1,6 @@
 ---
 import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
 import { useContent } from "../i18n";
 import { path, alternatePath, type Locale } from "../i18n/config";
 import { CALENDLY_URL } from "../data/site";
@@ -32,21 +33,12 @@ const isActive = (href: string) =>
 >
   <div class="section-container">
     <nav class="flex h-[4.5rem] items-center justify-between gap-4" aria-label="Principal">
-      <a href={path("home", locale)} class="group flex shrink-0 items-center gap-3">
-        <span
-          class="grid h-10 w-10 place-items-center rounded-xl border text-[0.9rem] font-bold transition duration-300"
-          style="border-color: var(--border-strong); background: linear-gradient(135deg, rgba(37,99,235,.22), rgba(214,168,79,.12)); color: var(--text-strong);"
-        >
-          CP
-        </span>
-        <span class="leading-none">
-          <span class="block text-[0.95rem] font-semibold" style="color: var(--text-strong); font-family: var(--font-display);">
-            Cristian Posada
-          </span>
-          <span class="mono mt-1 hidden text-[0.62rem] uppercase tracking-[0.2em] sm:block" style="color: var(--muted);">
-            {t.nav.tagline}
-          </span>
-        </span>
+      <a
+        href={path("home", locale)}
+        class="flex shrink-0 items-center"
+        aria-label={`Cristian Posada — ${t.nav.tagline}`}
+      >
+        <Logo variant="horizontal" eager class="w-[160px] sm:w-[176px]" />
       </a>
 
       <div
@@ -139,7 +131,7 @@ const isActive = (href: string) =>
 <style>
   .nav-link { color: var(--muted); }
   .nav-link:hover { color: var(--text-strong); background: var(--tint); }
-  .nav-link.is-active { color: var(--brand-soft); background: rgba(37, 99, 235, 0.12); }
+  .nav-link.is-active { color: var(--brand-soft); background: rgb(var(--brand-rgb) / 0.1); }
   .mobile-link:hover { color: var(--text-strong); background: var(--tint); }
 
   #siteHeader.is-scrolled {

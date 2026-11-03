@@ -84,6 +84,10 @@ export type SiteContent = {
     ownCaseTitle: string;
     ownCaseLede: string;
     ownCaseCta: string;
+    newLabel: string;
+    liveLabel: string;
+    detailsLabel: string;
+    detailsCloseLabel: string;
   };
 
   company: {

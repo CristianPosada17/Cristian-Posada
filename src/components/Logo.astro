@@ -1,0 +1,49 @@
+---
+/**
+ * Logotipo oficial (Brand Kit v1.0, nov 2026).
+ * Usa los SVG del kit sin modificar el arte: versión azul sobre fondos claros
+ * y blanco + dorado (firma premium) sobre navy. Cambia con el tema.
+ * Tamaños mínimos digitales: horizontal 160 px · principal 180 px de ancho.
+ */
+interface Props {
+  variant?: "horizontal" | "principal";
+  class?: string;
+  eager?: boolean;
+}
+
+const { variant = "horizontal", class: className = "", eager = false } = Astro.props;
+
+const sizes = {
+  horizontal: { width: 1992, height: 493 },
+  principal: { width: 2193, height: 879 },
+}[variant];
+const loading = eager ? "eager" : "lazy";
+---
+
+<span class:list={["brand-logo", className]}>
+  <img
+    src={`/brand/logo-${variant}-azul.svg`}
+    alt="Cristian Posada"
+    width={sizes.width}
+    height={sizes.height}
+    loading={loading}
+    decoding="async"
+    class="brand-logo__on-light"
+  />
+  <img
+    src={`/brand/logo-${variant}-blanco-dorado.svg`}
+    alt="Cristian Posada"
+    width={sizes.width}
+    height={sizes.height}
+    loading={loading}
+    decoding="async"
+    class="brand-logo__on-dark"
+  />
+</span>
+
+<style>
+  .brand-logo { display: inline-block; line-height: 0; }
+  .brand-logo img { width: 100%; height: auto; }
+  :global([data-theme="dark"]) .brand-logo__on-light,
+  :global([data-theme="light"]) .brand-logo__on-dark { display: none; }
+</style>

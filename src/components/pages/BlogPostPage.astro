@@ -28,7 +28,7 @@ const blocks = post.content[locale].map(render);
 
     <div class="section-container">
       <nav aria-label="Breadcrumb">
-        <ol class="mono flex flex-wrap items-center gap-2 text-[0.68rem] uppercase tracking-[0.14em]" style="color: var(--muted);">
+        <ol class="label flex flex-wrap items-center gap-2 text-[0.68rem] uppercase tracking-[0.14em]" style="color: var(--muted);">
           <li><a href={path("home", locale)} class="hover:underline">{t.nav.home}</a></li>
           <li aria-hidden="true">/</li>
           <li><a href={base} class="hover:underline">{t.nav.blog}</a></li>
@@ -39,8 +39,8 @@ const blocks = post.content[locale].map(render);
 
       <div class="mt-7 flex flex-wrap items-center gap-3">
         <span class="chip chip--brand">{post.category[locale]}</span>
-        <span class="mono text-[0.7rem]" style="color: var(--muted);">{post.readTime[locale]}</span>
-        <time datetime={post.date} class="mono text-[0.7rem]" style="color: var(--muted);">
+        <span class="label text-[0.7rem]" style="color: var(--muted);">{post.readTime[locale]}</span>
+        <time datetime={post.date} class="label text-[0.7rem]" style="color: var(--muted);">
           {t.blog.publishedOn} {post.dateLabel[locale]}
         </time>
       </div>
@@ -48,7 +48,7 @@ const blocks = post.content[locale].map(render);
       <h1 class="display-1 mt-5 max-w-4xl text-[clamp(2rem,4.6vw,3.4rem)]">{post.title[locale]}</h1>
       <p class="lede mt-5 max-w-2xl">{post.excerpt[locale]}</p>
 
-      <p class="mono mt-6 text-[0.7rem] uppercase tracking-[0.14em]" style="color: var(--gold-light);">
+      <p class="label mt-6 text-[0.7rem] uppercase tracking-[0.14em]" style="color: var(--gold-light);">
         {t.blog.by} {PERSON_NAME}
       </p>
     </div>

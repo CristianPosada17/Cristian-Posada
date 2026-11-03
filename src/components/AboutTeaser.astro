@@ -27,7 +27,7 @@ const t = useContent(locale);
           class="animate-float absolute -bottom-5 -right-3 max-w-[13rem] rounded-xl border p-4 backdrop-blur-md lg:-right-6"
           style="border-color: var(--gold-border); background: var(--veil);"
         >
-          <p class="mono text-[0.6rem] uppercase tracking-[0.18em]" style="color: var(--muted);">Durango, MX</p>
+          <p class="label text-[0.6rem] uppercase tracking-[0.18em]" style="color: var(--muted);">Durango, MX</p>
           <p class="mt-1.5 text-sm font-semibold" style="color: var(--gold-light); font-family: var(--font-display);">
             {t.hero.badge}
           </p>
@@ -43,7 +43,7 @@ const t = useContent(locale);
           {t.about.skills.slice(0, 4).map((s) => (
             <div class="rounded-xl border p-4" style="border-color: var(--border); background: var(--ghost);">
               <p class="text-sm font-semibold" style="color: var(--text-strong); font-family: var(--font-display);">{s.title}</p>
-              <p class="mono mt-1.5 text-[0.68rem] leading-4" style="color: var(--muted);">{s.detail}</p>
+              <p class="label mt-1.5 text-[0.68rem] leading-4" style="color: var(--muted);">{s.detail}</p>
             </div>
           ))}
         </div>

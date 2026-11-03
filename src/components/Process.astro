@@ -17,8 +17,8 @@ const t = useContent(locale);
           <div class="card h-full p-6">
             <div class="flex items-center gap-3">
               <span
-                class="mono grid h-9 w-9 place-items-center rounded-full border text-sm font-medium"
-                style="border-color: var(--border-strong); background: rgba(37,99,235,.12); color: var(--brand-soft);"
+                class="label grid h-9 w-9 place-items-center rounded-full border text-sm font-medium"
+                style="border-color: var(--border-strong); background: rgb(var(--brand-rgb) / .12); color: var(--brand-soft);"
               >{step.num}</span>
               {i < t.process.steps.length - 1 && (
                 <span class="hidden h-px flex-1 lg:block" style="background: linear-gradient(90deg, var(--border-strong), transparent);"></span>

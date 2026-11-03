@@ -1,0 +1,119 @@
+---
+/**
+ * Captura de un proyecto dentro de un marco de navegador.
+ * Toda la captura es un enlace al sitio en vivo.
+ */
+interface Props {
+  slug: string;
+  url: string;
+  domain: string;
+  alt: string;
+  liveLabel: string;
+  linkLabel: string;
+  sizes: string;
+  eager?: boolean;
+}
+
+const { slug, url, domain, alt, liveLabel, linkLabel, sizes, eager = false } = Astro.props;
+const base = `/projects/cases/${slug}`;
+---
+
+<a href={url} target="_blank" rel="noopener" class="case-shot" aria-label={linkLabel}>
+  <span class="case-shot__bar" aria-hidden="true">
+    <span class="flex gap-1.5">
+      <span class="case-shot__dot"></span>
+      <span class="case-shot__dot"></span>
+      <span class="case-shot__dot"></span>
+    </span>
+    <span class="case-shot__url">{domain}</span>
+    <span class="case-shot__live">
+      <span class="h-1.5 w-1.5 rounded-full" style="background: var(--ok);"></span>
+      {liveLabel}
+    </span>
+  </span>
+  <span class="case-shot__frame">
+    <img
+      src={`${base}-1200.webp`}
+      srcset={`${base}-640.webp 640w, ${base}-1200.webp 1200w`}
+      sizes={sizes}
+      alt={alt}
+      width="1200"
+      height="600"
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+    />
+  </span>
+</a>
+
+<style>
+  .case-shot {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    box-shadow: var(--shadow-media);
+    transition: border-color 300ms ease, box-shadow 300ms ease;
+  }
+  .case-shot:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-pop);
+  }
+
+  .case-shot__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-2);
+  }
+  .case-shot__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--tint-2);
+  }
+  .case-shot__url {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border-radius: 999px;
+    background: var(--surface);
+    padding: 0.2rem 0.75rem;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .case-shot__live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .case-shot__frame {
+    display: block;
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
+  }
+  .case-shot__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .case-shot:hover .case-shot__frame img { transform: scale(1.03); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .case-shot__frame img { transition: none; }
+    .case-shot:hover .case-shot__frame img { transform: none; }
+  }
+</style>

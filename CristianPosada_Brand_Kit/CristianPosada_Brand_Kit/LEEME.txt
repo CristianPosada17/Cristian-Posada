@@ -1,0 +1,19 @@
+CRISTIAN POSADA — KIT DE IDENTIDAD DE MARCA  v1.0 (noviembre 2026)
+
+00  Manual de marca (PDF)
+01  Logo principal      02  Logo horizontal      03  Logo vertical
+04  Monograma           05  Wordmark             06  Avatar para redes
+07  Favicon (web)       08  Tipografías (Montserrat + Inter, licencia SIL OFL)
+
+Colores oficiales
+  Negro Tinta    #111111
+  Blanco         #FFFFFF
+  Azul Profundo  #123B6D
+  Dorado Suave   #C8A96B
+  Apoyo: Navy Noche #0B1F3A · Azul Medio #2A5A94 · Gris Pizarra #6B6F76 · Gris Niebla #DEDBD3 · Hueso #F7F6F2
+
+Formatos
+  SVG  web y diseño, escala sin perder calidad (texto convertido a curvas)
+  PDF  vectorial para imprenta
+  PNG  fondo transparente (1000 y 3000 px)
+  JPG  con fondo, para plataformas que no aceptan transparencia

@@ -20,10 +20,7 @@ const t = useContent(locale);
     <div class="grid items-center gap-12 pb-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20 xl:gap-24 lg:pb-24">
       <!-- Columna izquierda -->
       <div class="relative z-10">
-        <p class="reveal kicker">
-          <span class="animate-pulse-dot inline-block h-1.5 w-1.5 rounded-full" style="background: var(--accent); color: var(--accent);"></span>
-          {t.hero.kicker}
-        </p>
+        <p class="reveal kicker">{t.hero.kicker}</p>
 
         <h1 class="reveal display-1 mt-6" style="--reveal-delay: 60ms">
           <span class="block">{t.hero.titleLead}</span>
@@ -34,7 +31,7 @@ const t = useContent(locale);
           </span>
         </h1>
 
-        <p class="reveal mono mt-4 text-[0.82rem] tracking-[0.02em]" style="--reveal-delay: 100ms; color: var(--gold-light);">
+        <p class="reveal label mt-4 text-[0.82rem] tracking-[0.02em]" style="--reveal-delay: 100ms; color: var(--gold-light);">
           {t.hero.titleTail}
         </p>
 
@@ -52,14 +49,14 @@ const t = useContent(locale);
           </a>
         </div>
 
-        <p class="reveal mono mt-4 text-[0.7rem] uppercase tracking-[0.16em]" style="--reveal-delay: 260ms; color: var(--muted);">
+        <p class="reveal label mt-4 text-[0.7rem] uppercase tracking-[0.16em]" style="--reveal-delay: 260ms; color: var(--muted);">
           {t.hero.ctaNote}
         </p>
 
         <ul class="reveal mt-7 space-y-2.5" style="--reveal-delay: 300ms">
           {t.hero.proofPoints.map((point) => (
             <li class="flex items-start gap-2.5 text-sm leading-6" style="color: var(--muted);">
-              <span class="mt-0.5 grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full" style="background: rgba(37,99,235,.16); color: var(--brand-soft);">
+              <span class="mt-0.5 grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full" style="background: rgb(var(--brand-rgb) / .16); color: var(--brand-soft);">
                 <Icon name="check" class="h-3 w-3" />
               </span>
               {point}
@@ -89,17 +86,17 @@ const t = useContent(locale);
       <div class="reveal relative mx-auto w-full max-w-lg lg:max-w-none" style="--reveal-delay: 180ms">
         <div
           class="animate-float pointer-events-none absolute inset-6 rounded-[2.4rem] border"
-          style="border-color: var(--border-strong); background: rgba(37,99,235,.05);"
+          style="border-color: var(--border-strong); background: rgb(var(--brand-rgb) / .05);"
           aria-hidden="true"
         ></div>
 
         <div class="card shine relative overflow-hidden p-3.5 sm:p-4" data-tilt style="border-radius: var(--radius-lg);">
           <div class="mb-3.5 flex items-center justify-between px-1">
-            <p class="mono text-[0.66rem] uppercase tracking-[0.2em]" style="color: var(--muted);">
+            <p class="label text-[0.66rem] uppercase tracking-[0.2em]" style="color: var(--muted);">
               cristianposada.com
             </p>
             <span class="flex gap-1.5" aria-hidden="true">
-              <span class="animate-pulse-dot h-2 w-2 rounded-full" style="background: var(--accent); color: var(--accent);"></span>
+              <span class="animate-pulse-dot h-2 w-2 rounded-full" style="background: var(--gold); color: var(--gold);"></span>
               <span class="h-2 w-2 rounded-full" style="background: var(--tint-2);"></span>
               <span class="h-2 w-2 rounded-full" style="background: var(--tint-2);"></span>
             </span>
@@ -117,19 +114,19 @@ const t = useContent(locale);
               class="h-[20rem] w-full object-cover object-[center_18%] sm:h-[23rem] lg:h-[27rem] xl:h-[29rem]"
             />
 
-            <div class="pointer-events-none absolute inset-0" style="background: linear-gradient(to top, rgba(3,7,18,.96) 4%, rgba(6,11,24,.55) 42%, transparent 74%);"></div>
-            <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 82% 12%, rgba(56,189,248,.22), transparent 46%);"></div>
+            <div class="pointer-events-none absolute inset-0" style="background: linear-gradient(to top, rgba(11,31,58,.95) 4%, rgba(11,31,58,.5) 42%, transparent 74%);"></div>
+            <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 82% 12%, rgba(200,169,107,.18), transparent 46%);"></div>
 
             <span
               class="absolute right-3.5 top-3.5 rounded-full border px-3 py-1.5 text-[0.66rem] font-semibold uppercase tracking-[0.14em] backdrop-blur-md"
-              style="border-color: var(--gold-border); background: rgba(6,11,24,.55); color: var(--gold-light);"
+              style="border-color: rgba(200,169,107,.5); background: rgba(11,31,58,.6); color: #c8a96b;"
             >
               {t.hero.badge}
             </span>
 
             <div class="absolute inset-x-0 bottom-0 p-5">
               <p class="text-2xl font-bold" style="color: #fff; font-family: var(--font-display);">{t.hero.cardTitle}</p>
-              <p class="mono mt-1.5 text-[0.68rem] uppercase tracking-[0.16em]" style="color: rgba(226,232,240,.85);">
+              <p class="label mt-1.5 text-[0.68rem] uppercase tracking-[0.16em]" style="color: rgba(247,246,242,.85);">
                 {t.hero.cardRole}
               </p>
             </div>
@@ -144,10 +141,10 @@ const t = useContent(locale);
             target="_blank"
             rel="noopener"
             class="mt-3.5 flex items-center justify-between rounded-xl border px-4 py-3 transition"
-            style="border-color: var(--gold-border); background: rgba(214,168,79,.05);"
+            style="border-color: var(--gold-border); background: rgb(var(--gold-rgb) / .05);"
           >
             <span>
-              <span class="mono block text-[0.62rem] uppercase tracking-[0.2em]" style="color: var(--muted);">
+              <span class="label block text-[0.62rem] uppercase tracking-[0.2em]" style="color: var(--muted);">
                 {locale === "es" ? "Mi empresa" : "My company"}
               </span>
               <span class="block text-sm font-semibold" style="color: var(--gold-light);">{COMPANY_NAME}</span>
@@ -163,7 +160,7 @@ const t = useContent(locale);
       <div class="marquee">
         <div class="marquee__track">
           {[...stack, ...stack].map((tech) => (
-            <span class="mono flex items-center gap-2.5 text-[0.72rem] uppercase tracking-[0.18em]" style="color: var(--muted);">
+            <span class="label flex items-center gap-2.5 text-[0.72rem] uppercase tracking-[0.18em]" style="color: var(--muted);">
               <span class="h-1 w-1 rounded-full" style="background: var(--brand-soft);"></span>
               {tech}
             </span>

@@ -7,7 +7,11 @@ export type CaseStudy = {
   slug: string;
   client: string;
   url: string;
+  /** Dominio que se muestra en la barra del navegador de la captura. */
+  domain: string;
   featured: boolean;
+  /** Captura del sitio en /public/projects/cases/{slug}-{640|1200}.webp (2:1). */
+  imageAlt: { es: string; en: string };
   industry: { es: string; en: string };
   location: { es: string; en: string };
   headline: { es: string; en: string };
@@ -21,12 +25,69 @@ export type CaseStudy = {
 
 export const cases: CaseStudy[] = [
   {
+    // Proyecto más reciente (oct 2026). Sin analítica publicable: solo hechos
+    // verificables en el sitio en vivo (8 servicios, 2 idiomas, 11 FAQ).
+    slug: "mi-conta-universal",
+    client: "Mi Conta Universal",
+    url: "https://micontau.com/",
+    domain: "micontau.com",
+    featured: true,
+    imageAlt: {
+      es: "Página de inicio de Mi Conta Universal, despacho de contabilidad en Cincinnati, Ohio",
+      en: "Home page of Mi Conta Universal, an accounting firm in Cincinnati, Ohio",
+    },
+    industry: { es: "Contabilidad y bookkeeping", en: "Accounting & bookkeeping" },
+    location: { es: "Cincinnati, Ohio · EE. UU.", en: "Cincinnati, Ohio · U.S." },
+    headline: {
+      es: "Un despacho contable bilingüe que explica cada trámite antes de la primera llamada",
+      en: "A bilingual accounting firm that explains every service before the first call",
+    },
+    before: {
+      es: "El dueño de un negocio pequeño no busca «contabilidad»: busca quién le lleve la nómina, le ayude a registrar su LLC o a sacar una licencia, y que se lo explique en su idioma. El sitio tenía que resolver eso antes de la primera llamada.",
+      en: "A small business owner doesn't search for «accounting»: they look for someone to run payroll, register their LLC or get a license, and explain it in their language. The site had to answer that before the first call.",
+    },
+    work: {
+      es: [
+        "Ocho servicios con ficha propia, de bookkeeping y nómina a registro de negocios y licencias, para que cada cliente encuentre su trámite en segundos",
+        "Sitio bilingüe español / inglés para el dueño de negocio hispano en Estados Unidos",
+        "WhatsApp directo, llamada y un formulario que pregunta qué servicio necesita antes de la primera conversación",
+        "Guía gratuita para pequeños negocios que convierte visitas en prospectos con nombre y correo",
+        "Preguntas frecuentes del giro (LLC en Ohio, EIN, 1099) y SEO local con datos estructurados para Google",
+      ],
+      en: [
+        "Eight services, each with its own card, from bookkeeping and payroll to business registration and licenses, so every client finds their task in seconds",
+        "Bilingual Spanish / English site for Hispanic business owners in the U.S.",
+        "Direct WhatsApp, a phone call and a form that asks which service they need before the first conversation",
+        "A free small business guide that turns visits into leads with a name and email",
+        "Industry FAQs (Ohio LLCs, EIN, 1099s) and local SEO with structured data for Google",
+      ],
+    },
+    result: {
+      es: "Hoy el sitio explica cada servicio en los dos idiomas, resuelve las dudas reales del giro y lleva al cliente a WhatsApp o a una consulta, en Cincinnati y en todo Ohio.",
+      en: "Today the site explains every service in both languages, answers the industry's real questions and moves clients to WhatsApp or a consultation, in Cincinnati and across Ohio.",
+    },
+    metrics: [
+      { value: "8", label: { es: "servicios con ficha propia", en: "services, each with its own card" } },
+      { value: "ES / EN", label: { es: "sitio bilingüe", en: "bilingual site" } },
+      { value: "11", label: { es: "preguntas frecuentes con marcado para Google", en: "FAQs marked up for Google" } },
+    ],
+    services: {
+      es: ["Desarrollo web", "Sitio bilingüe", "SEO local", "Captación por WhatsApp"],
+      en: ["Web development", "Bilingual site", "Local SEO", "WhatsApp lead capture"],
+    },
+  },
+  {
     slug: "constructora-izcalli",
     client: "Constructora Izcalli",
     url: "https://constructoraizcalli.com/",
+    domain: "constructoraizcalli.com",
     featured: true,
+    imageAlt: {
+      es: "Página de inicio de Constructora Izcalli con una obra en construcción",
+      en: "Constructora Izcalli home page showing a building under construction",
+    },
     industry: { es: "Construcción y desarrollo", en: "Construction & development" },
-    location: { es: "México", en: "Mexico" },
+    location: { es: "Durango, México", en: "Durango, Mexico" },
     headline: {
       es: "De trabajar solo con gobierno a tener un portafolio digital que abre puertas privadas",
       en: "From government-only contracts to a digital portfolio that opens private doors",
@@ -75,9 +136,14 @@ export const cases: CaseStudy[] = [
     slug: "trejo-landscaping",
     client: "Trejo Landscaping",
     url: "https://tj-landscaping.com/",
+    domain: "tj-landscaping.com",
     featured: true,
-    industry: { es: "Jardinería y paisajismo residencial", en: "Residential landscaping" },
-    location: { es: "Estados Unidos", en: "United States" },
+    imageAlt: {
+      es: "Página de inicio de Trejo Landscaping con un jardín residencial",
+      en: "Trejo Landscaping home page with a residential garden",
+    },
+    industry: { es: "Jardinería y paisajismo", en: "Landscaping" },
+    location: { es: "Salinas, CA · EE. UU.", en: "Salinas, CA · U.S." },
     headline: {
       es: "De 20 visitas al mes a más de 1,000, con agenda en línea y chatbot que responde solo",
       en: "From 20 visits a month to over 1,000, with online booking and a chatbot that answers on its own",
@@ -126,7 +192,12 @@ export const cases: CaseStudy[] = [
     slug: "fernanda-silva-nutricion",
     client: "Fernanda Silva — Nutrióloga",
     url: "https://fersilvanutricion.com/",
+    domain: "fersilvanutricion.com",
     featured: true,
+    imageAlt: {
+      es: "Página de inicio de Fernanda Silva, nutrióloga, con un platillo saludable",
+      en: "Home page of Fernanda Silva, nutritionist, with a healthy dish",
+    },
     industry: { es: "Salud y nutrición", en: "Health & nutrition" },
     location: { es: "México", en: "Mexico" },
     headline: {
