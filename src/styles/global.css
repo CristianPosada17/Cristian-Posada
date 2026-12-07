@@ -18,6 +18,10 @@
 :root {
     color-scheme: light;
 
+    /* Qué versión del logotipo se ve (funciona con temas anidados) */
+    --show-on-light: inline;
+    --show-on-dark: none;
+
     /* Superficies — Hueso + Blanco */
     --bg: #f7f6f2;
     --bg-2: #efede7;
@@ -64,7 +68,7 @@
     --halo-card: rgba(18, 59, 109, 0.16);
     --halo-gold: rgba(200, 169, 107, 0.28);
 
-    --grid-line: rgba(18, 59, 109, 0.045);
+    --grid-line: rgba(18, 59, 109, 0.06);
     --aurora-1: rgba(18, 59, 109, 0.07);
     --aurora-2: rgba(42, 90, 148, 0.06);
     --aurora-3: rgba(200, 169, 107, 0.09);
@@ -85,6 +89,9 @@
 /* Modo oscuro — Navy Noche, firma premium (logotipo blanco + dorado) */
 [data-theme="dark"] {
     color-scheme: dark;
+
+    --show-on-light: none;
+    --show-on-dark: inline;
 
     --bg: #0b1f3a;
     --bg-2: #0e2445;
@@ -124,7 +131,7 @@
     --halo-card: rgba(3, 10, 22, 0.6);
     --halo-gold: rgba(200, 169, 107, 0.22);
 
-    --grid-line: rgba(222, 219, 211, 0.04);
+    --grid-line: rgba(222, 219, 211, 0.05);
     --aurora-1: rgba(42, 90, 148, 0.28);
     --aurora-2: rgba(18, 59, 109, 0.4);
     --aurora-3: rgba(200, 169, 107, 0.08);
@@ -496,8 +503,9 @@
             linear-gradient(var(--grid-line) 1px, transparent 1px),
             linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
         background-size: 72px 72px;
-        mask-image: radial-gradient(ellipse 100% 70% at 50% 0%, #000 25%, transparent 78%);
-        -webkit-mask-image: radial-gradient(ellipse 100% 70% at 50% 0%, #000 25%, transparent 78%);
+        /* Cubre toda la pantalla y solo se apaga suave en los bordes: acompaña todo el scroll. */
+        mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 55%, transparent 100%);
+        -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 55%, transparent 100%);
     }
 
     .aurora {
@@ -541,14 +549,43 @@
 
     .reveal {
         opacity: 0;
-        transform: translateY(26px);
+        transform: translateY(42px);
         transition:
-            opacity 780ms cubic-bezier(0.22, 1, 0.36, 1),
-            transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
+            opacity 1100ms cubic-bezier(0.16, 1, 0.3, 1),
+            transform 1300ms cubic-bezier(0.16, 1, 0.3, 1);
         transition-delay: var(--reveal-delay, 0ms);
         will-change: opacity, transform;
     }
     .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* Titulares divididos en líneas con máscara (SplitText) */
+    .split-line { padding-bottom: 0.08em; margin-bottom: -0.08em; }
+
+    /* Spotlight: halo que sigue al cursor dentro de las tarjetas */
+    .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 450ms ease;
+        background: radial-gradient(
+            520px circle at var(--mx, 50%) var(--my, 50%),
+            rgb(var(--brand-rgb) / 0.09),
+            transparent 42%
+        );
+    }
+    .card--gold::before {
+        background: radial-gradient(
+            520px circle at var(--mx, 50%) var(--my, 50%),
+            rgb(var(--gold-rgb) / 0.12),
+            transparent 42%
+        );
+    }
+    @media (hover: hover) and (pointer: fine) {
+        .card:hover::before { opacity: 1; }
+    }
 
 
 
@@ -626,15 +663,254 @@
 }
 
 /* Icono del conmutador de tema (fuera de capa para ganar a las utilidades) */
-[data-theme="dark"] .theme-icon-dark { display: none; }
-[data-theme="light"] .theme-icon-light { display: none; }
+html[data-theme="dark"] .theme-icon-dark { display: none; }
+html[data-theme="light"] .theme-icon-light { display: none; }
 
-@media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .reveal { opacity: 1; transform: none; transition: none; }
-    .aurora__blob,
-    .marquee__track,
-    .animate-float,
-    .animate-pulse-dot { animation: none !important; }
-    .shine::after { transition: none; }
+/* =====================================================================
+   MOTION CINEMATOGRÁFICO
+   Estados iniciales solo con html.motion (lo pone un script en <head> si el
+   usuario no pidió movimiento reducido). Sin JS, todo se ve estático.
+   ===================================================================== */
+
+html.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+html.motion [data-hero] { opacity: 0; }
+html.motion [data-split] { visibility: hidden; }
+html.motion [data-hero-media] { clip-path: inset(100% 0% 0% 0% round 1.75rem); }
+html.motion [data-img-reveal] { clip-path: inset(100% 0% 0% 0%); }
+html.motion [data-draw] { transform: scaleX(0); transform-origin: left center; }
+
+/* ---------- Intro: telón con monograma ---------- */
+.intro { display: none; }
+html.is-intro .intro {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+}
+html.is-intro body { overflow: hidden; }
+.intro__panel { position: absolute; inset: 0; }
+.intro__panel--gold { background: #c8a96b; }
+.intro__panel--navy {
+    background:
+        radial-gradient(ellipse 60% 50% at 50% 40%, rgba(42, 90, 148, 0.35), transparent 70%),
+        #0b1f3a;
+}
+.intro__inner {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 2.25rem;
+}
+.intro__mark {
+    width: clamp(170px, 17vw, 240px);
+    height: auto;
+    overflow: visible;
+    opacity: 0;
+}
+.intro__mark path {
+    fill: transparent;
+    stroke: #c8a96b;
+    stroke-width: 6;
+    stroke-linejoin: round;
+}
+.intro__meta {
+    display: flex;
+    justify-content: space-between;
+    width: min(340px, 72vw);
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: rgba(247, 246, 242, 0.72);
+}
+.intro__meta > * { display: block; opacity: 0; transform: translateY(100%); }
+.intro__count { color: #c8a96b; font-variant-numeric: tabular-nums; letter-spacing: 0.12em; }
+.intro__bar {
+    width: min(340px, 72vw);
+    height: 1px;
+    margin-top: -1.25rem;
+    background: rgba(247, 246, 242, 0.12);
+}
+.intro__bar span {
+    display: block;
+    height: 100%;
+    background: #c8a96b;
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+/* ---------- Barra de progreso de lectura ---------- */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--brand-soft), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
+}
+
+/* ---------- Grano de película ---------- */
+.grain {
+    position: fixed;
+    inset: -100%;
+    width: 300%;
+    height: 300%;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grainShift 0.9s steps(5) infinite;
+}
+html[data-theme="dark"] .grain { opacity: 0.055; }
+@keyframes grainShift {
+    0% { transform: translate(0, 0); }
+    20% { transform: translate(-4%, 3%); }
+    40% { transform: translate(3%, -5%); }
+    60% { transform: translate(-6%, -2%); }
+    80% { transform: translate(5%, 4%); }
+    100% { transform: translate(0, 0); }
+}
+
+/* ---------- Cursor anillo ---------- */
+.cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 80;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 300ms ease;
+}
+.cursor-ring__shape {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgb(var(--gold-rgb) / 0.7);
+    border-radius: 999px;
+    transform: translate(-50%, -50%) scale(1);
+    transition:
+        transform 450ms cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 300ms ease,
+        border-color 300ms ease;
+}
+.cursor-ring__label {
+    display: block;
+    width: 100%;
+    /* Centrado real: el espaciado de letras deja aire a la derecha; se compensa a la izquierda. */
+    padding-left: 0.2em;
+    text-align: center;
+    line-height: 1.35;
+    font-family: var(--font-display);
+    font-size: 0.3rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #ffffff;
+    opacity: 0;
+    transition: opacity 250ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+    .cursor-ring.is-active { opacity: 1; }
+}
+.cursor-ring.is-hover .cursor-ring__shape {
+    transform: translate(-50%, -50%) scale(1.7);
+    background: rgb(var(--gold-rgb) / 0.12);
+}
+.cursor-ring.is-label .cursor-ring__shape {
+    transform: translate(-50%, -50%) scale(2.6);
+    background: #0b1f3a;
+    border-color: #c8a96b;
+}
+.cursor-ring.is-label .cursor-ring__label { opacity: 1; }
+
+/* ---------- Indicador de scroll del hero ---------- */
+.scroll-cue__line {
+    position: relative;
+    width: 1px;
+    height: 3.25rem;
+    overflow: hidden;
+    background: var(--border);
+}
+.scroll-cue__line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -40%;
+    width: 100%;
+    height: 40%;
+    background: var(--gold);
+    animation: scrollCue 2.2s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+}
+@keyframes scrollCue {
+    0% { top: -40%; }
+    100% { top: 100%; }
+}
+
+/* ---------- Transiciones entre páginas (View Transitions entre documentos) ---------- */
+@view-transition { navigation: auto; }
+
+#siteHeader { view-transition-name: site-header; }
+.scroll-progress { view-transition-name: scroll-progress; }
+
+::view-transition-old(root) {
+    animation: vtOut 700ms cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+::view-transition-new(root) {
+    animation: vtIn 900ms cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+@keyframes vtOut {
+    to { opacity: 0.25; transform: translateY(-5vh) scale(0.97); }
+}
+@keyframes vtIn {
+    from { clip-path: inset(100% 0 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+}
+
+
+/* ---------- Pulsos de luz sobre la retícula ---------- */
+.bg-pulses {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* ---------- Tonos por sección ----------
+   motion.ts pone data-theme="dark" en el body cuando la sección activa pide navy
+   (data-tone="dark"): fondo y textos cambian juntos en toda la pantalla. */
+body { transition: background-color 300ms ease; }
+main > section[data-theme],
+main > article > section[data-theme] { color: var(--text); }
+#siteHeader[data-theme] { color: var(--text); }
+
+.bg-grid { transition: background-image 900ms ease; }
+
+/* ---------- Puntos de paso (proceso, trayectoria) ----------
+   Cada paso se enciende en dorado cuando el scroll lo alcanza. */
+.step-dot {
+  transition: background-color 500ms ease, color 500ms ease, border-color 500ms ease, box-shadow 700ms ease, transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.step-dot.is-lit {
+  background: var(--gold) !important;
+  border-color: var(--gold) !important;
+  color: #0b1f3a !important;
+  transform: scale(1.12);
+  box-shadow: 0 0 0 6px rgb(var(--gold-rgb) / 0.14), 0 0 28px rgb(var(--gold-rgb) / 0.55);
 }

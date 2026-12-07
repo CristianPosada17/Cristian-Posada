@@ -10,6 +10,7 @@ import {
   type Locale,
 } from "../i18n/config";
 import { useContent } from "../i18n";
+import monoRaw from "../assets/monograma.svg?raw";
 import {
   SITE_URL,
   GA_MEASUREMENT_ID,
@@ -59,6 +60,8 @@ const pathname =
 const locale: Locale = getLocaleFromPath(pathname);
 const meta = LOCALE_META[locale];
 const t = useContent(locale);
+// Monograma en línea para que el preloader lo dibuje trazo a trazo.
+const introMark = monoRaw.replace("<svg ", '<svg class="intro__mark" aria-hidden="true" focusable="false" ');
 const canonical = absolute(pathname);
 const alternates = alternateOverride
   ? [
@@ -268,6 +271,16 @@ const jsonLd = {
           }
         } catch (e) {}
       })();
+
+      // Motion: estados iniciales de las animaciones.
+      // El telón de intro se muestra una vez por sesión.
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("motion");
+        try {
+          if (!sessionStorage.getItem("cp-intro")) d.classList.add("is-intro");
+        } catch (e) {}
+      })();
     </script>
 
     <script
@@ -291,10 +304,29 @@ const jsonLd = {
   </head>
 
   <body>
+    <div class="intro" data-intro aria-hidden="true">
+      <div class="intro__panel intro__panel--gold"></div>
+      <div class="intro__panel intro__panel--navy"></div>
+      <div class="intro__inner">
+        <Fragment set:html={introMark} />
+        <div class="intro__meta">
+          <span>Cristian Posada</span>
+          <span class="intro__count" data-intro-count>000</span>
+        </div>
+        <div class="intro__bar"><span></span></div>
+      </div>
+    </div>
+
     <a href="#main" class="skip-link">{t.nav.skipToContent}</a>
 
+    <div class="scroll-progress" aria-hidden="true"></div>
     <div class="bg-grid" aria-hidden="true"></div>
+    <canvas class="bg-pulses" data-pulses aria-hidden="true"></canvas>
     <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true">
+      <div class="cursor-ring__shape"><span class="cursor-ring__label"></span></div>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
 
     <Header locale={locale} pathname={pathname} />
 
@@ -305,6 +337,8 @@ const jsonLd = {
     <Footer locale={locale} />
 
     <script>
+      import "../scripts/motion";
+
       // ---------- Scroll reveal ----------
       const revealEls = document.querySelectorAll<HTMLElement>(".reveal");
       if ("IntersectionObserver" in window && revealEls.length) {
@@ -325,11 +359,10 @@ const jsonLd = {
       }
 
       const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
       // ---------- Cursor glow ----------
       const glow = document.getElementById("cursorGlow");
-      if (glow && fine.matches && !reduced.matches) {
+      if (glow && fine.matches) {
         let raf = 0;
         let tx = 0;
         let ty = 0;
@@ -360,15 +393,12 @@ const jsonLd = {
               const target = parseFloat(el.dataset.count || "0");
               const suffix = el.dataset.suffix || "";
               const prefix = el.dataset.prefix || "";
-              if (reduced.matches) {
-                el.textContent = prefix + target + suffix;
-                countObs.unobserve(el);
-                return;
-              }
-              const dur = 1500;
-              const start = performance.now();
+              // Con la intro en pantalla, el conteo espera a que se levante el telón.
+              const wait = document.documentElement.classList.contains("is-intro") ? 3000 : 250;
+              const dur = 1700;
+              const start = performance.now() + wait;
               const step = (now: number) => {
-                const p = Math.min((now - start) / dur, 1);
+                const p = Math.max(0, Math.min((now - start) / dur, 1));
                 const eased = 1 - Math.pow(1 - p, 3);
                 el.textContent =
                   prefix + Math.round(target * eased).toString() + suffix;
@@ -388,7 +418,7 @@ const jsonLd = {
         .querySelectorAll<HTMLElement>("[data-rotator]")
         .forEach((rotator) => {
           const words = rotator.querySelectorAll<HTMLElement>("[data-word]");
-          if (words.length < 2 || reduced.matches) {
+          if (words.length < 2) {
             words.forEach((w, i) =>
               w.classList.toggle("is-active", i === 0),
             );
@@ -397,14 +427,17 @@ const jsonLd = {
           let i = 0;
           words[0].classList.add("is-active");
           setInterval(() => {
-            words[i].classList.remove("is-active");
+            const prev = words[i];
+            prev.classList.remove("is-active");
+            prev.classList.add("is-out");
+            setTimeout(() => prev.classList.remove("is-out"), 900);
             i = (i + 1) % words.length;
             words[i].classList.add("is-active");
-          }, 2600);
+          }, 2800);
         });
 
       // ---------- Tilt ----------
-      if (fine.matches && !reduced.matches) {
+      if (fine.matches) {
         document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((card) => {
           card.addEventListener("mousemove", (e) => {
             const r = card.getBoundingClientRect();

@@ -19,9 +19,9 @@ export const COMPANY_TAGLINE_EN = "Digital growth systems";
 /* --- Contacto --- */
 export const EMAIL = "info@cristianposada.com";
 export const EMAIL_COMPANY = "info@procodedev.com";
-export const PHONE_E164 = "+526142414255";
-export const PHONE_DISPLAY = "+52 614 241 4255";
-export const WHATSAPP_NUMBER = "526142414255";
+export const PHONE_E164 = "+526188062226";
+export const PHONE_DISPLAY = "+52 618 806 2226";
+export const WHATSAPP_NUMBER = "526188062226";
 
 export const CALENDLY_URL = "https://calendly.com/procodedev/revision-express";
 export const CALENDLY_DURATION_MIN = 20;

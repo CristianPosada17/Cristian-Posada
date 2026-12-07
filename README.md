@@ -132,5 +132,5 @@ Search Console ya está verificado para el dominio.
 ## Contacto
 
 Cristian Posada — Durango, México
-[cristianposada.com](https://cristianposada.com) · info@cristianposada.com · +52 614 241 4255
+[cristianposada.com](https://cristianposada.com) · info@cristianposada.com · +52 618 806 2226
 [ProCode Systems](https://procodedev.com)

@@ -11,13 +11,22 @@ const t = useContent(locale);
   <div class="section-container">
     <SectionHead kicker={t.process.kicker} title={t.process.title} />
 
-    <ol class="mt-12 grid gap-4 lg:grid-cols-4">
+    <div class="relative mt-16">
+    <!-- Filete dorado que se dibuja con el scroll y une los pasos -->
+    <span
+      data-draw
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-0 -top-6 hidden h-px lg:block"
+      style="background: linear-gradient(90deg, var(--gold), var(--brand-soft) 75%, transparent);"
+    ></span>
+    <ol class="grid gap-4 lg:grid-cols-4">
       {t.process.steps.map((step, i) => (
-        <li class="reveal relative" style={`--reveal-delay: ${i * 90}ms`}>
+        <li class="reveal relative" data-step style={`--reveal-delay: ${i * 90}ms`}>
           <div class="card h-full p-6">
             <div class="flex items-center gap-3">
               <span
-                class="label grid h-9 w-9 place-items-center rounded-full border text-sm font-medium"
+                data-step-dot
+                class="step-dot label grid h-9 w-9 place-items-center rounded-full border text-sm font-medium"
                 style="border-color: var(--border-strong); background: rgb(var(--brand-rgb) / .12); color: var(--brand-soft);"
               >{step.num}</span>
               {i < t.process.steps.length - 1 && (
@@ -30,5 +39,7 @@ const t = useContent(locale);
         </li>
       ))}
     </ol>
+    </div>
   </div>
 </section>
+

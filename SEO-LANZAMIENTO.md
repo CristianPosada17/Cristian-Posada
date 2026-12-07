@@ -58,7 +58,7 @@ El nombre, el teléfono y la ciudad deben ser **idénticos** en todos lados:
 ```
 Cristian Posada — ProCode Systems
 Durango, Dgo., México
-+52 614 241 4255
++52 618 806 2226
 info@cristianposada.com
 ```
 

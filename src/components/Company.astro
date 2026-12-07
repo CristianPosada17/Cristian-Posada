@@ -8,9 +8,9 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = useContent(locale);
 ---
-<section id="procode" class="section-padding relative">
+<section id="procode" class="section-padding relative" data-tone="dark">
   <div class="section-container">
-    <div class="reveal card relative overflow-hidden p-8 lg:p-12" style="border-color: var(--border-strong);">
+    <div class="card relative overflow-hidden p-8 lg:p-12" data-zoom-in style="border-color: var(--border-strong);">
       <div class="aurora" aria-hidden="true">
         <div class="aurora__blob" style="width:28rem;height:28rem;top:-8rem;right:-6rem;background:var(--aurora-1);"></div>
       </div>
@@ -19,7 +19,7 @@ const t = useContent(locale);
         <div>
           <p class="kicker">{t.company.kicker}</p>
           <h2 class="display-2 mt-4">
-            {t.company.title}
+            <span class="block" data-split>{t.company.title}</span>
             <span class="label mt-2 block text-sm font-normal tracking-[0.16em]" style="color: var(--accent);">
               {t.company.tagline}
             </span>

@@ -1,0 +1,67 @@
+---
+/**
+ * Marquesina gigante: palabras que cruzan la pantalla alternando relleno y
+ * contorno dorado. Acelera con la velocidad del scroll (initMarqueeVelocity).
+ */
+interface Props {
+  words: string[];
+  /** Tamaño de letra (cualquier valor CSS). */
+  size?: string;
+  /** Segundos por vuelta. */
+  speed?: number;
+  reverse?: boolean;
+  class?: string;
+}
+const { words, size = "clamp(4.5rem, 15vw, 15rem)", speed = 26, reverse = false, class: className } = Astro.props;
+// Al menos 4 piezas por pista para que el bucle no deje huecos en pantallas anchas.
+const reps = Math.max(1, Math.ceil(4 / words.length));
+const items = Array.from({ length: reps }, () => words).flat();
+---
+<div
+  class:list={["big-marquee marquee", className, { "big-marquee--reverse": reverse }]}
+  style={`--bm-size: ${size}; --bm-speed: ${speed}s;`}
+  aria-hidden="true"
+>
+  {[0, 1].map(() => (
+    <div class="marquee__track">
+      {items.map((w, i) => (
+        <span class:list={["big-marquee__word", { "big-marquee__word--outline": i % 2 === 1 }]}>
+          {w}<span class="big-marquee__sep"></span>
+        </span>
+      ))}
+    </div>
+  ))}
+</div>
+
+<style>
+  .big-marquee { mask-image: none; -webkit-mask-image: none; }
+  .big-marquee :global(.marquee__track) {
+    gap: 0;
+    padding-right: 0;
+    animation-duration: var(--bm-speed);
+  }
+  .big-marquee--reverse :global(.marquee__track) { animation-direction: reverse; }
+  .big-marquee__word {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-size: var(--bm-size);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: var(--text);
+  }
+  .big-marquee__word--outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--gold);
+  }
+  .big-marquee__sep {
+    display: inline-block;
+    width: 0.16em;
+    height: 0.16em;
+    margin-inline: 0.45em;
+    transform: rotate(45deg);
+    background: var(--gold);
+  }
+</style>

@@ -29,7 +29,7 @@ const isActive = (href: string) =>
 
 <header
   id="siteHeader"
-  class="fixed left-0 top-0 z-50 w-full border-b border-transparent transition-all duration-300"
+  class="fixed left-0 top-0 z-50 w-full border-b border-transparent"
 >
   <div class="section-container">
     <nav class="flex h-[4.5rem] items-center justify-between gap-4" aria-label="Principal">
@@ -133,6 +133,14 @@ const isActive = (href: string) =>
   .nav-link:hover { color: var(--text-strong); background: var(--tint); }
   .nav-link.is-active { color: var(--brand-soft); background: rgb(var(--brand-rgb) / 0.1); }
   .mobile-link:hover { color: var(--text-strong); background: var(--tint); }
+
+  #siteHeader {
+    transition:
+      transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 300ms ease,
+      border-color 300ms ease;
+  }
+  #siteHeader.is-hidden { transform: translateY(-110%); }
 
   #siteHeader.is-scrolled {
     border-bottom-color: var(--border);

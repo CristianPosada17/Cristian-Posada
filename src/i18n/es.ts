@@ -4,21 +4,21 @@ export const es: SiteContent = {
   /* ================= META / SEO ================= */
   meta: {
     home: {
-      title: "Cristian Posada | Desarrollador Web y Consultor SEO en Durango, México",
+      title: "Desarrollador Web y Consultor SEO en Durango | Cristian Posada",
       description:
-        "Desarrollador web y consultor SEO. Diseño páginas web que posicionan en Google y traen clientes. Yo hago el trabajo, no lo delego. Durango, México y EE. UU. Revisión gratis de 20 min.",
+        "Diseño y programo páginas web que aparecen en Google y traen clientes. Desarrollo web, SEO y marketing digital en Durango, México y EE. UU.",
       keywords:
         "desarrollador web Durango, diseño de páginas web Durango, consultor SEO México, experto en SEO, desarrollador web freelance México, posicionamiento web Durango, marketing digital Durango, páginas web para negocios",
     },
     services: {
-      title: "Servicios de Desarrollo Web, SEO y Marketing Digital | Cristian Posada",
+      title: "Servicios de Desarrollo Web y SEO en Durango | Cristian Posada",
       description:
         "Desarrollo web a medida, SEO técnico y local, marketing digital y automatización para negocios en México y Estados Unidos. Precios claros y un solo responsable: yo.",
       keywords:
         "servicios de desarrollo web, SEO técnico, SEO local México, marketing digital para negocios, diseño web profesional, automatización de procesos, Google Business Profile",
     },
     about: {
-      title: "Sobre mí — Cristian Posada, Desarrollador Web y Fundador de ProCode Systems",
+      title: "Sobre mí | Cristian Posada, Desarrollador Web en Durango",
       description:
         "Quién soy, cómo trabajo y por qué el dueño de la agencia es quien ejecuta tu proyecto. Desarrollador web, consultor SEO y fundador de ProCode Systems en Durango, México.",
       keywords:
@@ -27,7 +27,7 @@ export const es: SiteContent = {
     contact: {
       title: "Contacto | Agenda una Revisión Express Gratis — Cristian Posada",
       description:
-        "Hablemos de tu proyecto. Revisión Express gratuita de 20 minutos: reviso tu sitio, tu Google y tu proceso de contacto, y te digo qué arreglar primero. Respuesta en menos de 24 horas.",
+        "Agenda una Revisión Express gratis de 20 minutos: reviso tu sitio, tu Google y tu contacto, y te digo qué arreglar primero. Respondo en menos de 24 h.",
       keywords:
         "contactar desarrollador web, agendar consultoría SEO, presupuesto página web México, asesoría marketing digital",
     },
@@ -59,6 +59,7 @@ export const es: SiteContent = {
   /* ================= HERO ================= */
   hero: {
     kicker: "desarrollo web · seo · marketing digital",
+    h1: "Desarrollador web y consultor SEO en Durango, México",
     titleLead: "Soy Cristian Posada.",
     titleRotator: ["Desarrollo tu sitio.", "Te posiciono en Google.", "Y te traigo clientes."],
     titleTail: "Yo. No un equipo que nunca conoces.",
@@ -493,7 +494,7 @@ export const es: SiteContent = {
     followTitle: "Sígueme",
     companyLine: "Fundador de ProCode Systems",
     rights: "Todos los derechos reservados.",
-    builtWith: "Programado a mano con Astro y Tailwind CSS.",
+    builtWith: "Desarrollado por",
     localBadge: "Durango, México · Trabajo remoto MX y EE. UU.",
   },
 

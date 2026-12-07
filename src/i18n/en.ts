@@ -6,19 +6,19 @@ export const en: SiteContent = {
     home: {
       title: "Cristian Posada | Bilingual Web Developer & SEO Consultant",
       description:
-        "Bilingual web developer and SEO consultant. I build websites that rank on Google and bring in customers — and I do the work myself. Serving businesses across the U.S. and Mexico. Free 20-minute review.",
+        "Bilingual web developer and SEO consultant. I build websites that rank on Google and bring in customers for businesses in the U.S. and Mexico.",
       keywords:
         "bilingual web developer, spanish speaking web developer, SEO consultant, web design for small business, Spanish SEO United States, freelance web developer Mexico, local SEO services",
     },
     services: {
-      title: "Web Development, SEO & Digital Marketing Services | Cristian Posada",
+      title: "Web Development & SEO Services | Cristian Posada",
       description:
         "Custom web development, technical and local SEO, digital marketing and automation for businesses in the U.S. and Mexico. Clear pricing and one person accountable: me.",
       keywords:
         "web development services, technical SEO, local SEO services, digital marketing for small business, custom website design, business process automation, Google Business Profile",
     },
     about: {
-      title: "About — Cristian Posada, Web Developer & Founder of ProCode Systems",
+      title: "About Cristian Posada | Bilingual Web Developer & SEO",
       description:
         "Who I am, how I work, and why the owner of the agency is the one building your project. Web developer, SEO consultant and founder of ProCode Systems.",
       keywords:
@@ -27,7 +27,7 @@ export const en: SiteContent = {
     contact: {
       title: "Contact | Book a Free Express Review — Cristian Posada",
       description:
-        "Let's talk about your project. Free 20-minute Express Review: I audit your site, your Google presence and your contact flow, and tell you what to fix first. Reply within 24 hours.",
+        "Book a free 20-minute Express Review: I audit your site, your Google presence and your contact flow, and tell you what to fix first. Reply within 24 h.",
       keywords:
         "hire a web developer, book SEO consultation, website quote, digital marketing consultation, bilingual developer",
     },
@@ -59,6 +59,7 @@ export const en: SiteContent = {
   /* ================= HERO ================= */
   hero: {
     kicker: "web development · seo · digital marketing",
+    h1: "Bilingual web developer and SEO consultant for U.S. and Mexican businesses",
     titleLead: "I'm Cristian Posada.",
     titleRotator: ["I build your site.", "I rank it on Google.", "I bring you customers."],
     titleTail: "Me. Not a team you never meet.",
@@ -493,7 +494,7 @@ export const en: SiteContent = {
     followTitle: "Follow me",
     companyLine: "Founder of ProCode Systems",
     rights: "All rights reserved.",
-    builtWith: "Hand-coded with Astro and Tailwind CSS.",
+    builtWith: "Developed by",
     localBadge: "Durango, Mexico · Remote work across the U.S. and Mexico",
   },
 

@@ -39,6 +39,8 @@ export type SiteContent = {
 
   hero: {
     kicker: string;
+    /** H1 de la portada: frase con la palabra clave principal. */
+    h1: string;
     titleLead: string;
     titleRotator: string[];
     titleTail: string;

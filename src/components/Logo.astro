@@ -44,6 +44,6 @@ const loading = eager ? "eager" : "lazy";
 <style>
   .brand-logo { display: inline-block; line-height: 0; }
   .brand-logo img { width: 100%; height: auto; }
-  :global([data-theme="dark"]) .brand-logo__on-light,
-  :global([data-theme="light"]) .brand-logo__on-dark { display: none; }
+  .brand-logo__on-light { display: var(--show-on-light); }
+  .brand-logo__on-dark { display: var(--show-on-dark); }
 </style>

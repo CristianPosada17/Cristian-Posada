@@ -1,5 +1,6 @@
 ---
 import Icon from "./Icon.astro";
+import BigMarquee from "./BigMarquee.astro";
 import { useContent } from "../i18n";
 import type { Locale } from "../i18n/config";
 import { CALENDLY_URL, whatsappUrl } from "../data/site";
@@ -7,18 +8,22 @@ import { CALENDLY_URL, whatsappUrl } from "../data/site";
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = useContent(locale);
+const word = locale === "en" ? "Let's talk" : "Hablemos";
 ---
-<section id="agendar" class="section-padding relative">
+<section id="agendar" class="section-padding relative overflow-hidden" data-tone="dark">
+  <!-- Marquesina gigante: la palabra cruza la pantalla y acelera con el scroll -->
+  <BigMarquee words={[word]} class="cta-marquee" />
+
   <div class="section-container">
-    <div class="reveal card relative overflow-hidden p-9 text-center lg:p-14" style="border-color: var(--border-strong);">
+    <div class="card relative overflow-hidden p-9 text-center lg:p-16 xl:p-20" data-zoom-in style="border-color: var(--border-strong);">
       <div class="aurora" aria-hidden="true">
         <div class="aurora__blob" style="width:34rem;height:26rem;top:-6rem;left:50%;transform:translateX(-50%);background:var(--aurora-1);"></div>
         <div class="aurora__blob" style="width:24rem;height:20rem;bottom:-6rem;right:-4rem;background:var(--aurora-3);animation-delay:-8s;"></div>
       </div>
 
-      <div class="relative mx-auto max-w-3xl">
+      <div class="relative mx-auto max-w-4xl">
         <p class="kicker justify-center">{t.finalCta.kicker}</p>
-        <h2 class="display-2 mt-4">{t.finalCta.title}</h2>
+        <h2 class="final-title mt-5" data-split>{t.finalCta.title}</h2>
         <p class="lede mt-5">{t.finalCta.lede}</p>
 
         <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -37,3 +42,12 @@ const t = useContent(locale);
     </div>
   </div>
 </section>
+
+<style>
+  :global(.cta-marquee) { margin-bottom: clamp(2.5rem, 6vw, 5rem); }
+  .final-title {
+    font-size: clamp(2rem, 4.6vw, 4.25rem);
+    font-weight: 600;
+    line-height: 1.08;
+  }
+</style>
